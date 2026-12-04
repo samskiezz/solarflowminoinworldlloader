@@ -1,0 +1,24 @@
+{
+  "name": "SolarFlow Realm",
+  "short_name": "Realm",
+  "description": "Solarhaven: design, verify and hand over compliant solar and battery systems – works offline in the field.",
+  "id": "/realm/",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "lang": "en-AU",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230d1220'/%3E%3Ccircle cx='96' cy='84' r='34' fill='%23ffd166'/%3E%3Cg stroke='%23ffd166' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M96 22v16M96 130v16M34 84h16M142 84h16M52 40l11 11M129 117l11 11M52 128l11-11M129 51l11-11'/%3E%3C/g%3E%3Crect x='40' y='140' width='112' height='30' rx='6' fill='%234f8cff'/%3E%3C/svg%3E", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230d1220'/%3E%3Ccircle cx='256' cy='224' r='90' fill='%23ffd166'/%3E%3Cg stroke='%23ffd166' stroke-width='24' stroke-linecap='round'%3E%3Cpath d='M256 58v44M256 346v44M90 224h44M378 224h44M139 107l31 31M342 310l31 31M139 341l31-31M342 138l31-31'/%3E%3C/g%3E%3Crect x='106' y='374' width='300' height='80' rx='16' fill='%234f8cff'/%3E%3C/svg%3E", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230d1220'/%3E%3Ccircle cx='256' cy='256' r='110' fill='%23ffd166'/%3E%3C/svg%3E", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New job", "short_name": "Job", "description": "Create a job for a customer", "url": "./index.html?autoplay&open=jobs" },
+    { "name": "Checklists", "short_name": "Checklists", "description": "Complete compliance checklists on site", "url": "./index.html?autoplay&open=checklists" },
+    { "name": "System check", "short_name": "Check", "description": "Run every self-test", "url": "./selftest.html" }
+  ]
+}
