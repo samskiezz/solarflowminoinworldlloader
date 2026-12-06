@@ -14,7 +14,7 @@ const { ApiError } = require('./errors');
 /** Parse CSV text into rows of strings. Handles \r\n, quoted fields with newlines and "" escapes. */
 function parseCsv(text, { delimiter = ',', maxRows = 100000 } = {}) {
     const rows = []; let row = []; let field = ''; let quoted = false; let i = 0;
-    const src = String(text || '').replace(/^﻿/, '');
+    const src = String(text || '').replace(/^\uFEFF/, '');
     while (i < src.length) {
         const ch = src[i];
         if (quoted) {
@@ -57,7 +57,7 @@ const SCHEMAS = {
 
 const TRANSFORMS = {
     trim: (v) => String(v).trim(), upper: (v) => String(v).toUpperCase(), lower: (v) => String(v).toLowerCase(),
-    number: (v) => String(v).replace(/[^0-9.\-eE]/g, ''), kwFromW: (v) => String(Number(String(v).replace(/[^0-9.\-]/g, '')) / 1000),
+    number: (v) => String(v).replace(/[^0-9.eE-]/g, ''), kwFromW: (v) => String(Number(String(v).replace(/[^0-9.-]/g, '')) / 1000),
     dateAu: (v) => { const m = String(v).trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/); return m ? `${m[3].length === 2 ? `20${m[3]}` : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : String(v); },
     postcode: (v) => String(v).replace(/\D/g, '').padStart(4, '0').slice(-4)
 };

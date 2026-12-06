@@ -16,7 +16,7 @@ const https = require('https');
 const { ApiError } = require('./errors');
 
 const SCHEMA_VERSIONS = {
-    '2024-01': { description: 'Original envelope: { id, event, createdAt, data }.', envelope: (ev, d) => ({ id: ev.id, event: ev.type, createdAt: ev.occurredAt, data: ev.data }) },
+    '2024-01': { description: 'Original envelope: { id, event, createdAt, data }.', envelope: (ev) => ({ id: ev.id, event: ev.type, createdAt: ev.occurredAt, data: ev.data }) },
     '2025-06': { description: 'Current envelope: { id, type, occurredAt, apiVersion, schemaVersion, data, meta }. `event` renamed to `type`, `createdAt` to `occurredAt`; meta carries sandbox/attempt/subscription.', envelope: (ev, d, attempt) => ({ id: ev.id, type: ev.type, occurredAt: ev.occurredAt, apiVersion: 'v1', schemaVersion: '2025-06', data: ev.data, meta: { sandbox: Boolean(ev.sandbox), attempt, subscriptionId: d.subscriptionId, replayOf: d.replayOf || null } }) }
 };
 const LATEST_SCHEMA = '2025-06';

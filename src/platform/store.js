@@ -14,7 +14,7 @@
 const crypto = require('crypto');
 
 const KEY = 'platform';
-const COLLECTIONS = ['tokens', 'subscriptions', 'deliveries', 'deadLetters', 'operations', 'idempotency', 'usage', 'installs', 'imports', 'records', 'events', 'telemetry'];
+const COLLECTIONS = ['tokens', 'subscriptions', 'deliveries', 'deadLetters', 'operations', 'idempotency', 'usage', 'installs', 'imports', 'records', 'events', 'telemetry', 'devices', 'chargers'];
 
 class PlatformStore {
     constructor(stateStore, { key = KEY } = {}) {
