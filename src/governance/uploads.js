@@ -56,7 +56,7 @@ function detectType(buffer) {
     }
     const head = buf.subarray(0, 512);
     if (head.includes(0)) return { type: 'application/octet-stream', ext: [], executable: false, confidence: 'binary' };
-    const text = head.toString('utf8').replace(/^﻿/, '').trimStart();
+    const text = head.toString('utf8').replace(/^\u{FEFF}/u, '').trimStart();
     if (/^<\?xml[^>]*>\s*<svg|^<svg\b/i.test(text)) return { type: 'image/svg+xml', ext: ['svg'], executable: false, confidence: 'content', active: true };
     if (/^<!doctype html|^<html\b/i.test(text)) return { type: 'text/html', ext: ['html', 'htm'], executable: false, confidence: 'content', active: true };
     if (/^<\?xml/i.test(text)) return { type: 'application/xml', ext: ['xml'], executable: false, confidence: 'content' };
@@ -81,7 +81,8 @@ function verifyUpload(input) {
     if (input.maxBytes && buffer.length > input.maxBytes) reasons.push('too_large');
     if (detected.executable) reasons.push('executable_content');
     if (ext && DANGEROUS_EXT.has(ext)) reasons.push('dangerous_extension');
-    if (parts.length > 1 && parts.some((p) => DANGEROUS_EXT.has(p))) reasons.push('double_extension');
+    // "report.pdf.exe" and "shell.php.jpg": a second extension that is dangerous anywhere in the name.
+    if (parts.length > 1 && [...parts, ext].some((p) => DANGEROUS_EXT.has(p))) reasons.push('double_extension');
     if (ext && detected.type && detected.ext.length && !detected.ext.includes(ext)) reasons.push('extension_mismatch');
     if (input.declaredType && detected.type && normaliseType(input.declaredType) !== detected.type) reasons.push('declared_type_mismatch');
     if (input.allowedTypes && input.allowedTypes.length && detected.type && !input.allowedTypes.map(normaliseType).includes(detected.type)) reasons.push('type_not_allowed');

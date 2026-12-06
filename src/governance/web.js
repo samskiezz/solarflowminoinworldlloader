@@ -204,7 +204,7 @@ class TrustedHtmlPolicyFactory {
         const policy = this.policies[policyName];
         if (!policy) { const e = new Error(`Unknown HTML policy ${policyName}`); e.status = 400; throw e; }
         const input = String(html ?? '');
-        let clean = DOMPurify.sanitize(input, { ...policy, USE_PROFILES: { html: true }, ADD_ATTR: [] });
+        let clean = DOMPurify.sanitize(input, { ...policy, ADD_ATTR: [] });
         // Links open safely; anything that is not an allowed scheme was already dropped.
         if ((policy.ALLOWED_TAGS || []).includes('a')) clean = clean.replace(/<a\b([^>]*)>/gi, (t, attrs) => (/\brel=/.test(attrs) ? t : `<a${attrs} rel="noopener noreferrer">`));
         if (clean !== input) this.audit({ type: 'html.sanitised', details: { policy: policyName, removed: input.length - clean.length } });
