@@ -75,6 +75,7 @@ class XmlElement {
 function parse(source) {
     const xml = String(source);
     const root = new XmlElement('#document', null);
+    const stack = [root];
     let node = root; let pos = 0;
     const fail = (msg) => { throw new Error(`XML parse error at ${pos}: ${msg}`); };
     while (pos < xml.length) {
@@ -97,7 +98,7 @@ function parse(source) {
             const end = xml.indexOf('>', pos); if (end === -1) fail('unterminated end tag');
             const name = xml.slice(pos + 2, end).trim();
             if (node === root || node.name !== name) fail(`mismatched end tag </${name}>`);
-            node = node.parent; pos = end + 1; continue;
+            stack.pop(); node = stack[stack.length - 1]; pos = end + 1; continue;
         }
         // Start tag: name, attributes, optional self-close.
         const nameMatch = /^<([A-Za-z_][\w.:-]*)/.exec(xml.slice(pos, pos + 300));
@@ -121,7 +122,7 @@ function parse(source) {
             }
         }
         node.children.push(el);
-        if (!el.selfClosed) node = el;
+        if (!el.selfClosed) { stack.push(el); node = el; }
     }
     if (node !== root) fail(`unclosed element <${node.name}>`);
     const rootEl = root.children.find((c) => c.type === 'element');
