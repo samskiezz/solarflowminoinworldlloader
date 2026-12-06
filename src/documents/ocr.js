@@ -64,8 +64,8 @@ function parseTsv(tsv) {
 /** Confidence heuristic for text we did not OCR ourselves: share of plausible tokens. */
 function textConfidence(text) {
     const tokens = String(text).split(/\s+/).filter(Boolean); if (!tokens.length) return 0;
-    const good = tokens.filter((t) => /^[A-Za-z][A-Za-z'’-]*[.,;:!?)]*$/.test(t) || /^[($]?[\d.,%:/-]+[)]?$/.test(t) || /^[A-Z0-9-]{2,}$/.test(t)).length;
-    const garbage = tokens.filter((t) => /[^\x20-\x7e -￿]/.test(t) || /(.)\1{4,}/.test(t)).length;
+    const good = tokens.filter((t) => /^[A-Za-z][A-Za-z'\u2019-]*[.,;:!?)]*$/.test(t) || /^[($]?[\d.,%:/-]+[)]?$/.test(t) || /^[A-Z0-9-]{2,}$/.test(t)).length;
+    const garbage = tokens.filter((t) => /[^\x20-\x7e\u00a0-\uffff]/.test(t) || /(.)\1{4,}/.test(t)).length;
     return Math.round(Math.max(0, Math.min(1, good / tokens.length - garbage / tokens.length)) * 1000) / 1000;
 }
 

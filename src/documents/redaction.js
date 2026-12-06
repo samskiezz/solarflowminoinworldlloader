@@ -83,7 +83,7 @@ function redactPdf(buffer, { regions = [], terms = [] } = {}) {
     }
     // Resolve the placeholder content references to the numbers rebuild allocates.
     const first = Math.max(0, ...doc.objects.keys()) + 1;
-    for (const [n, rep] of replace) rep.dict = rep.dict.replace(/__NEW(\d+)__/g, (_, i) => `${first + Number(i)} 0 R`);
+    for (const rep of replace.values()) rep.dict = rep.dict.replace(/__NEW(\d+)__/g, (_, i) => `${first + Number(i)} 0 R`);
     const out = doc.rebuild({ replace, add });
     return { buffer: out.buffer, redacted, images: imageWarnings, dropped: redacted.reduce((s, r) => s + r.items.length, 0) };
 }
