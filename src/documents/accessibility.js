@@ -33,7 +33,8 @@ function report(buffer) {
     // Figures: alt text on the XObject or on a Figure structure element.
     const figures = []; for (const o of doc.objects.values()) if (o.dict && o.dict.Type && o.dict.Type.name === 'StructElem' && o.dict.S && o.dict.S.name === 'Figure') figures.push({ elem: o.num, alt: str(o.dict.Alt) });
     const images = extracted.flatMap((p) => p.images.map((im) => ({ page: p.number, ...im })));
-    const missingAlt = images.filter((im) => !im.alt && !figures.some((f) => f.alt)); add('alt-text', images.length === 0 || missingAlt.length === 0, images.length ? `${images.length - missingAlt.length}/${images.length} images have alternative text` : 'no images', true, 2);
+    const figuresWithAlt = structRoot ? figures.filter((f) => f.alt).length : 0;
+    const missingAlt = images.filter((im) => !im.alt).slice(figuresWithAlt); add('alt-text', images.length === 0 || missingAlt.length === 0, images.length ? `${images.length - missingAlt.length}/${images.length} images have alternative text` : 'no images', true, 2);
     // Fonts: ToUnicode or a standard font/encoding so text can be extracted and read aloud.
     const fonts = []; for (const o of doc.objects.values()) if (o.dict && o.dict.Type && o.dict.Type.name === 'Font' && o.dict.Subtype && o.dict.Subtype.name !== 'CIDFontType0' && o.dict.Subtype.name !== 'CIDFontType2') fonts.push(o.dict);
     const badFonts = fonts.filter((f) => !f.ToUnicode && !(f.BaseFont && STANDARD_FONTS.some((s) => String(f.BaseFont.name || '').includes(s))) && !(f.Encoding && f.Encoding.name));

@@ -52,9 +52,9 @@ function buildPdf({ pages, title = '', lang = 'en', author = '', subject = '', t
         }
         const contentNum = alloc(stream('', Buffer.from(ops.join('\n') + '\n', 'latin1')));
         // Structure elements for this page.
-        const elemNums = marked.map(() => reserve());
-        const parentTreeNum = alloc(`[${elemNums.map((n) => `${n} 0 R`).join(' ')}]`); parentTreeNums.push(parentTreeNum);
-        marked.forEach((m, i) => { set(elemNums[i], `<< /Type /StructElem /S /${m.type} /P ${0} 0 R /Pg ${pageNum} 0 R /K ${m.mcid}${m.type === 'Figure' ? ` /Alt ${esc(m.alt || 'Figure')}` : ''} >>`); structKids.push(elemNums[i]); });
+        const elemNums = tagged ? marked.map(() => reserve()) : [];
+        const parentTreeNum = tagged ? alloc(`[${elemNums.map((n) => `${n} 0 R`).join(' ')}]`) : null; parentTreeNums.push(parentTreeNum);
+        if (tagged) marked.forEach((m, i) => { set(elemNums[i], `<< /Type /StructElem /S /${m.type} /P ${0} 0 R /Pg ${pageNum} 0 R /K ${m.mcid}${m.type === 'Figure' ? ` /Alt ${esc(m.alt || 'Figure')}` : ''} >>`); structKids.push(elemNums[i]); });
         set(pageNum, `<< /Type /Page /Parent ${pagesNum} 0 R /MediaBox [0 0 ${num(width)} ${num(height)}] ${page.rotate ? `/Rotate ${page.rotate} ` : ''}/Resources << /Font << /F1 ${fontNum} 0 R >>${xobjects.length ? ` /XObject << ${xobjects.join(' ')} >>` : ''} /ProcSet [/PDF /Text /ImageC] >> /Contents ${contentNum} 0 R /StructParents ${pageIndex} /Tabs /S >>`);
     });
     set(pagesNum, `<< /Type /Pages /Kids [${pageNums.map((n) => `${n} 0 R`).join(' ')}] /Count ${pageNums.length} >>`);

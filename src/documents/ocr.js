@@ -229,7 +229,7 @@ class ExtractionRegistry {
     async record(docId, extraction, fields = {}) {
         const threshold = Number(this.store.policies.lowConfidence ?? 0.8);
         const doc = this.store.get(docId);
-        doc.extraction = { engine: extraction.engine, status: extraction.status, language: extraction.language, confidence: extraction.confidence, at: extraction.at, pages: extraction.pages.length, textLength: extraction.text.length, tables: extraction.tables.length, regions: extraction.regions ? extraction.regions.length : 0, limit: extraction.limit || null, text: extraction.text.slice(0, 200000), fields: { ...fields }, needsReview: extraction.confidence < threshold, reviewed: false, threshold };
+        doc.extraction = { engine: extraction.engine, status: extraction.status, language: extraction.language, languageNote: extraction.languageNote || null, confidence: extraction.confidence, at: extraction.at, pages: extraction.pages.length, textLength: extraction.text.length, tables: extraction.tables.length, regions: extraction.regions ? extraction.regions.length : 0, limit: extraction.limit || null, text: extraction.text.slice(0, 200000), fields: { ...fields }, needsReview: extraction.confidence < threshold, reviewed: false, threshold };
         this.store.audit({ action: 'extract', docId, engine: extraction.engine, confidence: extraction.confidence, needsReview: doc.extraction.needsReview });
         await this.store.save();
         return doc.extraction;
