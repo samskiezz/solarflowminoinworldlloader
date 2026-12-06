@@ -134,7 +134,7 @@ test('reliability.tracing.traceparent: W3C headers are validated, generated and 
 
 test('reliability.tracing.structuredLogs: JSON lines carry trace ids from the async context and redact secrets', async () => {
     const lines = [];
-    const logger = tracing.createStructuredLogger({ sink: (line) => lines.push(JSON.parse(line)), service: 'test', level: 'info', now: () => new Date('2026-01-02T03:04:05Z') });
+    const logger = tracing.createStructuredLogger({ sink: (line) => lines.push(JSON.parse(line)), service: 'test', level: 'http', now: () => new Date('2026-01-02T03:04:05Z') });
     logger.info('plain', { user: 'u1', password: 'hunter2', nested: { apiKey: 'k', fine: 1 } });
     assert.equal(lines[0].time, '2026-01-02T03:04:05.000Z');
     assert.equal(lines[0].password, '[redacted]');
@@ -235,7 +235,8 @@ test('reliability.slo.dashboardAndBudget: SLIs, error budgets and burn rates per
     assert.equal(avail.errorBudget.burnRate, 1, 'half the budget in half the window');
     const lat = dash.objectives.find((o) => o.id === 'lat');
     assert.equal(lat.sli, 0.95);
-    assert.equal(lat.latency.p95, 500);
+    assert.equal(lat.latency.p99, 500, '10 of 200 samples are slow: p99 lands on them, p95 does not');
+    assert.equal(lat.latency.p95, 50);
     assert.equal(lat.latency.p50, 50);
     assert.equal(dash.summary.met, 2);
     assert.equal(tracker.latency('api').count, 200);
@@ -283,7 +284,8 @@ test('reliability.slo.storageForecast: linear regression projects growth, days u
     assert.equal(slo.storageForecast({ samples, capacityBytes: 10000, horizonDays: 30, now }).status, 'ok');
     assert.equal(slo.storageForecast({ samples, capacityBytes: 3000, horizonDays: 90, now }).status, 'critical');
     assert.equal(slo.storageForecast({ samples: samples.slice(0, 1), capacityBytes: 1 }).status, 'insufficient-data');
-    assert.equal(slo.storageForecast({ samples: samples.map((s) => ({ ...s, bytes: 5 })), capacityBytes: 10, now }).status, 'flat');
+    assert.equal(slo.storageForecast({ samples: samples.map((s) => ({ ...s, bytes: 5 })), capacityBytes: 10, now }).status, 'stable');
+    assert.equal(slo.storageForecast({ samples: samples.map((s) => ({ ...s, at: start })), capacityBytes: 10, now }).status, 'flat', 'no time spread: nothing to fit');
     const shrinking = slo.storageForecast({ samples: samples.map((s, i) => ({ ...s, bytes: 2000 - i * 10 })), capacityBytes: 10000, now });
     assert.equal(shrinking.daysUntilFull, null);
     assert.equal(shrinking.status, 'stable');

@@ -163,8 +163,9 @@ function createErrorIndex({ max = 500, now = Date.now } = {}) {
 
     return {
         record, middleware,
-        byTrace: (traceId) => (byTrace.get(traceId) || []).slice().reverse(),
-        byCorrelation: (id) => (byCorrelation.get(id) || []).slice().reverse(),
+        /** Chronological (oldest first) so a trace reads as a story. */
+        byTrace: (traceId) => (byTrace.get(traceId) || []).slice(),
+        byCorrelation: (id) => (byCorrelation.get(id) || []).slice(),
         recent: (n = 50) => entries.slice(0, n),
         /** Groups recent errors by fingerprint for a quick "what is failing" view. */
         summary(windowMs = 60 * 60 * 1000) {
