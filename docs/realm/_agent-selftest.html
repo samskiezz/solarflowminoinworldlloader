@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>agent window self-test</title><link rel="stylesheet" href="css/realm.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three/build/three.module.js" } }</script></head>
+<body><div id="realm-menus"></div><div id="out"></div>
+<script type="module">
+const mods = new URLSearchParams(location.search).get('m').split(',');
+const results = [];
+try {
+    for (const m of mods) {
+        const mod = await import(`./js/${m}.js`);
+        for (const f of mod.FEATURES) { let status = 'passed'; let error = null; try { const v = await Promise.race([Promise.resolve().then(() => f.test()), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 20000))]); if (v !== true) { status = 'failed'; error = `returned ${JSON.stringify(v)}`; } } catch (e) { status = 'failed'; error = e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : String(e); } results.push({ id: f.id, status, error }); }
+    }
+    window.__AGENT_SELFTEST__ = { results };
+} catch (e) { window.__AGENT_SELFTEST__ = { error: e.message, stack: e.stack }; }
+</script></body></html>
