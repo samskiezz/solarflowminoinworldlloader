@@ -10,19 +10,21 @@ const { defineConnector, expectOk } = require('./base');
 
 const base = (ctx) => ctx.creds.baseUrl.replace(/\/$/, '');
 const headers = (ctx) => ({ accept: 'application/json', 'x-v': String(ctx.creds.version || 1) });
+/** CDR prices are dollars as strings; cents are rounded to 4 decimals to avoid float noise. */
+const cents = (dollars) => Math.round(Number(dollars) * 1e6) / 1e4;
 
 /** Flatten a CDR plan detail into { supplyChargeCentsPerDay, rates: [{ name, centsPerKwh, times? }], feedIn: [{ name, centsPerKwh }] }. */
 function normaliseTariff(detail) {
     const contract = (detail.electricityContract) || (detail.electricity && detail.electricity.contract) || {};
     const out = { planId: detail.planId, brand: detail.brandName || detail.brand || null, displayName: detail.displayName || null, fuelType: detail.fuelType || 'ELECTRICITY', pricingModel: contract.pricingModel || null, supplyChargeCentsPerDay: null, rates: [], controlledLoad: [], feedIn: [], demand: [] };
     for (const t of contract.tariffPeriod || []) {
-        if (t.dailySupplyCharges != null && out.supplyChargeCentsPerDay == null) out.supplyChargeCentsPerDay = Number(t.dailySupplyCharges) * 100;
-        for (const r of (t.singleRate && t.singleRate.rates) || []) out.rates.push({ name: t.singleRate.displayName || 'Single rate', centsPerKwh: Number(r.unitPrice) * 100, volume: r.volume || null, period: t.displayName || null });
-        for (const tou of t.timeOfUseRates || []) for (const r of tou.rates || []) out.rates.push({ name: tou.displayName || tou.type, type: tou.type || null, centsPerKwh: Number(r.unitPrice) * 100, volume: r.volume || null, times: (tou.timeOfUse || []).map((x) => ({ days: x.days, start: x.startTime, end: x.endTime })), period: t.displayName || null });
+        if (t.dailySupplyCharges != null && out.supplyChargeCentsPerDay == null) out.supplyChargeCentsPerDay = cents(t.dailySupplyCharges);
+        for (const r of (t.singleRate && t.singleRate.rates) || []) out.rates.push({ name: t.singleRate.displayName || 'Single rate', centsPerKwh: cents(r.unitPrice), volume: r.volume || null, period: t.displayName || null });
+        for (const tou of t.timeOfUseRates || []) for (const r of tou.rates || []) out.rates.push({ name: tou.displayName || tou.type, type: tou.type || null, centsPerKwh: cents(r.unitPrice), volume: r.volume || null, times: (tou.timeOfUse || []).map((x) => ({ days: x.days, start: x.startTime, end: x.endTime })), period: t.displayName || null });
         for (const d of t.demandCharges || []) out.demand.push({ name: d.displayName, dollarsPerKwPerDay: Number(d.amount), start: d.startTime, end: d.endTime, days: d.days });
     }
-    for (const cl of contract.controlledLoad || []) for (const r of (cl.singleRate && cl.singleRate.rates) || []) out.controlledLoad.push({ name: cl.displayName, centsPerKwh: Number(r.unitPrice) * 100, supplyChargeCentsPerDay: cl.singleRate.dailySupplyCharge != null ? Number(cl.singleRate.dailySupplyCharge) * 100 : null });
-    for (const f of contract.solarFeedInTariff || []) { const rate = (f.singleTariff && f.singleTariff.rates && f.singleTariff.rates[0]) || (f.singleTariff && { unitPrice: f.singleTariff.amount }) || null; out.feedIn.push({ name: f.displayName, scheme: f.scheme || null, type: f.payerType || null, centsPerKwh: rate ? Number(rate.unitPrice) * 100 : null, timeVarying: (f.timeVaryingTariffs || []).map((t) => ({ type: t.type, centsPerKwh: Number(t.amount) * 100 })) }); }
+    for (const cl of contract.controlledLoad || []) for (const r of (cl.singleRate && cl.singleRate.rates) || []) out.controlledLoad.push({ name: cl.displayName, centsPerKwh: cents(r.unitPrice), supplyChargeCentsPerDay: cl.singleRate.dailySupplyCharge != null ? cents(cl.singleRate.dailySupplyCharge) : null });
+    for (const f of contract.solarFeedInTariff || []) { const rate = (f.singleTariff && f.singleTariff.rates && f.singleTariff.rates[0]) || (f.singleTariff && { unitPrice: f.singleTariff.amount }) || null; out.feedIn.push({ name: f.displayName, scheme: f.scheme || null, type: f.payerType || null, centsPerKwh: rate ? cents(rate.unitPrice) : null, timeVarying: (f.timeVaryingTariffs || []).map((t) => ({ type: t.type, centsPerKwh: cents(t.amount) })) }); }
     return out;
 }
 
