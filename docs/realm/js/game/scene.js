@@ -5,6 +5,7 @@
  */
 import * as THREE from '../../../vendor/three/build/three.module.js';
 import { TOWN_SIZE, LANDMARKS, LOTS, ROADS, TREES, DISTRICT, lotForJob, houseState, doorOf } from './town.js';
+import { GROWTH_LOTS } from './growth.js';
 import { has, instance, fitTo, pickFor, HOUSE_TYPES, TREE_TYPES, LANDMARK_MODELS, MANIFEST, assetsReady } from './assets.js';
 import { RoomEnvironment } from '../../../vendor/three/examples/jsm/environments/RoomEnvironment.js';
 import { Sky } from '../../../vendor/three/examples/jsm/objects/Sky.js';
@@ -211,7 +212,7 @@ export function buildTown(scene, { jobs = [], detail = 'full' } = {}) {
             const cars = ['cars/sedan', 'cars/suv', 'cars/taxi', 'cars/hatchback-sports', 'cars/delivery', 'cars/truck'].filter((k) => has(k));
             [[-18, -32, 0], [22, -32, 0], [-42, 14, Math.PI / 2], [44, 8, Math.PI / 2], [12, 44, 0], [-8, 44, 0]].forEach(([x, z, rot], i) => { if (!cars.length) return; const m = instance(cars[i % cars.length]); fitTo(m, { w: 2.2 }); m.position.set(x, 0, z); m.rotation.y = rot; props.add(m); });
             const built = detail === 'low' ? { placed: 0, missing: 0, skipped: true } : buildDistricts(props, { tune: (m) => tuneMaterials(m) }); props.userData.districts = built;
-            props.userData.neighbourhood = detail === 'low' ? null : buildNeighbourhood(props); props.userData.vegetation = buildVegetation(props, { count: detail === 'low' ? 150 : 1600, avoid: [...LOTS, ...DISTRICT_BLOCKS()], roads: ROADS, size: TOWN_SIZE });
+            props.userData.neighbourhood = detail === 'low' ? null : buildNeighbourhood(props); props.userData.vegetation = buildVegetation(props, { count: detail === 'low' ? 150 : 1600, avoid: [...LOTS, ...DISTRICT_BLOCKS(), ...GROWTH_LOTS], roads: ROADS, size: TOWN_SIZE });
             const districtKeys = MANIFEST.commercial.map((n) => `commercial/${n}`).filter((k) => has(k) && !/detail/.test(k));
             for (const b of DISTRICT) { if (!districtKeys.length) break; const m = instance(pickFor(`${b.x},${b.z}`, districtKeys)); fitTo(m, { w: b.w * 1.6, d: b.d * 1.6, h: b.h * 1.3 }); m.position.set(b.x, 0, b.z); tuneMaterials(m); props.add(m); }
             return 'models';

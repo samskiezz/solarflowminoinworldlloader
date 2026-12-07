@@ -56,7 +56,7 @@ ${css}
 html, body { height: 100%; }
 body { background: #0d1220; color: #e8ecf5; }
 </style>
-<script>document.body.dataset.phase = 'day'; document.body.dataset.theme = 'dusk'; document.body.classList.add('game');</script>
+<script>(function () { function mark() { var b = document.body; if (!b) return false; b.dataset.phase = 'day'; b.dataset.theme = 'dusk'; b.classList.add('game'); return true; } if (!mark()) document.addEventListener('DOMContentLoaded', mark); })();</script>
 <script src="solarflow-config.js"></script>
 ${body.trim()}
 `;

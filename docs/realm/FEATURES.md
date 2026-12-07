@@ -5,11 +5,11 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 
 | Metric | Value |
 |---|---|
-| Registered features | **872** |
-| Verified in Node (this run) | 497 passed, 0 failed |
-| Browser-verified (DOM) features | 375 |
-| Modules | 143 |
-| Generated | 2026-12-07T12:40:52.320Z |
+| Registered features | **881** |
+| Verified in Node (this run) | 503 passed, 0 failed |
+| Browser-verified (DOM) features | 378 |
+| Modules | 145 |
+| Generated | 2026-12-07T12:57:51.221Z |
 
 ## By area
 
@@ -20,7 +20,7 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | Crew simulation | 125 |
 | Shell | 86 |
 | Windows (game UI) | 277 |
-| 3D game world | 100 |
+| 3D game world | 109 |
 
 ## business/bank (3)
 
@@ -695,24 +695,43 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 1 | `game.neighbourhood.instanced` | Every suburb lot gets an instanced background house (fences, parked cars) and a job taking the lot hides it | browser |
 | 2 | `game.districts.build` | Districts build with whatever models are loaded and report what is missing | browser |
 
-## game/game (14)
+## game/game (15)
 
 | # | Feature | What it verifies | Runs in |
 |---|---|---|---|
-| 1 | `game.interiors.minionsGoInside` | A minion whose work is in a building walks to its door, goes inside to a spot, and comes back out when the work moves elsewhere | browser |
-| 2 | `game.interiors.playerSeesCrewInside` | Inside a room the player is confined by its walls, sees how many of the crew are there, and can talk to them | browser |
-| 3 | `game.start` | The game starts with the town, the player, the crew and job houses | browser |
-| 4 | `game.clockDrivesWorld` | Simulated clock drives day/night and weather in the world | browser |
-| 5 | `game.tutorialChain` | In-world tutorial objectives complete in order and pay credits | browser |
-| 6 | `game.houseAppears` | Creating a job raises a house with a quest marker | browser |
-| 7 | `game.floatingRewards` | Completed tasks and level-ups float reward text in the world | browser |
-| 8 | `game.interactKey` | E interacts with whatever is in front of the player | browser |
-| 9 | `game.minimap` | Town minimap with player, crew, houses and markers | browser |
-| 10 | `game.clickSelect` | Clicking a minion selects them and opens their sheet | browser |
-| 11 | `game.soundHooks` | World events trigger sound cues when sound is on | browser |
-| 12 | `game.hudToggle` | Shift+Z hides the HUD overlay | browser |
-| 13 | `game.realSites` | Mirrored real sites get houses on suburb lots, suburb labels in the overlay and the player can travel to a site or suburb | browser |
-| 14 | `game.persistPosition` | Player position is remembered between sessions | browser |
+| 1 | `game.growth.townGrows` | Signed-off work grows the town: new sites are surveyed, built up stage by stage and finished in the 3D town, and the minimap and tracker follow | browser |
+| 2 | `game.interiors.minionsGoInside` | A minion whose work is in a building walks to its door, goes inside to a spot, and comes back out when the work moves elsewhere | browser |
+| 3 | `game.interiors.playerSeesCrewInside` | Inside a room the player is confined by its walls, sees how many of the crew are there, and can talk to them | browser |
+| 4 | `game.start` | The game starts with the town, the player, the crew and job houses | browser |
+| 5 | `game.clockDrivesWorld` | Simulated clock drives day/night and weather in the world | browser |
+| 6 | `game.tutorialChain` | In-world tutorial objectives complete in order and pay credits | browser |
+| 7 | `game.houseAppears` | Creating a job raises a house with a quest marker | browser |
+| 8 | `game.floatingRewards` | Completed tasks and level-ups float reward text in the world | browser |
+| 9 | `game.interactKey` | E interacts with whatever is in front of the player | browser |
+| 10 | `game.minimap` | Town minimap with player, crew, houses and markers | browser |
+| 11 | `game.clickSelect` | Clicking a minion selects them and opens their sheet | browser |
+| 12 | `game.soundHooks` | World events trigger sound cues when sound is on | browser |
+| 13 | `game.hudToggle` | Shift+Z hides the HUD overlay | browser |
+| 14 | `game.realSites` | Mirrored real sites get houses on suburb lots, suburb labels in the overlay and the player can travel to a site or suburb | browser |
+| 15 | `game.persistPosition` | Player position is remembered between sessions | browser |
+
+## game/growth (6)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `game.growth.lots` | Expansion lots fill the four corner blocks, clear of roads, districts and the skyline ring | node + browser |
+| 2 | `game.growth.points` | Build points come from sign-offs, real sites, installs, population, index and days – never from nothing | node + browser |
+| 3 | `game.growth.plan` | Points build plots one stage at a time, the next site is surveyed while the last one is framed, and more points never un-build | node + browser |
+| 4 | `game.growth.changes` | Each survey, stage and finished building is reported once as the plan moves | node + browser |
+| 5 | `game.growth.builders` | By day one idle minion in four walks to the live site and works on it; busy, sleeping and night-time minions do not | node + browser |
+| 6 | `game.growth.inputs` | Inputs are read from the world and the real business model | node + browser |
+
+## game/growth-scene (2)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `game.growthScene.stages` | Each plot is drawn for its stage – stakes, slab, frame, then the finished building – and only changed plots are rebuilt | browser |
+| 2 | `game.growthScene.reload` | A reload draws the town as it stands, with no construction animation replayed | browser |
 
 ## game/interact (5)
 
