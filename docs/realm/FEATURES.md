@@ -5,11 +5,11 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 
 | Metric | Value |
 |---|---|
-| Registered features | **863** |
-| Verified in Node (this run) | 492 passed, 0 failed |
-| Browser-verified (DOM) features | 371 |
-| Modules | 141 |
-| Generated | 2026-12-07T12:21:10.002Z |
+| Registered features | **872** |
+| Verified in Node (this run) | 497 passed, 0 failed |
+| Browser-verified (DOM) features | 375 |
+| Modules | 143 |
+| Generated | 2026-12-07T12:40:52.320Z |
 
 ## By area
 
@@ -20,7 +20,7 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | Crew simulation | 125 |
 | Shell | 86 |
 | Windows (game UI) | 277 |
-| 3D game world | 91 |
+| 3D game world | 100 |
 
 ## business/bank (3)
 
@@ -695,22 +695,24 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 1 | `game.neighbourhood.instanced` | Every suburb lot gets an instanced background house (fences, parked cars) and a job taking the lot hides it | browser |
 | 2 | `game.districts.build` | Districts build with whatever models are loaded and report what is missing | browser |
 
-## game/game (12)
+## game/game (14)
 
 | # | Feature | What it verifies | Runs in |
 |---|---|---|---|
-| 1 | `game.start` | The game starts with the town, the player, the crew and job houses | browser |
-| 2 | `game.clockDrivesWorld` | Simulated clock drives day/night and weather in the world | browser |
-| 3 | `game.tutorialChain` | In-world tutorial objectives complete in order and pay credits | browser |
-| 4 | `game.houseAppears` | Creating a job raises a house with a quest marker | browser |
-| 5 | `game.floatingRewards` | Completed tasks and level-ups float reward text in the world | browser |
-| 6 | `game.interactKey` | E interacts with whatever is in front of the player | browser |
-| 7 | `game.minimap` | Town minimap with player, crew, houses and markers | browser |
-| 8 | `game.clickSelect` | Clicking a minion selects them and opens their sheet | browser |
-| 9 | `game.soundHooks` | World events trigger sound cues when sound is on | browser |
-| 10 | `game.hudToggle` | Shift+Z hides the HUD overlay | browser |
-| 11 | `game.realSites` | Mirrored real sites get houses on suburb lots, suburb labels in the overlay and the player can travel to a site or suburb | browser |
-| 12 | `game.persistPosition` | Player position is remembered between sessions | browser |
+| 1 | `game.interiors.minionsGoInside` | A minion whose work is in a building walks to its door, goes inside to a spot, and comes back out when the work moves elsewhere | browser |
+| 2 | `game.interiors.playerSeesCrewInside` | Inside a room the player is confined by its walls, sees how many of the crew are there, and can talk to them | browser |
+| 3 | `game.start` | The game starts with the town, the player, the crew and job houses | browser |
+| 4 | `game.clockDrivesWorld` | Simulated clock drives day/night and weather in the world | browser |
+| 5 | `game.tutorialChain` | In-world tutorial objectives complete in order and pay credits | browser |
+| 6 | `game.houseAppears` | Creating a job raises a house with a quest marker | browser |
+| 7 | `game.floatingRewards` | Completed tasks and level-ups float reward text in the world | browser |
+| 8 | `game.interactKey` | E interacts with whatever is in front of the player | browser |
+| 9 | `game.minimap` | Town minimap with player, crew, houses and markers | browser |
+| 10 | `game.clickSelect` | Clicking a minion selects them and opens their sheet | browser |
+| 11 | `game.soundHooks` | World events trigger sound cues when sound is on | browser |
+| 12 | `game.hudToggle` | Shift+Z hides the HUD overlay | browser |
+| 13 | `game.realSites` | Mirrored real sites get houses on suburb lots, suburb labels in the overlay and the player can travel to a site or suburb | browser |
+| 14 | `game.persistPosition` | Player position is remembered between sessions | browser |
 
 ## game/interact (5)
 
@@ -719,8 +721,25 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 1 | `game.interact.markers` | WoW-style ! and ? markers float over job houses | browser |
 | 2 | `game.interact.house` | Standing at a house and pressing E opens that job | browser |
 | 3 | `game.interact.npc` | Talking to a crew member opens chat and they remember it | browser |
-| 4 | `game.interact.landmark` | Entering a landmark opens its window (library → Codex) | browser |
+| 4 | `game.interact.landmark` | E at a building door takes you inside; the terminal inside opens its window (library → Codex); E at the exit brings you back to the street | browser |
 | 5 | `game.interact.labels` | Landmark labels describe what each building does | browser |
+
+## game/interior-scene (2)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `game.interiorScene.build` | Every room is built into the scene: floor, walls with a doorway, lamps, furniture, a terminal and an exit sign | browser |
+| 2 | `game.interiorScene.shapes` | Built-in furniture stands on the floor and fits its footprint (beds, shelves, desks, racks, pallets) | browser |
+
+## game/interiors (5)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `game.interiors.rooms` | Seven buildings have real interiors: walls with a door, furniture, work spots, a terminal and an exit | node + browser |
+| 2 | `game.interiors.walkable` | Every work spot, entrance, exit and terminal approach is clear of furniture and inside the walls | node + browser |
+| 3 | `game.interiors.apart` | Rooms sit far from the town and from each other; a position resolves to its room | node + browser |
+| 4 | `game.interiors.route` | A minion heading for work inside walks to the street door, steps in, takes a spot for its activity; leaving, it walks to the exit and steps out | node + browser |
+| 5 | `game.interiors.obstacles` | Room walls leave the doorway open and block everywhere else | node + browser |
 
 ## game/layout (3)
 

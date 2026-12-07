@@ -66,7 +66,8 @@ export function createEngine(canvas, { pixelRatio = Math.min(2, globalThis.devic
         const a = ((hourOfDay - 6) / 12) * Math.PI; // 6h → 0, 18h → π
         const day = hourOfDay >= 5.5 && hourOfDay <= 18.5;
         sun.position.set(Math.cos(a) * 120, Math.max(8, Math.sin(a) * 120), 40); sun.target.position.set(0, 0, 0);
-        skyU.sunPosition.value.copy(sun.position).normalize(); skyU.rayleigh.value = day ? 1.6 : 0.2; skyU.turbidity.value = state.weather === 'storm' ? 20 : 6; sky.visible = day || phase === 'dawn' || phase === 'dusk';
+        skyU.sunPosition.value.copy(sun.position).normalize(); skyU.rayleigh.value = day ? 1.6 : 0.2; skyU.turbidity.value = state.weather === 'storm' ? 20 : 6; sky.visible = !state.indoor && (day || phase === 'dawn' || phase === 'dusk');
+        if (state.indoor) { scene.background.set(0x07090f); scene.fog.color.set(0x07090f); }
         sun.intensity = day ? (0.6 + Math.max(0, Math.sin(a)) * 1.8) * (state.weather === 'storm' ? 0.4 : 1) : 0;
         sun.color.set(phase === 'dawn' || phase === 'dusk' ? 0xffc890 : 0xffffff);
         moon.position.set(-60, 90, -40); moon.intensity = day ? 0 : 0.35;
@@ -81,7 +82,9 @@ export function createEngine(canvas, { pixelRatio = Math.min(2, globalThis.devic
     function project(v3) { const p = new THREE.Vector3(v3.x, v3.y, v3.z).project(camera); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, behind: p.z > 1 }; }
     function setQuality({ shadows: sh = true, pixelRatio: pr = null, bloom = null } = {}) { renderer.shadowMap.enabled = Boolean(sh); sun.castShadow = Boolean(sh); if (bloom !== null) useComposer = Boolean(bloom && composer); scene.traverse((o) => { if (o.material) { const mats = Array.isArray(o.material) ? o.material : [o.material]; for (const m of mats) m.needsUpdate = true; } }); if (pr) renderer.setPixelRatio(pr); state.quality = { shadows: Boolean(sh), pixelRatio: pr || renderer.getPixelRatio() }; resize(); return state.quality; }
     resize();
-    return { renderer, scene, camera, sun, hemi, state, clock, resize, setPhase, setWeather, setQuality, groundPoint, pick, project, onUpdate: (fn) => { updaters.add(fn); return () => updaters.delete(fn); }, start() { if (!raf) raf = requestAnimationFrame(frame); }, stop() { if (raf) cancelAnimationFrame(raf); raf = null; last = null; }, renderOnce() { for (const fn of updaters) fn(0.016, clock.elapsed); renderer.render(scene, camera); state.frames++; }, dispose() { this.stop(); renderer.dispose(); } };
+    /** Indoors the sky is hidden and the surroundings go dark; the room's own lamps light it. */
+    function setIndoor(flag) { state.indoor = Boolean(flag); setPhase(state.phase, state.hourOfDay); return state.indoor; }
+    return { renderer, scene, camera, sun, hemi, state, clock, resize, setPhase, setWeather, setQuality, setIndoor, groundPoint, pick, project, onUpdate: (fn) => { updaters.add(fn); return () => updaters.delete(fn); }, start() { if (!raf) raf = requestAnimationFrame(frame); }, stop() { if (raf) cancelAnimationFrame(raf); raf = null; last = null; }, renderOnce() { for (const fn of updaters) fn(0.016, clock.elapsed); renderer.render(scene, camera); state.frames++; }, dispose() { this.stop(); renderer.dispose(); } };
 }
 
 function makeRain() {

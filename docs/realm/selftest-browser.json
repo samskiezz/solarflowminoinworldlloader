@@ -1,7 +1,7 @@
 {
- "at": "2026-10-17T14:53:20.852Z",
- "total": 852,
- "passed": 852,
+ "at": "2026-12-07T12:36:09.949Z",
+ "total": 872,
+ "passed": 872,
  "failed": 0,
  "results": [
   {
@@ -548,6 +548,48 @@
    "id": "policies.hooks",
    "module": "core/policies",
    "title": "Accessibility policies apply as body classes and CSS variables",
+   "status": "passed"
+  },
+  {
+   "id": "live.manifest",
+   "module": "core/live",
+   "title": "The live manifest declares five connectors with read-only tools and Claude",
+   "status": "passed"
+  },
+  {
+   "id": "live.mapServiceM8",
+   "module": "core/live",
+   "title": "ServiceM8 list pages with job records map to full jobs with description, money and a derived summary",
+   "status": "passed"
+  },
+  {
+   "id": "live.mapXero",
+   "module": "core/live",
+   "title": "Xero report payloads map to the finance summary, aged receivable rows and invoice pages",
+   "status": "passed"
+  },
+  {
+   "id": "live.buildModel",
+   "module": "core/live",
+   "title": "Live payloads build a real business model: sites, stages, receivables linked to jobs",
+   "status": "passed"
+  },
+  {
+   "id": "live.workPrompt",
+   "module": "core/live",
+   "title": "The work prompt carries each task record and passages; replies are parsed defensively",
+   "status": "passed"
+  },
+  {
+   "id": "live.syncAndWork",
+   "module": "core/live",
+   "title": "With a connector bridge and Claude present: sync rebuilds the model, failures are named per connector, live work walks tasks to sign-off",
+   "status": "passed"
+  },
+  {
+   "id": "live.absent",
+   "module": "core/live",
+   "title": "Outside a Claude artifact nothing pretends: no bridge, sync and work report unavailable",
    "status": "passed"
   },
   {
@@ -4433,6 +4475,30 @@
    "status": "passed"
   },
   {
+   "id": "win.live.absent",
+   "module": "windows/live",
+   "title": "Outside the artifact the window says plainly that nothing real is connected",
+   "status": "passed"
+  },
+  {
+   "id": "win.live.sync",
+   "module": "windows/live",
+   "title": "Connect pulls the real connectors, rebuilds the model and names the fix for a failed connector",
+   "status": "passed"
+  },
+  {
+   "id": "win.live.work",
+   "module": "windows/live",
+   "title": "Putting the minions to work produces researched, audited, reviewed outputs for real tasks",
+   "status": "passed"
+  },
+  {
+   "id": "win.live.ask",
+   "module": "windows/live",
+   "title": "Asking Ultron streams an answer from the real model and keeps the conversation",
+   "status": "passed"
+  },
+  {
    "id": "shell.registerWindows",
    "module": "shell",
    "title": "All window modules register with the window manager",
@@ -4586,6 +4652,48 @@
    "id": "game.layout.obstacles",
    "module": "game/layout",
    "title": "Blocking placements become obstacle boxes for steering",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiors.rooms",
+   "module": "game/interiors",
+   "title": "Seven buildings have real interiors: walls with a door, furniture, work spots, a terminal and an exit",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiors.walkable",
+   "module": "game/interiors",
+   "title": "Every work spot, entrance, exit and terminal approach is clear of furniture and inside the walls",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiors.apart",
+   "module": "game/interiors",
+   "title": "Rooms sit far from the town and from each other; a position resolves to its room",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiors.route",
+   "module": "game/interiors",
+   "title": "A minion heading for work inside walks to the street door, steps in, takes a spot for its activity; leaving, it walks to the exit and steps out",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiors.obstacles",
+   "module": "game/interiors",
+   "title": "Room walls leave the doorway open and block everywhere else",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiorScene.build",
+   "module": "game/interior-scene",
+   "title": "Every room is built into the scene: floor, walls with a doorway, lamps, furniture, a terminal and an exit sign",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiorScene.shapes",
+   "module": "game/interior-scene",
+   "title": "Built-in furniture stands on the floor and fits its footprint (beds, shelves, desks, racks, pallets)",
    "status": "passed"
   },
   {
@@ -4993,7 +5101,7 @@
   {
    "id": "game.interact.landmark",
    "module": "game/interact",
-   "title": "Entering a landmark opens its window (library → Codex)",
+   "title": "E at a building door takes you inside; the terminal inside opens its window (library → Codex); E at the exit brings you back to the street",
    "status": "passed"
   },
   {
@@ -5042,6 +5150,18 @@
    "id": "game.touch.buttons",
    "module": "game/touch",
    "title": "Interact and jump buttons",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiors.minionsGoInside",
+   "module": "game/game",
+   "title": "A minion whose work is in a building walks to its door, goes inside to a spot, and comes back out when the work moves elsewhere",
+   "status": "passed"
+  },
+  {
+   "id": "game.interiors.playerSeesCrewInside",
+   "module": "game/game",
+   "title": "Inside a room the player is confined by its walls, sees how many of the crew are there, and can talk to them",
    "status": "passed"
   },
   {

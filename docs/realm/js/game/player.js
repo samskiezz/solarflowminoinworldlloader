@@ -9,7 +9,7 @@ export const WORLD_HALF = 292;
 export function createPlayer(engine, { obstacles = () => [], position = { x: 0, z: 10 }, id = 'you', listen = true, element = null } = {}) {
     let chibi = buildChibi({ id, isPlayer: true });
     engine.scene.add(chibi);
-    const state = { pos: { ...position }, heading: Math.PI, moving: false, moveTarget: null, onArrive: null, y: 0, vy: 0, jumping: false, cam: { yaw: 0, pitch: 0.42, dist: 12 }, keys: new Set(), drag: null, dragged: false, anim: 'idle', lastMoved: 0, axis: { x: 0, y: 0 } };
+    const state = { pos: { ...position }, heading: Math.PI, moving: false, moveTarget: null, onArrive: null, y: 0, vy: 0, jumping: false, cam: { yaw: 0, pitch: 0.42, dist: 12 }, zone: null, keys: new Set(), drag: null, dragged: false, anim: 'idle', lastMoved: 0, axis: { x: 0, y: 0 } };
     chibi.position.set(state.pos.x, 0, state.pos.z); chibi.rotation.y = state.heading;
     const el = element || engine.renderer.domElement;
 
@@ -24,6 +24,7 @@ export function createPlayer(engine, { obstacles = () => [], position = { x: 0, 
     function onContextMenu(e) { if (e.target === el) e.preventDefault(); }
     function jump() { if (!state.jumping) { state.jumping = true; state.vy = 5.2; } }
 
+    const bound = (p) => (state.zone ? { x: Math.max(state.zone.x - state.zone.w / 2, Math.min(state.zone.x + state.zone.w / 2, p.x)), z: Math.max(state.zone.z - state.zone.d / 2, Math.min(state.zone.z + state.zone.d / 2 + 0.4, p.z)) } : clampToWorld(p, WORLD_HALF));
     const api = {
         get chibi() { return chibi; }, state,
         /** Swap the body for the rigged model once the character kit has loaded. */
@@ -33,6 +34,8 @@ export function createPlayer(engine, { obstacles = () => [], position = { x: 0, 
         moveTo(target, onArrive = null) { state.moveTarget = { x: target.x, z: target.z }; state.onArrive = onArrive; },
         stop() { state.moveTarget = null; state.onArrive = null; state.keys.clear(); },
         setPosition(p) { state.pos = { x: p.x, z: p.z }; chibi.position.set(p.x, state.y, p.z); },
+        /** Confine the player to a room (a rect { x, z, w, d }) or, with null, to the town. */
+        setZone(rect) { state.zone = rect || null; state.moveTarget = null; },
         press(k) { state.keys.add(k); }, release(k) { state.keys.delete(k); },
         setAxis(x, y) { state.axis = { x, y }; if (x || y) state.moveTarget = null; },
         jump,
@@ -48,11 +51,11 @@ export function createPlayer(engine, { obstacles = () => [], position = { x: 0, 
             if (len > 0) {
                 dir = { x: dir.x / len, z: dir.z / len };
                 let next = { x: state.pos.x + dir.x * speed * dt, z: state.pos.z + dir.z * speed * dt };
-                next = clampToWorld(resolveCollisions(next, obstacles(), 0.7), WORLD_HALF);
+                next = bound(resolveCollisions(next, obstacles(), 0.7));
                 moved = dist(state.pos, next); state.pos = next; state.heading = Math.atan2(dir.x, dir.z);
             } else if (state.moveTarget) {
                 const r = step(state.pos, state.moveTarget, { speed, dt, arrive: 0.5, boxes: obstacles(), margin: 0.7 });
-                moved = r.moved; state.heading = headingTo(state.pos, state.moveTarget); state.pos = clampToWorld(r.pos, WORLD_HALF);
+                moved = r.moved; state.heading = headingTo(state.pos, state.moveTarget); state.pos = bound(r.pos);
                 if (r.arrived || moved < 0.0005) { const cb = state.onArrive; state.moveTarget = null; state.onArrive = null; if (cb) cb(); }
             }
             if (state.jumping) { state.vy -= 14 * dt; state.y = Math.max(0, state.y + state.vy * dt); if (state.y === 0 && state.vy < 0) { state.jumping = false; state.vy = 0; } }

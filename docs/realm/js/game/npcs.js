@@ -2,6 +2,7 @@
 import { buildChibi, animate, face } from './characters.js';
 import { step, dist, headingTo } from './steer.js';
 import { placeFor, bubbleFor, ACTIVITY_ANIM } from './behaviour.js';
+import { hasRoom, routeFor, entranceOf, streetDoor, spotIn, roomOrigin } from './interiors.js';
 import { landmark } from './town.js';
 import { nameplate, bubble, needsWidget } from './overlay.js';
 import { mood } from '../sim/needs.js';
@@ -17,7 +18,9 @@ export function createNpcs(engine, overlay, { ctx, town, obstacles = () => [] })
         if (!n) {
             const chibi = buildChibi({ id: agent.id, role: agent.role, tier: agent.tier });
             const start = placeFor(agent, { jobs: ctx.jobs(), index, hourOfDay: ctx.world.clock.hourOfDay });
-            n = { agent, chibi, pos: { ...start.position }, target: { ...start.position }, place: start, anim: 'idle', bubbleText: null, bubbleUntil: 0, index };
+            // A minion whose work is inside a building starts inside it, at its spot.
+            const zone = start.inside && hasRoom(start.inside) ? start.inside : null; const at = zone ? spotIn(zone, index, start.activity) : start.position;
+            n = { agent, chibi, pos: { x: at.x, z: at.z }, target: { x: at.x, z: at.z }, place: start, zone, anim: 'idle', bubbleText: null, bubbleUntil: 0, index };
             chibi.position.set(n.pos.x, 0, n.pos.z); chibi.userData.agentId = agent.id; engine.scene.add(chibi); npcs.set(agent.id, n);
             overlay.add(`np:${agent.id}`, { el: nameplate({ name: agent.name, sub: agent.role, colour: agent.meta && agent.meta.hired === false ? '#cfd6e6' : '#ffd166', portrait: agent.meta && agent.meta.avatarUrl, tier: agent.tier, cls: agent.meta && agent.meta.hired === false ? 'townsfolk' : 'crew' }), anchor: chibi, offsetY: 2.1, maxDistance: 60 });
         }
@@ -28,7 +31,9 @@ export function createNpcs(engine, overlay, { ctx, town, obstacles = () => [] })
         return n;
     }
     const api = {
-        npcs, placeHook: null,
+        npcs, placeHook: null, entered: 0, left: 0,
+        /** Minions currently inside a room. */
+        inRoom(id) { return [...npcs.values()].filter((n) => n.zone === id); },
         sync() {
             const agents = ctx.world.agents; const ids = new Set(agents.map((a) => a.id));
             for (const [id, n] of npcs) if (!ids.has(id)) { engine.scene.remove(n.chibi); overlay.remove(`np:${id}`); overlay.remove(`bb:${id}`); npcs.delete(id); }
@@ -37,7 +42,8 @@ export function createNpcs(engine, overlay, { ctx, town, obstacles = () => [] })
                 let place = placeFor(agent, { jobs: ctx.jobs(), index, hourOfDay: ctx.world.clock.hourOfDay });
                 if (api.placeHook) place = api.placeHook(agent, place, index) || place;
                 if (place.place === 'house') { const door = town.houseDoor(place.jobId, ctx.jobs()); if (door) place.position = { x: door.x + (index % 3) * 1.2 - 1.2, z: door.z }; }
-                n.place = place; n.target = { ...place.position };
+                n.place = place; n.want = place.inside && hasRoom(place.inside) ? place.inside : null;
+                const route = routeFor({ zone: n.zone, want: n.want, index, activity: place.activity, street: place.position }); n.target = { x: route.target.x, z: route.target.z }; n.arrive = route.arrive;
                 const m = mood(agent.needs); const plate = overlay.get(`np:${agent.id}`); if (plate) { plate.querySelector('.ov-sub').textContent = `${MOOD_EMOJI[m.label] || ''} ${place.label || agent.role}`; }
                 const b = bubbleFor(agent, ctx.world.feed, ctx.world.time);
                 if (b && b.text !== n.bubbleText) { n.bubbleText = b.text; n.bubbleUntil = bubbleClock + 7; overlay.add(`bb:${agent.id}`, { el: bubble(b.text.slice(0, 90), b.kind === 'reflection' ? 'think' : b.kind === 'need' ? 'need' : 'say'), anchor: n.chibi, offsetY: 3.1, maxDistance: 45 }); }
@@ -48,12 +54,16 @@ export function createNpcs(engine, overlay, { ctx, town, obstacles = () => [] })
             bubbleClock += dt;
             for (const n of npcs.values()) {
                 const d = dist(n.pos, n.target);
-                if (d > 0.5) {
-                    const r = step(n.pos, n.target, { speed: NPC_SPEED, dt, arrive: 0.5, boxes: obstacles(), margin: 0.5, allowInside: n.place.inside });
+                if (d <= 0.9 && n.arrive) {
+                    // through the door: into the room, or back out to the street
+                    if (n.arrive === 'enter') { const e = entranceOf(n.want); n.zone = n.want; n.pos = { x: e.x + ((n.index % 3) - 1) * 0.7, z: e.z }; api.entered++; } else { const sd = streetDoor(n.zone) || { x: 0, z: 0 }; n.zone = null; n.pos = { x: sd.x + ((n.index % 3) - 1) * 0.8, z: sd.z }; api.left++; }
+                    const route = routeFor({ zone: n.zone, want: n.want, index: n.index, activity: n.place.activity, street: n.place.position }); n.target = { x: route.target.x, z: route.target.z }; n.arrive = route.arrive; n.anim = 'walk';
+                } else if (d > 0.5) {
+                    const r = step(n.pos, n.target, { speed: NPC_SPEED, dt, arrive: 0.5, boxes: obstacles(), margin: 0.5, allowInside: n.zone ? null : n.place.inside });
                     n.pos = r.pos; n.anim = 'walk'; face(n.chibi, headingTo(n.pos, n.target), dt, 8);
                 } else {
                     n.anim = ACTIVITY_ANIM[n.place.activity] || n.place.activity || 'idle';
-                    if (n.facePlayer) { /* awareness turns them toward the player */ } else if (n.place.place === 'house' || n.place.inside) { const lm = n.place.inside ? landmark(n.place.inside) : null; if (lm) face(n.chibi, headingTo(n.pos, { x: lm.x, z: lm.z }), dt, 6); }
+                    if (n.facePlayer) { /* awareness turns them toward the player */ } else if (n.zone) { const o = roomOrigin(n.zone); if (n.place.activity !== 'sleep') face(n.chibi, headingTo(n.pos, { x: n.pos.x, z: o.z - 100 }), dt, 6); } else if (n.place.place === 'house' || n.place.inside) { const lm = n.place.inside ? landmark(n.place.inside) : null; if (lm) face(n.chibi, headingTo(n.pos, { x: lm.x, z: lm.z }), dt, 6); }
                     if (n.place.place === 'campfire') face(n.chibi, headingTo(n.pos, { x: -12, z: 14 }), dt, 6);
                 }
                 n.chibi.position.set(n.pos.x, 0, n.pos.z);
