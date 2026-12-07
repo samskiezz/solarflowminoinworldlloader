@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const SKIP_DIRS = new Set(['node_modules', '.git', 'backups', 'artifacts', 'apps', 'genesis', 'vendor', 'builds', 'coverage']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'backups', 'artifacts', 'apps', 'genesis', 'vendor', 'builds', 'coverage', '.claude']);
 
 function walk(dir, out) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

@@ -1,5 +1,5 @@
 /** The player: third-person chibi with WASD/arrow movement, mouse-orbit camera, wheel zoom, click-to-move and jump. */
-import * as THREE from 'three';
+import * as THREE from '../../../vendor/three/build/three.module.js';
 import { buildChibi, animate, face } from './characters.js';
 import { step, resolveCollisions, clampToWorld, dist, headingTo } from './steer.js';
 

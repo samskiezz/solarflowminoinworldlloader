@@ -6,7 +6,7 @@
  * declarative – a placement names a model, a position, a size target – so a
  * missing model simply leaves a gap instead of breaking the town.
  */
-import * as THREE from 'three';
+import * as THREE from '../../../vendor/three/build/three.module.js';
 import { has, instance, fitTo } from './assets.js';
 import { DISTRICTS, STREETLIGHTS, sizeFor, districtObstacles } from './layout.js';
 import { SUBURB_LOTS } from './town.js';

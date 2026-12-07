@@ -64,8 +64,8 @@ export function runInsights(model, { now = new Date(), rules = RULES } = {}) {
     return out.sort((a, b) => (SEVERITY[b.severity] - SEVERITY[a.severity]) || ((b.impact || 0) - (a.impact || 0)));
 }
 
-export function applyState(findings, state = {}) {
-    const resolved = state.resolved || {}; const snoozed = state.snoozed || {}; const nowMs = Date.now();
+export function applyState(findings, state = {}, { now = Date.now() } = {}) {
+    const resolved = state.resolved || {}; const snoozed = state.snoozed || {}; const nowMs = now instanceof Date ? now.getTime() : Number(now);
     return findings.map((f) => ({ ...f, resolved: Boolean(resolved[f.id]), snoozed: Boolean(snoozed[f.id] && snoozed[f.id] > nowMs) })).filter((f) => !f.resolved && !f.snoozed);
 }
 

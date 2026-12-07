@@ -83,7 +83,7 @@ export function createBusiness({ store, bus = null, world = null, fetchFn = (...
         /* ---------- insights ---------- */
         findings({ owner = null, category = null, includeInfo = true } = {}) {
             if (!model) return [];
-            let list = applyState(model.insights || [], store.get('business.insights', {}));
+            let list = applyState(model.insights || [], store.get('business.insights', {}), { now: now() });
             if (owner) list = list.filter((f) => f.owner === owner); if (category) list = list.filter((f) => f.category === category); if (!includeInfo) list = list.filter((f) => f.severity !== 'info');
             return list;
         },

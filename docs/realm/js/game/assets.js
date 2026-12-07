@@ -7,7 +7,7 @@
  * procedural fallback, so the town appears instantly and upgrades as the
  * models arrive, and still renders when they cannot load at all.
  */
-import * as THREE from 'three';
+import * as THREE from '../../../vendor/three/build/three.module.js';
 import { GLTFLoader } from '../../../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from '../../../vendor/three/examples/jsm/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from '../../../vendor/three/examples/jsm/libs/meshopt_decoder.module.js';

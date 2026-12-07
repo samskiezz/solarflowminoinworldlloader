@@ -4,7 +4,7 @@
  * Industrial Yard and the square, their number following the simulation's
  * busy count. Two InstancedMesh draws, whatever the headcount.
  */
-import * as THREE from 'three';
+import * as THREE from '../../../vendor/three/build/three.module.js';
 
 export const CROWD_MAX = 600;
 export const WAYPOINTS = {

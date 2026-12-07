@@ -3,7 +3,7 @@
  * weather, and the town of Solarhaven – landmark buildings and one house per
  * job that visibly builds up as the job progresses.
  */
-import * as THREE from 'three';
+import * as THREE from '../../../vendor/three/build/three.module.js';
 import { TOWN_SIZE, LANDMARKS, LOTS, ROADS, TREES, DISTRICT, lotForJob, houseState, doorOf } from './town.js';
 import { has, instance, fitTo, pickFor, HOUSE_TYPES, TREE_TYPES, LANDMARK_MODELS, MANIFEST, assetsReady } from './assets.js';
 import { RoomEnvironment } from '../../../vendor/three/examples/jsm/environments/RoomEnvironment.js';

@@ -37,15 +37,18 @@ export function personaPrompt(agent, { company = 'the company', player = 'the in
 }
 
 export function createLlm({ store, fetchFn = (...a) => globalThis.fetch(...a), now = () => Date.now() } = {}) {
-    let last = 0; let inflight = Promise.resolve();
+    let last = 0; let inflight = Promise.resolve(); let sampler = null;
     const config = () => ({ ...DEFAULT_CONFIG, ...(store ? store.get('ui.llm', {}) : {}) });
     const api = {
         config,
-        configured() { const c = config(); return Boolean(c.enabled && c.model && c.baseURL && (c.apiKey || c.provider === 'local')); },
+        /** The page's own Claude (core/live.js): when set, crew dialogue uses it with no key or endpoint. */
+        setSampler(fn) { sampler = typeof fn === 'function' ? fn : null; api.install(); return Boolean(sampler); },
+        configured() { if (sampler) return true; const c = config(); return Boolean(c.enabled && c.model && c.baseURL && (c.apiKey || c.provider === 'local')); },
         save(patch) { if (store) store.set('ui.llm', { ...config(), ...patch }); api.install(); return config(); },
         async complete(input, options = {}) {
             const c = config(); if (!api.configured()) throw new Error('LLM not configured');
             const req = typeof input === 'string' ? { system: options.system || 'You are a helpful solar compliance crew member.', messages: [{ role: 'user', content: input }] } : input;
+            if (sampler) { const text = [req.system, ...req.messages.map((m) => `${m.role === 'assistant' ? 'You said' : 'They said'}: ${m.content}`), 'Reply in character with only what you say next.'].filter(Boolean).join('\n\n'); const run = async () => { const wait = Math.max(0, 800 - (now() - last)); if (wait) await new Promise((r) => setTimeout(r, wait)); last = now(); return String(await sampler(text)).trim(); }; inflight = inflight.then(run, run); return inflight; }
             const built = buildRequest(c, req);
             const run = async () => {
                 const wait = Math.max(0, c.rateLimitMs - (now() - last)); if (wait) await new Promise((r) => setTimeout(r, wait)); last = now();

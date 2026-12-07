@@ -5,7 +5,7 @@
  * renders before the models arrive or when they cannot load. Both share one
  * API: buildChibi() → group, animate(group, dt, anim), face(group, heading, dt).
  */
-import * as THREE from 'three';
+import * as THREE from '../../../vendor/three/build/three.module.js';
 import { has, instance, fitTo, pickFor, MANIFEST } from './assets.js';
 
 export const SKIN_TONES = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac, 0xa1665e];

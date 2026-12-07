@@ -14,15 +14,27 @@ async function boot() {
     registerWindows(ctx, modules);
     mountShell(ctx, { top: document.getElementById('realm-top'), bottom: document.getElementById('realm-bottom'), minimap: document.getElementById('realm-minimap'), dock: document.getElementById('realm-dock') });
     ctx.store.set('stats.sessions', (ctx.store.get('stats.sessions') || 0) + 1);
-    ctx.loadProducts('../data/cec-products.json');
-    ctx.loadLibrary('../data/knowledge');
-    ctx.loadProgramme('../data/programme.json');
+    // Data sits beside the realm folder; resolve it from this module so the realm runs from any page (its own, or the artifact's root page).
+    const DATA = new URL('../../data/', import.meta.url).href;
+    ctx.dataUrl = DATA;
+    ctx.loadProducts(`${DATA}cec-products.json`);
+    ctx.loadLibrary(`${DATA}knowledge`);
+    ctx.loadProgramme(`${DATA}programme.json`);
     // A sealed real-business snapshot shipped next to the site: offer to unseal it until a model is loaded.
-    ctx.business.probeShipped().then((url) => { if (url && !ctx.business.model) { ctx.refresh(); toast('Your sealed business snapshot is here – open Business (Shift+B) and unseal it with your passphrase', { kind: 'info', timeout: 9000 }); } });
+    ctx.business.probeShipped(`${DATA}business-snapshot.enc.json`).then((url) => { if (url && !ctx.business.model) { ctx.refresh(); toast('Your sealed business snapshot is here – open Business (Shift+B) and unseal it with your passphrase', { kind: 'info', timeout: 9000 }); } });
     // The real business: model from the server (or the cached/imported snapshot), mirrored into the world as houses and quests.
     ctx.business.load().then((model) => { if (model) { const r = ctx.business.syncWorld(); ctx.saveWorld(); if (r.created) toast(`${r.created} real sites added to Solarhaven`, { kind: 'ok' }); ctx.refresh(); } }).catch((error) => console.warn('business model unavailable', error));
     ctx.bus.on('business:loaded', () => { const r = ctx.business.syncWorld(); ctx.saveWorld(); ctx.refresh(); if (r.created) toast(`${r.created} real sites added to Solarhaven`, { kind: 'ok' }); });
     if (!storage) toast('Browser storage is unavailable – progress will not persist', { kind: 'warn', timeout: 8000 });
+
+    // The live bridge: inside a Claude artifact the page can read the owner's real connectors and ask Claude.
+    ctx.live.connect().then(async (live) => {
+        if (!live.available) return;
+        ctx.refresh();
+        if (live.canSync && ctx.store.get('live.enabled')) { const r = await live.sync(); if (r.ok) toast(`Live business synced: ${r.jobs} jobs, ${r.invoices} invoices, ${r.findings} findings`, { kind: 'ok', timeout: 6000 }); }
+        else toast('Your real business can be connected here – open Live (Alt+L) and press Connect', { kind: 'info', timeout: 9000 });
+    }).catch((error) => console.warn('live bridge', error));
+    ctx.bus.on('business:loaded', () => { ctx.world.workforce.sweep(ctx.world, { findings: ctx.world.findings || [] }); });
 
     // The world
     let game = null;
@@ -45,6 +57,7 @@ async function boot() {
         startAutosave(ctx);
         ctx.clock.start();
         window.REALM_READY = true;
+        if (ctx.live.available && !ctx.store.get('live.enabled')) ctx.open('live');
     };
     play.addEventListener('click', enter);
     if (new URLSearchParams(location.search).has('autoplay')) enter();

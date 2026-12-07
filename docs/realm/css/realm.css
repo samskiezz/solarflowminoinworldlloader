@@ -363,3 +363,9 @@ body.sunlight { --bg: #fff; --panel: #fff; --panel-2: #f2f2f2; --panel-3: #e6e6e
 body.large-targets .btn, body.large-targets .input, body.large-targets select, body.large-targets .tab { min-height: 44px; font-size: 15px; } body.large-targets .hotbar-slot { min-width: 56px; min-height: 56px; }
 body.no-flash .toast, body.no-flash .ov-float { animation: none !important; }
 .session-warning { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 90; background: var(--panel); border: 1px solid var(--warn); border-radius: 8px; padding: 8px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+
+/* ---------- Live window (2.13) ---------- */
+.live-outputs { display: grid; gap: 8px; } .live-output { border: 1px solid var(--border); border-left: 3px solid var(--ok); border-radius: 6px; padding: 8px 10px; background: var(--panel); }
+.live-output.rework { border-left-color: var(--warn); } .live-output p { margin: 4px 0; } .live-output header { margin-bottom: 4px; } .live-action { background: var(--panel-3); padding: 6px 8px; border-radius: 4px; white-space: pre-wrap; }
+.live-chat { max-height: 360px; overflow: auto; display: grid; gap: 8px; margin-bottom: 8px; } .live-turn { padding: 6px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--border); } .live-turn.user { background: var(--panel-3); }
+.live-text { white-space: pre-wrap; } .live-question { width: 100%; }

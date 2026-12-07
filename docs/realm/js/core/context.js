@@ -19,9 +19,10 @@ import { createAudio } from './audio.js';
 import { createCloud } from './cloud.js';
 import { createBusiness } from '../business/sync.js';
 import { createBridge } from './bridge.js';
-import { createLibrary, loadLibrary, mergePrivate } from '../domain/library.js';
+import { createLibrary, loadLibrary, mergePrivate, searchLibrary } from '../domain/library.js';
 import { Registers } from './registers.js';
 import { Policies } from './policies.js';
+import { createLive } from './live.js';
 
 export const LEGACY_DEFAULT_CREW = [
     { id: 'ATLAS', name: 'Atlas', role: 'Lead installer', tier: 2, traits: ['meticulous', 'steady'], avatar: '🧑‍🔧', skills: { installation: 450, commissioning: 220 } },
@@ -112,8 +113,10 @@ export function createContext({ storage = null, root = null, products = null, se
     ctx.loadProgramme = async (url) => { try { const res = await fetch(url); if (!res.ok) throw new Error(`HTTP ${res.status}`); const data = await res.json(); world.programme.load(data); world.programme.setMode(policies.automationAllowed() ? policies.get('automation.mode') : 'paused'); try { const sr = await fetch(url.replace(/programme\.json$/, 'programme-state.json')); if (sr.ok) { const st = await sr.json(); world.programme.adopt(st.state || {}); } } catch (e) { /* no nightly state shipped */ } bus.emit('programme:loaded', { total: data.total, signed: world.programme.summary().signedTotal }); return data; } catch (error) { bus.emit('programme:error', { error: error.message }); return null; } };
     ctx.loadLibrary = async (baseUrl) => { try { const lib = await loadLibrary(baseUrl); ctx.setLibrary(lib); return lib; } catch (error) { bus.emit('library:error', { error: error.message, baseUrl }); return ctx.library; } };
     ctx.bridge = createBridge(ctx);
-    bus.on('business:loaded', () => { world.findings = (business.model && business.model.findings) || []; });
-    if (business.model) world.findings = business.model.findings || [];
+    // The live bridge: the owner's real connectors and Claude, when the realm runs as a Claude artifact (core/live.js).
+    ctx.live = createLive(ctx, { now, searchLibrary });
+    bus.on('business:loaded', () => { world.findings = (business.model && (business.model.insights || business.model.findings)) || []; });
+    if (business.model) world.findings = business.model.insights || business.model.findings || [];
     world.on((entry) => { bus.emit('world:event', entry); bus.emit(`world:${entry.type}`, entry); });
     if (products) ctx.setProducts(products);
     return ctx;

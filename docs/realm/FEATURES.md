@@ -5,21 +5,21 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 
 | Metric | Value |
 |---|---|
-| Registered features | **852** |
-| Verified in Node (this run) | 485 passed, 0 failed |
-| Browser-verified (DOM) features | 367 |
-| Modules | 139 |
-| Generated | 2026-10-17T14:51:34.092Z |
+| Registered features | **863** |
+| Verified in Node (this run) | 492 passed, 0 failed |
+| Browser-verified (DOM) features | 371 |
+| Modules | 141 |
+| Generated | 2026-12-07T12:21:10.002Z |
 
 ## By area
 
 | Area | Features |
 |---|---|
-| Core shell | 117 |
+| Core shell | 124 |
 | Solar engineering domain | 160 |
 | Crew simulation | 125 |
 | Shell | 86 |
-| Windows (game UI) | 273 |
+| Windows (game UI) | 277 |
 | 3D game world | 91 |
 
 ## business/bank (3)
@@ -257,6 +257,18 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 6 | `core.keys.persist` | Bindings persist through the store | node + browser |
 | 7 | `core.keys.reset` | Reset to defaults | node + browser |
 | 8 | `core.keys.list` | List bindings with default markers | node + browser |
+
+## core/live (7)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `live.manifest` | The live manifest declares five connectors with read-only tools and Claude | node + browser |
+| 2 | `live.mapServiceM8` | ServiceM8 list pages with job records map to full jobs with description, money and a derived summary | node + browser |
+| 3 | `live.mapXero` | Xero report payloads map to the finance summary, aged receivable rows and invoice pages | node + browser |
+| 4 | `live.buildModel` | Live payloads build a real business model: sites, stages, receivables linked to jobs | node + browser |
+| 5 | `live.workPrompt` | The work prompt carries each task record and passages; replies are parsed defensively | node + browser |
+| 6 | `live.syncAndWork` | With a connector bridge and Claude present: sync rebuilds the model, failures are named per connector, live work walks tasks to sign-off | node + browser |
+| 7 | `live.absent` | Outside a Claude artifact nothing pretends: no bridge, sync and work report unavailable | node + browser |
 
 ## core/llm (6)
 
@@ -1335,6 +1347,15 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 3 | `win.library.study` | The study log lists what each minion has read from the library | browser |
 | 4 | `win.library.harvest` | The harvest tab explains the harvester and offers the private-index import | browser |
 | 5 | `win.library.empty` | With nothing harvested the shelf says so instead of breaking | browser |
+
+## windows/live (4)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `win.live.absent` | Outside the artifact the window says plainly that nothing real is connected | browser |
+| 2 | `win.live.sync` | Connect pulls the real connectors, rebuilds the model and names the fix for a failed connector | browser |
+| 3 | `win.live.work` | Putting the minions to work produces researched, audited, reviewed outputs for real tasks | browser |
+| 4 | `win.live.ask` | Asking Ultron streams an answer from the real model and keeps the conversation | browser |
 
 ## windows/loads (6)
 

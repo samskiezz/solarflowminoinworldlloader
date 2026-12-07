@@ -7,6 +7,7 @@ module.exports = [
     {
         ignores: [
             'node_modules/**',
+            '.claude/**',
             'backups/**',
             'artifacts/**',
             'apps/**',
@@ -27,6 +28,8 @@ module.exports = [
             'smart-initialization.js',
             'vps-deploy.js',
             'vps-persistence.js',
+            // Earlier server variants, restored and kept for reference.
+            'server_broken_1770508567.js', 'server_corrupted.js', 'server_working.js', 'simple_server.js',
             'scripts/**',
         ]
     },
