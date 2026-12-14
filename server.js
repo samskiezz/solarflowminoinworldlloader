@@ -29,7 +29,9 @@ const BusinessService = require('./src/business/BusinessService');
 
 const STATE_KEY = 'frontend-state';
 /** Feature areas built for the thousand-feature programme: each exports mount(app, deps); a missing area is skipped. */
-const AREAS = ['platform', 'reliability', 'governance', 'accounts', 'documents', 'telemetry', 'notify'];
+// The platform area owns the whole /api/v1 prefix and ends with its own not-found handler, so it is mounted last:
+// every other area claims its /api/v1/<area> paths first.
+const AREAS = ['reliability', 'governance', 'accounts', 'documents', 'telemetry', 'notify', 'platform'];
 
 function asyncRoute(handler) {
     return (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
@@ -79,6 +81,9 @@ class SolarFlowServer {
         app.use((req, res, next) => {
             req.id = req.get('X-Request-Id') || crypto.randomUUID();
             res.setHeader('X-Request-Id', req.id);
+            // Every finished request feeds the reliability area's service-level objectives.
+            const started = process.hrtime.bigint();
+            res.on('finish', () => { const r = this.areas && this.areas.reliability; if (r && typeof r.observe === 'function') r.observe(req, res, Number(process.hrtime.bigint() - started) / 1e6); });
             next();
         });
 
