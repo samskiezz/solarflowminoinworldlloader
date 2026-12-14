@@ -1,0 +1,3239 @@
+{
+ "about": "Hand-reviewed backing for programme items: each item lists the named, passing tests that exercise it (realm self-tests by id, server tests by name). \"limits\" says plainly where a tested piece is not yet reachable or needs something that is not installed.",
+ "items": {
+  "1": {
+   "title": "Email verification",
+   "tests": [
+    "accounts.tokens.emailVerification hands a message to the sender and burns the token once"
+   ]
+  },
+  "2": {
+   "title": "Password reset",
+   "tests": [
+    "password reset: always 202, the link goes to mail only, and old sessions die",
+    "accounts.tokens.passwordReset does not leak existence, expires and supersedes older tokens"
+   ]
+  },
+  "3": {
+   "title": "Passkey authentication",
+   "tests": [
+    "accounts.passkeys.register accepts none and packed self-attestation for ES256 and RS256 keys",
+    "accounts.passkeys.register rejects wrong challenge, RP hash, origin, missing presence, bad self-attestation and expired challenges",
+    "accounts.passkeys.assert verifies ES256 and RS256 signatures and detects stale counters"
+   ]
+  },
+  "4": {
+   "title": "Authenticator app support",
+   "tests": [
+    "authenticator app: enrol, confirm, required at sign-in, replay refused, recovery code works once",
+    "accounts.totp matches the RFC 6238 and RFC 4226 test vectors",
+    "accounts.mfa.totpEnrolment confirms with a live code, blocks replay and issues recovery codes"
+   ]
+  },
+  "5": {
+   "title": "MFA recovery codes",
+   "tests": [
+    "accounts.mfa.recoveryCodes are stored hashed and work exactly once",
+    "authenticator app: enrol, confirm, required at sign-in, replay refused, recovery code works once"
+   ]
+  },
+  "6": {
+   "title": "Enterprise SAML login",
+   "tests": [
+    "accounts.saml.login builds a POST-binding AuthnRequest and the SP metadata",
+    "accounts.saml.response verifies a signed assertion against the IdP certificate and maps attributes",
+    "accounts.saml.response accepts a Response-level signature (SHA-1 and SHA-256) and rejects tampering or wrong keys",
+    "accounts.saml.response enforces audience, recipient, time window, status, issuer and request binding"
+   ]
+  },
+  "7": {
+   "title": "OpenID Connect login",
+   "tests": [
+    "accounts.oidc.flow runs discovery, PKCE authorization code exchange and id_token verification",
+    "accounts.oidc.idToken rejects wrong issuer, audience, nonce, expiry and unknown signing keys"
+   ]
+  },
+  "8": {
+   "title": "Team invitation links",
+   "tests": [
+    "organisations: owner invites by mail, invitee joins, roles and membership are enforced"
+   ]
+  },
+  "9": {
+   "title": "Expiring invitations",
+   "tests": [
+    "accounts.tokens.invitations expire after the policy days, can be revoked and create accounts on acceptance"
+   ]
+  },
+  "10": {
+   "title": "Organization switching",
+   "tests": [
+    "accounts.sessions.switchOrg re-issues the token with the new organisation claim for members only"
+   ]
+  },
+  "11": {
+   "title": "Custom organization roles",
+   "tests": [
+    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies"
+   ]
+  },
+  "12": {
+   "title": "Project-specific permissions",
+   "tests": [
+    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies"
+   ]
+  },
+  "14": {
+   "title": "Temporary contractor access",
+   "tests": [
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+   ]
+  },
+  "15": {
+   "title": "Customer guest accounts",
+   "tests": [
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+   ]
+  },
+  "16": {
+   "title": "Read-only auditor accounts",
+   "tests": [
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+   ]
+  },
+  "17": {
+   "title": "Active session management",
+   "tests": [
+    "sessions are listed, revocable, and time out when idle"
+   ]
+  },
+  "18": {
+   "title": "Remote session revocation",
+   "tests": [
+    "sessions are listed, revocable, and time out when idle",
+    "accounts.sessions.lifecycle issues JWTs bound to session records, times out idle sessions and revokes remotely"
+   ]
+  },
+  "19": {
+   "title": "Suspicious login alerts",
+   "tests": [
+    "accounts.sessions.loginHistory flags new devices, new networks and logins after failures and alerts the user"
+   ]
+  },
+  "20": {
+   "title": "Login history dashboard",
+   "tests": [
+    "accounts.sessions.loginHistory flags new devices, new networks and logins after failures and alerts the user"
+   ]
+  },
+  "21": {
+   "title": "Configurable session timeouts",
+   "tests": [
+    "sessions are listed, revocable, and time out when idle",
+    "accounts.policies validate ranges and layer org overrides over platform defaults"
+   ]
+  },
+  "22": {
+   "title": "Trusted device management",
+   "tests": [
+    "accounts.sessions.trustedDevices skip MFA until they expire or are revoked, taking their sessions with them"
+   ]
+  },
+  "24": {
+   "title": "Account deletion requests",
+   "tests": [
+    "accounts.users.deletion waits for the cooling-off period, can be cancelled, then anonymises"
+   ]
+  },
+  "26": {
+   "title": "User profile photos",
+   "tests": [
+    "accounts.users.profile photo size limit, time zone, language and localisation"
+   ]
+  },
+  "27": {
+   "title": "User timezone preferences",
+   "tests": [
+    "accounts.users.profile photo size limit, time zone, language and localisation"
+   ]
+  },
+  "29": {
+   "title": "Notification preference profiles",
+   "tests": [
+    "accounts.users.notificationProfiles resolve presets and overrides; security alerts stay on"
+   ]
+  },
+  "30": {
+   "title": "Delegated organization administration",
+   "tests": [
+    "accounts.orgs.delegatedAdmin scopes expire and only owners/admins can delegate"
+   ]
+  },
+  "31": {
+   "title": "Organization domain verification",
+   "tests": [
+    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on"
+   ]
+  },
+  "32": {
+   "title": "Domain-based invitation restrictions",
+   "tests": [
+    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on"
+   ]
+  },
+  "33": {
+   "title": "Automated employee provisioning",
+   "tests": [
+    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates"
+   ]
+  },
+  "34": {
+   "title": "Automated employee deprovisioning",
+   "tests": [
+    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates"
+   ]
+  },
+  "36": {
+   "title": "API token expiration",
+   "tests": [
+    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history"
+   ]
+  },
+  "37": {
+   "title": "API token scopes",
+   "tests": [
+    "platform.tokens: scoped tokens are created once in plaintext, stored hashed, listed without secrets and enforce scopes",
+    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history"
+   ]
+  },
+  "38": {
+   "title": "API token usage history",
+   "tests": [
+    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history"
+   ]
+  },
+  "39": {
+   "title": "Organization ownership transfer",
+   "tests": [
+    "accounts.orgs.ownershipTransfer requires acceptance with the token before expiry"
+   ]
+  },
+  "40": {
+   "title": "Inactive account suspension",
+   "tests": [
+    "accounts.users.inactiveSuspension suspends idle accounts and recovery reactivates them"
+   ]
+  },
+  "41": {
+   "title": "User access reviews",
+   "tests": [
+    "accounts.records.accessReview snapshots members, applies keep/reduce/remove and journals the changes"
+   ]
+  },
+  "43": {
+   "title": "Terms acceptance tracking",
+   "tests": [
+    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal"
+   ]
+  },
+  "44": {
+   "title": "Privacy consent history",
+   "tests": [
+    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal"
+   ]
+  },
+  "45": {
+   "title": "Installer identity verification",
+   "tests": [
+    "accounts.records.identity verification records are decided by someone else and feed the accreditation profile"
+   ]
+  },
+  "47": {
+   "title": "Accreditation expiry reminders",
+   "tests": [
+    "accounts.records.expiryReminders fire once per horizon and once more after expiry"
+   ]
+  },
+  "48": {
+   "title": "Organization branding settings",
+   "tests": [
+    "accounts.orgs.branding validates colours and logo size; directory searches members"
+   ]
+  },
+  "49": {
+   "title": "Team membership directory",
+   "tests": [
+    "accounts.orgs.branding validates colours and logo size; directory searches members"
+   ]
+  },
+  "50": {
+   "title": "Emergency administrator recovery",
+   "tests": [
+    "accounts.sessions.breakGlass single-use emergency key creates an audited short-lived admin session and alerts owners"
+   ]
+  },
+  "51": {
+   "title": "Reusable project templates",
+   "tests": [
+    "projects.templatesClonesBulk"
+   ]
+  },
+  "52": {
+   "title": "Project cloning wizard",
+   "tests": [
+    "projects.templatesClonesBulk"
+   ]
+  },
+  "54": {
+   "title": "Project archive workflow",
+   "tests": [
+    "projects.archiveRestore"
+   ]
+  },
+  "55": {
+   "title": "Archived project restoration",
+   "tests": [
+    "projects.archiveRestore"
+   ]
+  },
+  "59": {
+   "title": "Project dependency tracking",
+   "tests": [
+    "projects.dependenciesPortfolio"
+   ]
+  },
+  "60": {
+   "title": "Project milestone calendar",
+   "tests": [
+    "projects.milestonesCalendar"
+   ]
+  },
+  "61": {
+   "title": "Project baseline snapshots",
+   "tests": [
+    "projects.baselinesChanges"
+   ]
+  },
+  "62": {
+   "title": "Project change requests",
+   "tests": [
+    "projects.baselinesChanges"
+   ]
+  },
+  "63": {
+   "title": "Change impact summaries",
+   "tests": [
+    "projects.baselinesChanges"
+   ]
+  },
+  "77": {
+   "title": "Project budget baselines",
+   "tests": [
+    "projects.baselinesChanges"
+   ]
+  },
+  "78": {
+   "title": "Budget variance alerts",
+   "tests": [
+    "projects.workloadBudgetProfit"
+   ]
+  },
+  "81": {
+   "title": "Project handover checklist",
+   "tests": [
+    "projects.cancellationClosure"
+   ]
+  },
+  "82": {
+   "title": "Customer approval milestones",
+   "tests": [
+    "projects.milestonesCalendar"
+   ]
+  },
+  "85": {
+   "title": "Portfolio dependency views",
+   "tests": [
+    "projects.dependenciesPortfolio"
+   ]
+  },
+  "88": {
+   "title": "Project merge assistance",
+   "tests": [
+    "projects.duplicatesMerge"
+   ]
+  },
+  "91": {
+   "title": "Custom project fields",
+   "tests": [
+    "projects.completenessFieldsNaming"
+   ]
+  },
+  "92": {
+   "title": "Conditional project forms",
+   "tests": [
+    "projects.completenessFieldsNaming"
+   ]
+  },
+  "93": {
+   "title": "Project naming conventions",
+   "tests": [
+    "projects.completenessFieldsNaming"
+   ]
+  },
+  "94": {
+   "title": "Project document requirements",
+   "tests": [
+    "projects.documentsEscalationsComms"
+   ]
+  },
+  "95": {
+   "title": "Project escalation policies",
+   "tests": [
+    "projects.documentsEscalationsComms"
+   ]
+  },
+  "96": {
+   "title": "Project communication log",
+   "tests": [
+    "projects.documentsEscalationsComms"
+   ]
+  },
+  "99": {
+   "title": "Project cancellation workflow",
+   "tests": [
+    "projects.cancellationClosure"
+   ]
+  },
+  "100": {
+   "title": "Project closure approvals",
+   "tests": [
+    "projects.cancellationClosure"
+   ]
+  },
+  "102": {
+   "title": "Geotagged survey photographs",
+   "tests": [
+    "survey.photo.record",
+    "survey.photo.near"
+   ]
+  },
+  "103": {
+   "title": "Roof geometry capture",
+   "tests": [
+    "survey.polygon.area",
+    "survey.polygon.edges",
+    "survey.roofPlane"
+   ]
+  },
+  "104": {
+   "title": "Roof pitch measurement",
+   "tests": [
+    "survey.pitch"
+   ]
+  },
+  "105": {
+   "title": "Roof azimuth measurement",
+   "tests": [
+    "survey.azimuth"
+   ]
+  },
+  "106": {
+   "title": "Roof material classification",
+   "tests": [
+    "survey.material"
+   ]
+  },
+  "107": {
+   "title": "Roof condition assessment",
+   "tests": [
+    "survey.condition"
+   ]
+  },
+  "108": {
+   "title": "Structural load inputs",
+   "tests": [
+    "survey.structuralLoad"
+   ]
+  },
+  "109": {
+   "title": "Roof exclusion zones",
+   "tests": [
+    "survey.exclusions"
+   ]
+  },
+  "112": {
+   "title": "Roof setback configuration",
+   "tests": [
+    "survey.setbacks"
+   ]
+  },
+  "113": {
+   "title": "Shading obstacle mapping",
+   "tests": [
+    "shading.obstacle",
+    "shading.register"
+   ]
+  },
+  "114": {
+   "title": "Seasonal shading analysis",
+   "tests": [
+    "shading.seasonal.none",
+    "shading.seasonal.winterTree",
+    "shading.seasonal.eastHill"
+   ]
+  },
+  "115": {
+   "title": "Horizon profile import",
+   "tests": [
+    "shading.horizon.parse",
+    "shading.horizon.interpolate"
+   ]
+  },
+  "117": {
+   "title": "Drone survey import",
+   "tests": [
+    "survey.pointCloud.parse",
+    "survey.pointCloud.fit"
+   ]
+  },
+  "118": {
+   "title": "LiDAR survey import",
+   "tests": [
+    "survey.pointCloud.parse",
+    "survey.pointCloud.fit"
+   ]
+  },
+  "119": {
+   "title": "Multiple roof planes",
+   "tests": [
+    "survey.planes.summary"
+   ]
+  },
+  "127": {
+   "title": "Cable route planning",
+   "tests": [
+    "electrical.route.evaluate",
+    "electrical.route.plan"
+   ]
+  },
+  "131": {
+   "title": "Conduit fill calculations",
+   "tests": [
+    "electrical.conduitFill"
+   ]
+  },
+  "132": {
+   "title": "Earthing layout editor",
+   "tests": [
+    "electrical.earthing"
+   ]
+  },
+  "134": {
+   "title": "Existing circuit inventory",
+   "tests": [
+    "electrical.circuitInventory"
+   ]
+  },
+  "135": {
+   "title": "Single-line diagram generation",
+   "tests": [
+    "electrical.sld"
+   ]
+  },
+  "136": {
+   "title": "Design revision comparison",
+   "tests": [
+    "survey.revision.diff"
+   ]
+  },
+  "137": {
+   "title": "Design approval signatures",
+   "tests": [
+    "survey.approval"
+   ]
+  },
+  "138": {
+   "title": "Design assumption annotations",
+   "tests": [
+    "survey.assumptions"
+   ]
+  },
+  "139": {
+   "title": "Wind region inputs",
+   "tests": [
+    "survey.windRegion"
+   ]
+  },
+  "140": {
+   "title": "Corrosion exposure classification",
+   "tests": [
+    "survey.corrosion"
+   ]
+  },
+  "141": {
+   "title": "Bushfire exposure assessment",
+   "tests": [
+    "survey.bushfire"
+   ]
+  },
+  "142": {
+   "title": "Flood exposure assessment",
+   "tests": [
+    "survey.flood"
+   ]
+  },
+  "143": {
+   "title": "Heritage constraint tracking",
+   "tests": [
+    "survey.heritage"
+   ]
+  },
+  "144": {
+   "title": "Site access constraints",
+   "tests": [
+    "survey.access"
+   ]
+  },
+  "145": {
+   "title": "Fall protection planning",
+   "tests": [
+    "survey.fallProtection"
+   ]
+  },
+  "147": {
+   "title": "Installation material takeoffs",
+   "tests": [
+    "survey.takeoff"
+   ]
+  },
+  "152": {
+   "title": "Battery chemistry comparison",
+   "tests": [
+    "storage.chemistry.compare"
+   ]
+  },
+  "153": {
+   "title": "Battery cycle-life modelling",
+   "tests": [
+    "storage.cycleLife"
+   ]
+  },
+  "154": {
+   "title": "Battery degradation forecasts",
+   "tests": [
+    "storage.degradation"
+   ]
+  },
+  "159": {
+   "title": "Battery enclosure selection",
+   "tests": [
+    "storage.enclosure"
+   ]
+  },
+  "167": {
+   "title": "Islanding configuration review",
+   "tests": [
+    "storage.islanding"
+   ]
+  },
+  "168": {
+   "title": "Transfer switch compatibility",
+   "tests": [
+    "storage.transferSwitch"
+   ]
+  },
+  "169": {
+   "title": "Hybrid inverter compatibility",
+   "tests": [
+    "storage.hybridCompat"
+   ]
+  },
+  "170": {
+   "title": "Parallel battery compatibility",
+   "tests": [
+    "storage.parallelCompat"
+   ]
+  },
+  "171": {
+   "title": "Battery firmware compatibility",
+   "tests": [
+    "storage.firmwareCompat"
+   ]
+  },
+  "173": {
+   "title": "Battery state-of-health trends",
+   "tests": [
+    "storage.sohTrend"
+   ]
+  },
+  "174": {
+   "title": "Battery imbalance detection",
+   "tests": [
+    "storage.imbalance"
+   ]
+  },
+  "175": {
+   "title": "Battery temperature alerts",
+   "tests": [
+    "storage.temperature"
+   ]
+  },
+  "176": {
+   "title": "Battery recall matching",
+   "tests": [
+    "storage.recall"
+   ]
+  },
+  "177": {
+   "title": "Battery replacement planning",
+   "tests": [
+    "storage.replacement"
+   ]
+  },
+  "178": {
+   "title": "Battery recycling records",
+   "tests": [
+    "storage.recycling"
+   ]
+  },
+  "179": {
+   "title": "EV charger sizing",
+   "tests": [
+    "electrification.evSizing"
+   ]
+  },
+  "180": {
+   "title": "EV charging schedules",
+   "tests": [
+    "electrification.schedule"
+   ]
+  },
+  "181": {
+   "title": "Solar surplus EV charging",
+   "tests": [
+    "electrification.surplus"
+   ]
+  },
+  "182": {
+   "title": "Dynamic charger load balancing",
+   "tests": [
+    "electrification.dynamicBalance"
+   ]
+  },
+  "183": {
+   "title": "Vehicle charging priorities",
+   "tests": [
+    "electrification.schedule"
+   ]
+  },
+  "184": {
+   "title": "Vehicle-to-home compatibility tracking",
+   "tests": [
+    "electrification.v2h"
+   ]
+  },
+  "185": {
+   "title": "Vehicle-to-grid eligibility tracking",
+   "tests": [
+    "electrification.v2g"
+   ]
+  },
+  "186": {
+   "title": "Charger installation checklists",
+   "tests": [
+    "electrification.checklist"
+   ]
+  },
+  "192": {
+   "title": "Flexible load inventory",
+   "tests": [
+    "electrification.flexibleLoads"
+   ]
+  },
+  "193": {
+   "title": "Load shedding priorities",
+   "tests": [
+    "electrification.shedding"
+   ]
+  },
+  "194": {
+   "title": "Demand response participation settings",
+   "tests": [
+    "electrification.demandResponse"
+   ]
+  },
+  "195": {
+   "title": "Virtual power plant comparison",
+   "tests": [
+    "electrification.vppCompare"
+   ]
+  },
+  "196": {
+   "title": "VPP contract constraint tracking",
+   "tests": [
+    "electrification.vppConstraints"
+   ]
+  },
+  "197": {
+   "title": "Battery reserve configuration",
+   "tests": [
+    "storage.reserve"
+   ]
+  },
+  "198": {
+   "title": "Storm preparation charging",
+   "tests": [
+    "storage.stormPrep"
+   ]
+  },
+  "200": {
+   "title": "Electrification upgrade roadmaps",
+   "tests": [
+    "electrification.roadmap"
+   ]
+  },
+  "301": {
+   "title": "Drag-and-drop document batches",
+   "tests": [
+    "documents.upload.batch"
+   ]
+  },
+  "302": {
+   "title": "Resumable document uploads",
+   "tests": [
+    "documents.upload.resumable"
+   ]
+  },
+  "303": {
+   "title": "Upload integrity checks",
+   "tests": [
+    "documents.upload.integrity"
+   ]
+  },
+  "304": {
+   "title": "Document malware scanning",
+   "tests": [
+    "documents.scan.malware"
+   ]
+  },
+  "305": {
+   "title": "Encrypted document storage",
+   "tests": [
+    "documents.storage.encrypted"
+   ]
+  },
+  "306": {
+   "title": "Document retention policies",
+   "tests": [
+    "documents.retention.policy"
+   ]
+  },
+  "307": {
+   "title": "Document legal holds",
+   "tests": [
+    "documents.retention.legalHold"
+   ]
+  },
+  "308": {
+   "title": "Document version histories",
+   "tests": [
+    "documents.versions.history"
+   ]
+  },
+  "309": {
+   "title": "Document checkout locking",
+   "tests": [
+    "documents.versions.checkout"
+   ]
+  },
+  "310": {
+   "title": "Document approval workflows",
+   "tests": [
+    "documents.approvals.workflow"
+   ]
+  },
+  "311": {
+   "title": "Document supersession warnings",
+   "tests": [
+    "documents.versions.supersession"
+   ]
+  },
+  "312": {
+   "title": "Document duplicate detection",
+   "tests": [
+    "documents.duplicates.hash"
+   ]
+  },
+  "313": {
+   "title": "Scanned PDF OCR",
+   "tests": [
+    "documents.ocr.scanned"
+   ]
+  },
+  "314": {
+   "title": "Handwritten form recognition",
+   "tests": [
+    "documents.ocr.handwriting"
+   ]
+  },
+  "315": {
+   "title": "Table structure extraction",
+   "tests": [
+    "documents.ocr.tables"
+   ]
+  },
+  "316": {
+   "title": "Diagram region extraction",
+   "tests": [
+    "documents.ocr.diagrams"
+   ]
+  },
+  "317": {
+   "title": "PDF page rotation correction",
+   "tests": [
+    "documents.ocr.rotation"
+   ]
+  },
+  "318": {
+   "title": "OCR language selection",
+   "tests": [
+    "documents.ocr.language"
+   ]
+  },
+  "319": {
+   "title": "Extraction confidence displays",
+   "tests": [
+    "documents.ocr.confidence"
+   ]
+  },
+  "320": {
+   "title": "Low-confidence review queues",
+   "tests": [
+    "documents.ocr.reviewQueue"
+   ]
+  },
+  "321": {
+   "title": "Manual extraction corrections",
+   "tests": [
+    "documents.ocr.corrections"
+   ]
+  },
+  "322": {
+   "title": "Correction audit histories",
+   "tests": [
+    "documents.ocr.corrections"
+   ]
+  },
+  "328": {
+   "title": "Document redaction tools",
+   "tests": [
+    "documents.redaction.remove"
+   ]
+  },
+  "329": {
+   "title": "Redaction verification previews",
+   "tests": [
+    "documents.redaction.verify"
+   ]
+  },
+  "330": {
+   "title": "Document watermarking",
+   "tests": [
+    "documents.watermark.overlay"
+   ]
+  },
+  "331": {
+   "title": "Document access receipts",
+   "tests": [
+    "documents.share.receipts"
+   ]
+  },
+  "332": {
+   "title": "Expiring document share links",
+   "tests": [
+    "documents.share.expiring"
+   ]
+  },
+  "333": {
+   "title": "Password-protected document sharing",
+   "tests": [
+    "documents.share.password"
+   ]
+  },
+  "334": {
+   "title": "Document download restrictions",
+   "tests": [
+    "documents.share.downloadRestricted"
+   ]
+  },
+  "335": {
+   "title": "Page-level evidence annotations",
+   "tests": [
+    "documents.annotations.pageLevel"
+   ]
+  },
+  "338": {
+   "title": "Signed document verification",
+   "tests": [
+    "documents.signatures.verify"
+   ]
+  },
+  "339": {
+   "title": "Electronic signature requests",
+   "tests": [
+    "documents.esign.requests"
+   ]
+  },
+  "340": {
+   "title": "Signature completion tracking",
+   "tests": [
+    "documents.esign.tracking"
+   ]
+  },
+  "341": {
+   "title": "Photo metadata preservation",
+   "tests": [
+    "documents.evidence.exif"
+   ]
+  },
+  "342": {
+   "title": "Photo tampering indicators",
+   "tests": [
+    "documents.evidence.tamper"
+   ]
+  },
+  "343": {
+   "title": "Evidence capture timestamps",
+   "tests": [
+    "documents.evidence.timestamps"
+   ]
+  },
+  "344": {
+   "title": "Evidence custody histories",
+   "tests": [
+    "documents.evidence.custody"
+   ]
+  },
+  "345": {
+   "title": "Bulk metadata editing",
+   "tests": [
+    "documents.metadata.bulk"
+   ]
+  },
+  "348": {
+   "title": "Document translation review",
+   "tests": [
+    "documents.translation.review"
+   ]
+  },
+  "349": {
+   "title": "Source document citation links",
+   "tests": [
+    "documents.citations.links"
+   ]
+  },
+  "350": {
+   "title": "Document accessibility remediation",
+   "tests": [
+    "documents.accessibility.remediate"
+   ]
+  },
+  "402": {
+   "title": "Semantic document retrieval",
+   "tests": [
+    "knowledge.unifiedSearch"
+   ]
+  },
+  "407": {
+   "title": "Source reliability classifications",
+   "tests": [
+    "knowledge.badgesDatesReliability"
+   ]
+  },
+  "409": {
+   "title": "Stale knowledge warnings",
+   "tests": [
+    "knowledge.badgesDatesReliability"
+   ]
+  },
+  "410": {
+   "title": "Conflicting source detection",
+   "tests": [
+    "knowledge.conflicts"
+   ]
+  },
+  "411": {
+   "title": "Contradiction review queues",
+   "tests": [
+    "knowledge.conflicts",
+    "win.research.conflicts"
+   ]
+  },
+  "414": {
+   "title": "Answer confidence calibration",
+   "tests": [
+    "knowledge.answers"
+   ]
+  },
+  "417": {
+   "title": "Saved research collections",
+   "tests": [
+    "knowledge.collections"
+   ]
+  },
+  "418": {
+   "title": "Research collection sharing",
+   "tests": [
+    "knowledge.collections"
+   ]
+  },
+  "421": {
+   "title": "Missing-source requests",
+   "tests": [
+    "win.research.ask"
+   ]
+  },
+  "422": {
+   "title": "Expert answer approval",
+   "tests": [
+    "knowledge.approvedAnswers"
+   ]
+  },
+  "423": {
+   "title": "Approved answer libraries",
+   "tests": [
+    "knowledge.approvedAnswers"
+   ]
+  },
+  "424": {
+   "title": "Answer expiry policies",
+   "tests": [
+    "knowledge.approvedAnswers"
+   ]
+  },
+  "425": {
+   "title": "Knowledge taxonomy management",
+   "tests": [
+    "knowledge.vocabulary"
+   ]
+  },
+  "426": {
+   "title": "Controlled vocabulary support",
+   "tests": [
+    "knowledge.vocabulary"
+   ]
+  },
+  "427": {
+   "title": "Equipment synonym dictionaries",
+   "tests": [
+    "knowledge.vocabulary"
+   ]
+  },
+  "428": {
+   "title": "Standards terminology dictionaries",
+   "tests": [
+    "knowledge.vocabulary"
+   ]
+  },
+  "429": {
+   "title": "Acronym expansion support",
+   "tests": [
+    "knowledge.vocabulary"
+   ]
+  },
+  "430": {
+   "title": "Unit-aware knowledge extraction",
+   "tests": [
+    "knowledge.units"
+   ]
+  },
+  "432": {
+   "title": "Equipment relationship mapping",
+   "tests": [
+    "knowledge.graph"
+   ]
+  },
+  "434": {
+   "title": "Research provenance graphs",
+   "tests": [
+    "knowledge.graph"
+   ]
+  },
+  "435": {
+   "title": "Source licensing metadata",
+   "tests": [
+    "knowledge.licensingAccess"
+   ]
+  },
+  "436": {
+   "title": "Source usage restrictions",
+   "tests": [
+    "knowledge.licensingAccess"
+   ]
+  },
+  "437": {
+   "title": "Licensed content retrieval filters",
+   "tests": [
+    "knowledge.licensingAccess"
+   ]
+  },
+  "438": {
+   "title": "Knowledge access permissions",
+   "tests": [
+    "knowledge.licensingAccess"
+   ]
+  },
+  "439": {
+   "title": "Tenant-specific retrieval indexes",
+   "tests": [
+    "knowledge.licensingAccess"
+   ]
+  },
+  "440": {
+   "title": "Retrieval relevance feedback",
+   "tests": [
+    "knowledge.feedbackEvaluation"
+   ]
+  },
+  "441": {
+   "title": "Search evaluation dashboards",
+   "tests": [
+    "knowledge.feedbackEvaluation"
+   ]
+  },
+  "442": {
+   "title": "Query rewrite previews",
+   "tests": [
+    "knowledge.vocabulary"
+   ]
+  },
+  "443": {
+   "title": "Research summary exports",
+   "tests": [
+    "knowledge.collections"
+   ]
+  },
+  "444": {
+   "title": "Source change subscriptions",
+   "tests": [
+    "knowledge.subscriptionsRobotsRate"
+   ]
+  },
+  "446": {
+   "title": "Ingestion robots-policy checks",
+   "tests": [
+    "knowledge.subscriptionsRobotsRate"
+   ]
+  },
+  "447": {
+   "title": "Ingestion rate controls",
+   "tests": [
+    "knowledge.subscriptionsRobotsRate"
+   ]
+  },
+  "450": {
+   "title": "Knowledge deletion propagation",
+   "tests": [
+    "knowledge.deletionPropagation"
+   ]
+  },
+  "601": {
+   "title": "Electricity bill import",
+   "tests": [
+    "tariffs.parseBill",
+    "tariffs.lineItems"
+   ]
+  },
+  "603": {
+   "title": "Interval consumption import",
+   "tests": [
+    "tariffs.nem12",
+    "tariffs.profileFromIntervals"
+   ]
+  },
+  "605": {
+   "title": "Tariff plan modelling",
+   "tests": [
+    "tariffs.simulate.flat",
+    "tariffs.simulate.tou"
+   ]
+  },
+  "607": {
+   "title": "Demand charge modelling",
+   "tests": [
+    "tariffs.simulate.demand"
+   ]
+  },
+  "609": {
+   "title": "Dynamic tariff simulations",
+   "tests": [
+    "tariffs.rateAt"
+   ]
+  },
+  "610": {
+   "title": "Tariff effective-date tracking",
+   "tests": [
+    "tariffs.effectivePlan"
+   ]
+  },
+  "611": {
+   "title": "Retailer plan comparison",
+   "tests": [
+    "tariffs.comparePlans"
+   ]
+  },
+  "614": {
+   "title": "Generation uncertainty bands",
+   "tests": [
+    "economics.uncertainty"
+   ]
+  },
+  "617": {
+   "title": "Battery arbitrage modelling",
+   "tests": [
+    "economics.arbitrage"
+   ]
+  },
+  "618": {
+   "title": "Demand reduction modelling",
+   "tests": [
+    "economics.demandReduction"
+   ]
+  },
+  "619": {
+   "title": "Energy price escalation scenarios",
+   "tests": [
+    "economics.assumptions"
+   ]
+  },
+  "620": {
+   "title": "Equipment degradation assumptions",
+   "tests": [
+    "economics.assumptions",
+    "economics.cashFlow"
+   ]
+  },
+  "621": {
+   "title": "Maintenance cost assumptions",
+   "tests": [
+    "economics.assumptions",
+    "economics.cashFlow"
+   ]
+  },
+  "622": {
+   "title": "Replacement cost assumptions",
+   "tests": [
+    "economics.cashFlow"
+   ]
+  },
+  "625": {
+   "title": "Net present value calculations",
+   "tests": [
+    "economics.npv",
+    "economics.cashFlow"
+   ]
+  },
+  "627": {
+   "title": "Financing repayment scenarios",
+   "tests": [
+    "economics.loan"
+   ]
+  },
+  "628": {
+   "title": "Lease payment scenarios",
+   "tests": [
+    "economics.lease"
+   ]
+  },
+  "629": {
+   "title": "Power purchase agreement scenarios",
+   "tests": [
+    "economics.ppa"
+   ]
+  },
+  "630": {
+   "title": "Sensitivity analysis charts",
+   "tests": [
+    "economics.sensitivity"
+   ]
+  },
+  "633": {
+   "title": "Incentive application tracking",
+   "tests": [
+    "economics.applications"
+   ]
+  },
+  "644": {
+   "title": "Progress payment schedules",
+   "tests": [
+    "pricing.totals"
+   ]
+  },
+  "649": {
+   "title": "Financial assumption disclosures",
+   "tests": [
+    "economics.assumptions"
+   ]
+  },
+  "658": {
+   "title": "Failed notification retries",
+   "tests": [
+    "notify.retryBackoff"
+   ]
+  },
+  "660": {
+   "title": "Notification quiet hours",
+   "tests": [
+    "notify.quietHours"
+   ]
+  },
+  "661": {
+   "title": "User-configured digest schedules",
+   "tests": [
+    "notify.digest",
+    "automation.tick"
+   ]
+  },
+  "662": {
+   "title": "Project-specific notification rules",
+   "tests": [
+    "notify.projectRules",
+    "win.notifyCentre.rules"
+   ]
+  },
+  "664": {
+   "title": "Alert acknowledgement tracking",
+   "tests": [
+    "notify.acknowledge",
+    "win.notifyCentre.acknowledge"
+   ]
+  },
+  "665": {
+   "title": "Unacknowledged alert escalation",
+   "tests": [
+    "notify.escalation"
+   ]
+  },
+  "666": {
+   "title": "On-call contact schedules",
+   "tests": [
+    "notify.oncallSchedule"
+   ]
+  },
+  "667": {
+   "title": "Backup escalation contacts",
+   "tests": [
+    "notify.backupEscalation"
+   ]
+  },
+  "668": {
+   "title": "Alert suppression windows",
+   "tests": [
+    "notify.suppressionWindow"
+   ]
+  },
+  "669": {
+   "title": "Planned maintenance silencing",
+   "tests": [
+    "notify.maintenanceSilence"
+   ]
+  },
+  "670": {
+   "title": "Notification template editor",
+   "tests": [
+    "win.notifyCentre.templates",
+    "notify.templates"
+   ]
+  },
+  "671": {
+   "title": "Template localization support",
+   "tests": [
+    "notify.localisation"
+   ]
+  },
+  "672": {
+   "title": "Notification preview testing",
+   "tests": [
+    "notify.preview"
+   ]
+  },
+  "673": {
+   "title": "Workflow visual editor",
+   "tests": [
+    "win.workflows.editor"
+   ]
+  },
+  "674": {
+   "title": "Event-triggered workflow execution",
+   "tests": [
+    "automation.workflowTrigger"
+   ]
+  },
+  "675": {
+   "title": "Scheduled workflow execution",
+   "tests": [
+    "workflow.scheduleTrigger"
+   ]
+  },
+  "676": {
+   "title": "Conditional workflow branches",
+   "tests": [
+    "workflow.conditionBranch"
+   ]
+  },
+  "677": {
+   "title": "Parallel workflow branches",
+   "tests": [
+    "workflow.parallelBranches"
+   ]
+  },
+  "678": {
+   "title": "Workflow dependency joins",
+   "tests": [
+    "workflow.dependencyJoin"
+   ]
+  },
+  "679": {
+   "title": "Workflow delay steps",
+   "tests": [
+    "workflow.delaySteps"
+   ]
+  },
+  "680": {
+   "title": "Workflow approval steps",
+   "tests": [
+    "workflow.approvalSteps"
+   ]
+  },
+  "681": {
+   "title": "Workflow timeout handling",
+   "tests": [
+    "workflow.timeoutHandling"
+   ]
+  },
+  "682": {
+   "title": "Workflow compensation steps",
+   "tests": [
+    "workflow.compensation"
+   ]
+  },
+  "683": {
+   "title": "Workflow version histories",
+   "tests": [
+    "workflow.versionHistory"
+   ]
+  },
+  "684": {
+   "title": "Workflow publication approvals",
+   "tests": [
+    "workflow.publicationApproval"
+   ]
+  },
+  "685": {
+   "title": "Workflow execution histories",
+   "tests": [
+    "workflow.executionHistory"
+   ]
+  },
+  "686": {
+   "title": "Workflow failure replay",
+   "tests": [
+    "workflow.failureReplay"
+   ]
+  },
+  "687": {
+   "title": "Workflow test mode",
+   "tests": [
+    "workflow.testMode"
+   ]
+  },
+  "688": {
+   "title": "Workflow execution quotas",
+   "tests": [
+    "workflow.executionQuota"
+   ]
+  },
+  "689": {
+   "title": "Workflow ownership transfer",
+   "tests": [
+    "workflow.ownershipTransfer"
+   ]
+  },
+  "690": {
+   "title": "Workflow usage analytics",
+   "tests": [
+    "workflow.usageAnalytics"
+   ]
+  },
+  "693": {
+   "title": "Appointment availability windows",
+   "tests": [
+    "sched.availability",
+    "win.scheduling.availability"
+   ]
+  },
+  "694": {
+   "title": "Customer appointment booking",
+   "tests": [
+    "sched.booking",
+    "win.scheduling.book"
+   ]
+  },
+  "695": {
+   "title": "Appointment rescheduling workflow",
+   "tests": [
+    "sched.reschedule",
+    "win.scheduling.rescheduleCancel"
+   ]
+  },
+  "696": {
+   "title": "Appointment cancellation notifications",
+   "tests": [
+    "sched.cancellation",
+    "win.scheduling.rescheduleCancel"
+   ]
+  },
+  "697": {
+   "title": "Recurring task templates",
+   "tests": [
+    "sched.recurringTemplates",
+    "win.scheduling.recurring"
+   ]
+  },
+  "698": {
+   "title": "Business-day deadline calculations",
+   "tests": [
+    "sched.businessDays",
+    "win.scheduling.deadlines"
+   ]
+  },
+  "699": {
+   "title": "Holiday-aware task schedules",
+   "tests": [
+    "sched.holidayAware"
+   ]
+  },
+  "700": {
+   "title": "Cross-timezone scheduling previews",
+   "tests": [
+    "sched.timezonePreview"
+   ]
+  },
+  "706": {
+   "title": "Saved search definitions",
+   "tests": [
+    "analytics.savedSearches",
+    "win.studio.search"
+   ]
+  },
+  "707": {
+   "title": "Shared saved searches",
+   "tests": [
+    "analytics.savedSearches",
+    "win.studio.search"
+   ]
+  },
+  "708": {
+   "title": "Search subscription alerts",
+   "tests": [
+    "analytics.savedSearches"
+   ]
+  },
+  "709": {
+   "title": "Search result highlighting",
+   "tests": [
+    "analytics.typoSearch"
+   ]
+  },
+  "710": {
+   "title": "Search access filtering",
+   "tests": [
+    "analytics.typoSearch"
+   ]
+  },
+  "711": {
+   "title": "Custom dashboard builder",
+   "tests": [
+    "analytics.dashboardBuilder",
+    "win.studio.dashboard"
+   ]
+  },
+  "713": {
+   "title": "Dashboard widget rearrangement",
+   "tests": [
+    "analytics.dashboardBuilder",
+    "win.studio.dashboard"
+   ]
+  },
+  "714": {
+   "title": "Dashboard date-range controls",
+   "tests": [
+    "analytics.widgetsRangesCompare"
+   ]
+  },
+  "715": {
+   "title": "Dashboard comparison periods",
+   "tests": [
+    "analytics.widgetsRangesCompare"
+   ]
+  },
+  "718": {
+   "title": "Metric source links",
+   "tests": [
+    "win.studio.dashboard"
+   ]
+  },
+  "719": {
+   "title": "Metric freshness timestamps",
+   "tests": [
+    "analytics.widgetsRangesCompare"
+   ]
+  },
+  "720": {
+   "title": "Missing-data visual indicators",
+   "tests": [
+    "analytics.widgetsRangesCompare"
+   ]
+  },
+  "721": {
+   "title": "Configurable KPI targets",
+   "tests": [
+    "analytics.widgetsRangesCompare"
+   ]
+  },
+  "722": {
+   "title": "KPI threshold notifications",
+   "tests": [
+    "analytics.widgetsRangesCompare"
+   ]
+  },
+  "725": {
+   "title": "Compliance failure trend reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "726": {
+   "title": "Remediation aging reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "727": {
+   "title": "Reviewer turnaround reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "729": {
+   "title": "Agent cost attribution reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "730": {
+   "title": "Document processing quality reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "731": {
+   "title": "Product approval coverage reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "732": {
+   "title": "Customer satisfaction reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "733": {
+   "title": "Contractor performance reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "734": {
+   "title": "Portfolio generation reports",
+   "tests": [
+    "analytics.reportCatalogue"
+   ]
+  },
+  "736": {
+   "title": "Emissions factor versioning",
+   "tests": [
+    "analytics.avoidedEmissions"
+   ]
+  },
+  "737": {
+   "title": "Report methodology disclosures",
+   "tests": [
+    "analytics.avoidedEmissions"
+   ]
+  },
+  "739": {
+   "title": "Scheduled report delivery",
+   "tests": [
+    "analytics.schedulesPermissionsSnapshots",
+    "win.studio.reports"
+   ]
+  },
+  "740": {
+   "title": "Report parameter templates",
+   "tests": [
+    "analytics.customReports"
+   ]
+  },
+  "741": {
+   "title": "Report access permissions",
+   "tests": [
+    "analytics.schedulesPermissionsSnapshots"
+   ]
+  },
+  "742": {
+   "title": "Report approval workflows",
+   "tests": [
+    "analytics.schedulesPermissionsSnapshots"
+   ]
+  },
+  "743": {
+   "title": "Report snapshot histories",
+   "tests": [
+    "analytics.schedulesPermissionsSnapshots"
+   ]
+  },
+  "747": {
+   "title": "Background report generation",
+   "tests": [
+    "analytics.backgroundExports"
+   ]
+  },
+  "748": {
+   "title": "Report export progress tracking",
+   "tests": [
+    "analytics.backgroundExports",
+    "win.studio.exports"
+   ]
+  },
+  "749": {
+   "title": "Export expiry policies",
+   "tests": [
+    "win.studio.exports"
+   ]
+  },
+  "750": {
+   "title": "Export download audit records",
+   "tests": [
+    "win.studio.exports"
+   ]
+  },
+  "751": {
+   "title": "Installable progressive web app",
+   "tests": [
+    "offline.installPrompt",
+    "offline.serviceWorker"
+   ]
+  },
+  "756": {
+   "title": "Offline search indexes",
+   "tests": [
+    "offline.searchIndex"
+   ]
+  },
+  "757": {
+   "title": "Selective offline downloads",
+   "tests": [
+    "offline.downloadsPlan"
+   ]
+  },
+  "758": {
+   "title": "Offline storage usage controls",
+   "tests": [
+    "offline.storageUsage"
+   ]
+  },
+  "759": {
+   "title": "Pending synchronization indicators",
+   "tests": [
+    "offline.pendingIndicator"
+   ]
+  },
+  "760": {
+   "title": "Synchronization retry controls",
+   "tests": [
+    "offline.queue"
+   ]
+  },
+  "761": {
+   "title": "Record-level conflict detection",
+   "tests": [
+    "offline.stampConflict"
+   ]
+  },
+  "763": {
+   "title": "Field-level merge previews",
+   "tests": [
+    "offline.mergePreview"
+   ]
+  },
+  "764": {
+   "title": "Offline permission expiry",
+   "tests": [
+    "offline.permission"
+   ]
+  },
+  "765": {
+   "title": "Encrypted offline data",
+   "tests": [
+    "offline.encrypt"
+   ]
+  },
+  "766": {
+   "title": "Lost-device data revocation",
+   "tests": [
+    "offline.vaultRevoke"
+   ]
+  },
+  "767": {
+   "title": "Low-bandwidth operating mode",
+   "tests": [
+    "offline.bandwidth"
+   ]
+  },
+  "768": {
+   "title": "Compressed photo upload options",
+   "tests": [
+    "offline.photoTarget",
+    "offline.compressPhoto"
+   ]
+  },
+  "769": {
+   "title": "Metered connection preferences",
+   "tests": [
+    "offline.bandwidth",
+    "offline.uploadQueue"
+   ]
+  },
+  "770": {
+   "title": "Background upload queues",
+   "tests": [
+    "offline.uploadQueue"
+   ]
+  },
+  "771": {
+   "title": "Mobile camera document scanning",
+   "tests": [
+    "capture.camera",
+    "capture.perspectiveCrop"
+   ]
+  },
+  "772": {
+   "title": "Voice-to-text field notes",
+   "tests": [
+    "capture.voiceNotes",
+    "capture.voiceField"
+   ]
+  },
+  "773": {
+   "title": "Large-touch-target mode",
+   "tests": [
+    "a11y.policyStyles"
+   ]
+  },
+  "774": {
+   "title": "Glove-friendly field interface",
+   "tests": [
+    "a11y.policyStyles"
+   ]
+  },
+  "775": {
+   "title": "Sunlight-readable interface theme",
+   "tests": [
+    "a11y.policyStyles"
+   ]
+  },
+  "778": {
+   "title": "Skip-navigation links",
+   "tests": [
+    "a11y.skipLinks"
+   ]
+  },
+  "780": {
+   "title": "Screen-reader form errors",
+   "tests": [
+    "a11y.describeErrors",
+    "a11y.formErrors"
+   ]
+  },
+  "782": {
+   "title": "Accessible chart descriptions",
+   "tests": [
+    "a11y.describeSeries",
+    "a11y.tablesCharts"
+   ]
+  },
+  "783": {
+   "title": "Non-color status indicators",
+   "tests": [
+    "a11y.statusGlyphs",
+    "a11y.statusBadge"
+   ]
+  },
+  "784": {
+   "title": "High-contrast interface mode",
+   "tests": [
+    "a11y.policyStyles"
+   ]
+  },
+  "785": {
+   "title": "Adjustable text sizing",
+   "tests": [
+    "a11y.policyStyles"
+   ]
+  },
+  "786": {
+   "title": "Reflow at high zoom",
+   "tests": [
+    "a11y.reflow320"
+   ]
+  },
+  "787": {
+   "title": "Reduced animation preferences",
+   "tests": [
+    "a11y.policyStyles",
+    "a11y.directionSync"
+   ]
+  },
+  "788": {
+   "title": "Accessible drag alternatives",
+   "tests": [
+    "a11y.keyboardWindows"
+   ]
+  },
+  "789": {
+   "title": "Accessible file upload controls",
+   "tests": [
+    "a11y.fileUpload"
+   ]
+  },
+  "790": {
+   "title": "Video instruction captions",
+   "tests": [
+    "a11y.captions",
+    "a11y.transcriptCaptions"
+   ]
+  },
+  "791": {
+   "title": "Audio instruction transcripts",
+   "tests": [
+    "a11y.captions",
+    "a11y.transcriptCaptions"
+   ]
+  },
+  "792": {
+   "title": "Plain-language error explanations",
+   "tests": [
+    "a11y.plainErrors"
+   ]
+  },
+  "795": {
+   "title": "Accessible authentication recovery",
+   "tests": [
+    "a11y.recoveryPlan",
+    "a11y.recoveryForm"
+   ]
+  },
+  "799": {
+   "title": "Right-to-left layout support",
+   "tests": [
+    "a11y.directionSync"
+   ]
+  },
+  "800": {
+   "title": "Accessibility feedback reporting",
+   "tests": [
+    "a11y.feedbackRegister",
+    "a11y.feedbackForm"
+   ]
+  },
+  "801": {
+   "title": "Published OpenAPI specification",
+   "tests": [
+    "platform.openapi: the OpenAPI 3 document is generated from the route registry with scopes, error schema and deprecations"
+   ]
+  },
+  "802": {
+   "title": "Interactive API documentation",
+   "tests": [
+    "platform.docs: the interactive docs page is served as HTML and points at the spec"
+   ]
+  },
+  "804": {
+   "title": "API deprecation notices",
+   "tests": [
+    "platform.deprecation: deprecated routes carry Deprecation, Sunset and Link headers; routes past sunset answer 410"
+   ]
+  },
+  "806": {
+   "title": "Scoped integration credentials",
+   "tests": [
+    "integrations.install: requests wait for approval, credentials are encrypted at rest, approval issues a scoped token"
+   ]
+  },
+  "809": {
+   "title": "API usage dashboards",
+   "tests": [
+    "platform.usage: counts per token/route/day feed the usage endpoint and dashboard; tokens only see their own usage"
+   ]
+  },
+  "810": {
+   "title": "API request correlation IDs",
+   "tests": [
+    "platform.correlation: X-Request-Id / X-Correlation-Id are echoed back and minted when absent"
+   ]
+  },
+  "811": {
+   "title": "Cursor-based list pagination",
+   "tests": [
+    "platform.pagination: opaque cursors walk the whole list in order and are bound to their query"
+   ]
+  },
+  "812": {
+   "title": "Consistent API error formats",
+   "tests": [
+    "platform.errors: one envelope { error: { code, message, details, requestId } } for 404, 401, 403, 422 and invalid JSON"
+   ]
+  },
+  "813": {
+   "title": "Idempotency key support",
+   "tests": [
+    "platform.idempotency: the same key replays the stored response, a different body conflicts, keys are per principal"
+   ]
+  },
+  "814": {
+   "title": "Conditional update requests",
+   "tests": [
+    "platform.projects.crud: create returns 201 + ETag + Location, get honours If-None-Match, update needs If-Match (428/412)"
+   ]
+  },
+  "815": {
+   "title": "Bulk API operations",
+   "tests": [
+    "platform.bulk: per-item results with 207, failures do not abort the batch unless atomic"
+   ]
+  },
+  "816": {
+   "title": "Asynchronous operation status APIs",
+   "tests": [
+    "platform.operations: async export returns 202 + Location and is polled at /operations/:id until it succeeds"
+   ]
+  },
+  "817": {
+   "title": "Outbound webhook subscriptions",
+   "tests": [
+    "webhooks.subscribe: subscriptions validate events/URLs/schema versions and return the signing secret once"
+   ]
+  },
+  "818": {
+   "title": "Webhook signature verification",
+   "tests": [
+    "webhooks.deliver: a project.created event is delivered with timestamped HMAC-SHA256 headers that verify"
+   ]
+  },
+  "819": {
+   "title": "Webhook retry schedules",
+   "tests": [
+    "webhooks.retry: failures follow the exponential schedule, then land in the dead-letter queue with the full attempt log"
+   ]
+  },
+  "820": {
+   "title": "Webhook dead-letter queues",
+   "tests": [
+    "webhooks.retry: failures follow the exponential schedule, then land in the dead-letter queue with the full attempt log"
+   ]
+  },
+  "821": {
+   "title": "Webhook delivery inspection",
+   "tests": [
+    "webhooks.deliver: a project.created event is delivered with timestamped HMAC-SHA256 headers that verify",
+    "webhooks.retry: failures follow the exponential schedule, then land in the dead-letter queue with the full attempt log"
+   ]
+  },
+  "822": {
+   "title": "Webhook event replay",
+   "tests": [
+    "webhooks.replay: dead letters can be requeued, deliveries and whole events replayed, and timeouts are recorded"
+   ]
+  },
+  "823": {
+   "title": "Webhook schema versioning",
+   "tests": [
+    "webhooks.schema: subscriptions pick a payload schema version; the legacy envelope is still produced",
+    "webhooks.subscribe: subscriptions validate events/URLs/schema versions and return the signing secret once"
+   ]
+  },
+  "824": {
+   "title": "Integration sandbox environments",
+   "tests": [
+    "platform.sandbox: sandbox tokens see a separate namespace, users opt in with X-SolarFlow-Environment"
+   ]
+  },
+  "825": {
+   "title": "Integration connection testing",
+   "tests": [
+    "integrations.test: the connection test calls the real connector code against the (mocked) API and records the result"
+   ]
+  },
+  "826": {
+   "title": "Integration health monitoring",
+   "tests": [
+    "integrations.health: checks stamp lastCheckAt, count consecutive failures (degraded → failing) and emit integration.health events"
+   ]
+  },
+  "827": {
+   "title": "Integration permission previews",
+   "tests": [
+    "integrations.permissions: the permission preview lists reads, writes, data categories and the platform scopes an install would get"
+   ]
+  },
+  "828": {
+   "title": "Integration installation approvals",
+   "tests": [
+    "integrations.install: requests wait for approval, credentials are encrypted at rest, approval issues a scoped token"
+   ]
+  },
+  "829": {
+   "title": "Integration disconnect cleanup",
+   "tests": [
+    "integrations.disconnect: cleanup revokes the install token, deactivates its subscriptions and wipes credentials"
+   ]
+  },
+  "833": {
+   "title": "Customer support connectors",
+   "tests": [
+    "connectors.support: Zendesk identifies the agent, lists/creates tickets and adds comments with token basic auth"
+   ]
+  },
+  "835": {
+   "title": "Electronic signature connectors",
+   "tests": [
+    "connectors.esign: DocuSign envelopes are created with anchored sign-here tabs, polled and voided"
+   ]
+  },
+  "836": {
+   "title": "GIS platform connectors",
+   "tests": [
+    "connectors.gis: ArcGIS feature queries send a point + distance in WGS84 and surface ArcGIS error objects"
+   ]
+  },
+  "837": {
+   "title": "Weather data connectors",
+   "tests": [
+    "connectors.weather: Open-Meteo needs no credentials; hourly irradiance is summed into daily insolation"
+   ]
+  },
+  "838": {
+   "title": "Electricity retailer connectors",
+   "tests": [
+    "connectors.retailer: CDR energy plans are listed with x-v and plan detail is normalised into supply, usage, feed-in and demand rates"
+   ]
+  },
+  "839": {
+   "title": "Network distributor connectors",
+   "tests": [
+    "connectors.distributor: applications are validated against AS/NZS 4777 phase limits, submitted via API when configured, else rendered as CSV"
+   ]
+  },
+  "840": {
+   "title": "Manufacturer portal connectors",
+   "tests": [
+    "connectors.manufacturer: Fronius Solar.web systems, live flow and history are read with access-key headers; the SMA vendor map swaps endpoints"
+   ]
+  },
+  "846": {
+   "title": "Import validation previews",
+   "tests": [
+    "csv.import: the API previews an import, queues invalid rows for correction, refuses to commit until they are fixed or skipped, then commits"
+   ]
+  },
+  "847": {
+   "title": "Import error correction queues",
+   "tests": [
+    "csv.import: the API previews an import, queues invalid rows for correction, refuses to commit until they are fixed or skipped, then commits"
+   ]
+  },
+  "848": {
+   "title": "Export schema selection",
+   "tests": [
+    "csv.export: schema selection and field subsets produce CSV or JSON downloads"
+   ]
+  },
+  "851": {
+   "title": "Tenant isolation verification",
+   "tests": [
+    "governance.tenancy.verifyIsolation reports leaked records",
+    "governance.tenancy.scopedStore stamps records and refuses cross-tenant reads"
+   ]
+  },
+  "852": {
+   "title": "Central authorization policies",
+   "tests": [
+    "governance.policy.authorize evaluates attributes with deny-overrides and default deny"
+   ]
+  },
+  "853": {
+   "title": "Object-level authorization checks",
+   "tests": [
+    "governance.policy.middleware performs object-level checks through the load hook"
+   ]
+  },
+  "854": {
+   "title": "Attribute-based access policies",
+   "tests": [
+    "governance.policy.authorize evaluates attributes with deny-overrides and default deny"
+   ]
+  },
+  "855": {
+   "title": "Privileged action reauthentication",
+   "tests": [
+    "governance.stepup.requireRecentAuth accepts fresh auth_time or a reauth token"
+   ]
+  },
+  "856": {
+   "title": "Administrator action approval",
+   "tests": [
+    "governance.approvals.twoPerson requires a second administrator before execution"
+   ]
+  },
+  "857": {
+   "title": "Security event dashboards",
+   "tests": [
+    "governance.audit.dashboard summarises the window with failed logins and suspicious ips"
+   ]
+  },
+  "858": {
+   "title": "Tamper-evident audit storage",
+   "tests": [
+    "governance.audit.hashChain detects edits, deletions and reordering",
+    "the audit chain verifies and detects tampering"
+   ]
+  },
+  "859": {
+   "title": "Audit retention configuration",
+   "tests": [
+    "governance.audit.retention prunes old entries and keeps a verifiable anchor"
+   ]
+  },
+  "860": {
+   "title": "Audit log external forwarding",
+   "tests": [
+    "governance.audit.forwarding ships batches to an HTTP receiver with retry"
+   ]
+  },
+  "861": {
+   "title": "Sensitive field classification",
+   "tests": [
+    "governance.sensitive.classify recognises Australian identifiers by shape and check digit"
+   ]
+  },
+  "862": {
+   "title": "Sensitive field masking",
+   "tests": [
+    "governance.sensitive.masking keeps values recognisable and the middleware spares privileged roles"
+   ]
+  },
+  "863": {
+   "title": "Personal data discovery",
+   "tests": [
+    "governance.sensitive.discovery inventories personal data without copying values",
+    "the bill of materials, secret scan and personal-data scan answer without leaking values"
+   ]
+  },
+  "864": {
+   "title": "Personal data access requests",
+   "tests": [
+    "governance.dsar.access exports every record about the subject with a 30-day deadline",
+    "privacy requests: people ask about themselves, admins about anyone, with a deadline"
+   ]
+  },
+  "865": {
+   "title": "Personal data correction requests",
+   "tests": [
+    "governance.dsar.correction patches the record and audits before/after hashes"
+   ]
+  },
+  "866": {
+   "title": "Personal data deletion workflows",
+   "tests": [
+    "governance.dsar.deletion redacts personal fields and the verification report proves it"
+   ]
+  },
+  "867": {
+   "title": "Consent withdrawal handling",
+   "tests": [
+    "governance.dsar.consentWithdrawal propagates to handlers and stored consent flags"
+   ]
+  },
+  "868": {
+   "title": "Data residency controls",
+   "tests": [
+    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers"
+   ]
+  },
+  "869": {
+   "title": "Cross-border transfer records",
+   "tests": [
+    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers"
+   ]
+  },
+  "870": {
+   "title": "Data processing inventories",
+   "tests": [
+    "governance.sensitive.discovery inventories personal data without copying values",
+    "governance.residency.inventory flags activities needing a PIA and subprocessors due for review"
+   ]
+  },
+  "871": {
+   "title": "Subprocessor register management",
+   "tests": [
+    "governance.residency.inventory flags activities needing a PIA and subprocessors due for review"
+   ]
+  },
+  "872": {
+   "title": "Privacy impact assessments",
+   "tests": [
+    "governance.residency.pia scores risks and needs an independent approver"
+   ]
+  },
+  "873": {
+   "title": "Breach response workflows",
+   "tests": [
+    "governance.breach.workflow walks the states and the 72-hour timer tracks notification",
+    "a breach opens with a notification deadline, moves through its states and is audited"
+   ]
+  },
+  "874": {
+   "title": "Breach notification timers",
+   "tests": [
+    "governance.breach.workflow walks the states and the 72-hour timer tracks notification",
+    "a breach opens with a notification deadline, moves through its states and is audited"
+   ]
+  },
+  "875": {
+   "title": "Security incident evidence storage",
+   "tests": [
+    "governance.breach.evidence is content-addressed with custody and tamper verification"
+   ]
+  },
+  "876": {
+   "title": "Encryption key rotation",
+   "tests": [
+    "governance.keyring.rotation keeps old envelopes readable and re-encryption moves them",
+    "governance.keyring.envelope encrypts with wrapped data keys and detects tampering"
+   ]
+  },
+  "878": {
+   "title": "Secret access auditing",
+   "tests": [
+    "governance.secrets.vault audits every access and enforces who may read"
+   ]
+  },
+  "879": {
+   "title": "Credential leak detection",
+   "tests": [
+    "governance.secrets.leakScanner finds credentials in text, objects and files and redacts them",
+    "the bill of materials, secret scan and personal-data scan answer without leaking values"
+   ]
+  },
+  "880": {
+   "title": "Session fixation protection",
+   "tests": [
+    "governance.web.sessionFixation rotates the session id on login"
+   ]
+  },
+  "881": {
+   "title": "CSRF protection controls",
+   "tests": [
+    "governance.web.csrf double-submit requires a signed cookie echoed in the header"
+   ]
+  },
+  "882": {
+   "title": "Nonce-based content security policies",
+   "tests": [
+    "governance.web.cspNonce issues a fresh nonce per response and stamps inline tags"
+   ]
+  },
+  "883": {
+   "title": "Trusted HTML rendering policies",
+   "tests": [
+    "governance.web.trustedHtml policies sanitise and the renderer refuses raw strings"
+   ]
+  },
+  "884": {
+   "title": "Server-side request destination controls",
+   "tests": [
+    "governance.web.ssrf allowlist blocks private addresses, schemes and rebinding"
+   ]
+  },
+  "885": {
+   "title": "File upload type verification",
+   "tests": [
+    "governance.uploads.magicBytes verifies the real type against name, declaration and allowlist",
+    "governance.uploads.middleware rejects mismatched uploads with 415"
+   ]
+  },
+  "886": {
+   "title": "Archive extraction safety checks",
+   "tests": [
+    "governance.uploads.zipSafety parses the central directory and flags bombs, traversal and symlinks"
+   ]
+  },
+  "887": {
+   "title": "Dependency vulnerability triage",
+   "tests": [
+    "governance.vulnerabilities.triage records advisories, matches the SBOM by semver and tracks SLAs"
+   ]
+  },
+  "888": {
+   "title": "Dependency license policies",
+   "tests": [
+    "governance.sbom.licensePolicy flags denied and unknown licences with SPDX expressions"
+   ]
+  },
+  "889": {
+   "title": "Software bill-of-materials exports",
+   "tests": [
+    "governance.sbom.cyclonedx builds components and dependency graph from a v3 lockfile",
+    "the bill of materials, secret scan and personal-data scan answer without leaking values"
+   ]
+  },
+  "890": {
+   "title": "Signed release artifacts",
+   "tests": [
+    "governance.release.ed25519 signs artifacts and verification fails on any change"
+   ]
+  },
+  "891": {
+   "title": "Build provenance verification",
+   "tests": [
+    "governance.release.provenance produces a signed in-toto statement that verifies against expectations"
+   ]
+  },
+  "892": {
+   "title": "Security exception registers",
+   "tests": [
+    "governance.exceptions.register approves with a second person, expires and warns before expiry",
+    "exceptions, findings and controls are recorded, listed and audited"
+   ]
+  },
+  "893": {
+   "title": "Penetration test finding tracking",
+   "tests": [
+    "governance.pentest.findings track SLA, remediation and independent retest",
+    "exceptions, findings and controls are recorded, listed and audited"
+   ]
+  },
+  "894": {
+   "title": "Security training acknowledgements",
+   "tests": [
+    "governance.training.acknowledgements expire and are invalidated by a new course version",
+    "training and policies: admins publish, each person acknowledges for themselves"
+   ]
+  },
+  "895": {
+   "title": "Access certification evidence",
+   "tests": [
+    "governance.accessCertification.campaign seals reviewer decisions into hashed evidence"
+   ]
+  },
+  "896": {
+   "title": "Retention policy simulations",
+   "tests": [
+    "governance.retention.simulate reports expiries per rule without changing anything",
+    "retention is a dry run: it reports what would go and changes nothing"
+   ]
+  },
+  "897": {
+   "title": "Automated retention enforcement",
+   "tests": [
+    "governance.retention.enforce is a dry run unless enabled, then applies and verifies"
+   ]
+  },
+  "898": {
+   "title": "Data deletion verification reports",
+   "tests": [
+    "governance.dsar.deletion redacts personal fields and the verification report proves it"
+   ]
+  },
+  "899": {
+   "title": "Security control ownership records",
+   "tests": [
+    "governance.controls.ownership shows unowned and overdue controls per framework",
+    "exceptions, findings and controls are recorded, listed and audited"
+   ]
+  },
+  "900": {
+   "title": "Governance policy acceptance tracking",
+   "tests": [
+    "governance.policyAcceptance.tracking invalidates acceptances when a policy is republished",
+    "training and policies: admins publish, each person acknowledges for themselves"
+   ]
+  },
+  "901": {
+   "title": "Reproducible dependency installation",
+   "tests": [
+    "reliability.toolchain.lock: the repository lock is audited entry by entry (missing hashes are named, declared ranges and installs agree)",
+    "reliability.toolchain.lockFailures: a lock with a missing hash, a stale range and a mismatched install is reported by name"
+   ]
+  },
+  "902": {
+   "title": "Pinned runtime toolchains",
+   "tests": [
+    "reliability.toolchain.runtime: engines and .nvmrc are checked and the pin files can be written"
+   ]
+  },
+  "904": {
+   "title": "Required secret readiness checks",
+   "tests": [
+    "reliability.secrets.readiness: missing secrets are listed by name only, required ones depend on what is enabled",
+    "configuration and secret readiness never return a secret value"
+   ]
+  },
+  "905": {
+   "title": "Database migration planning",
+   "tests": [
+    "reliability.migrations.plan: the shipped migrations load in pairs and plan in dry-run mode without a database"
+   ]
+  },
+  "906": {
+   "title": "Migration rollback procedures",
+   "tests": [
+    "reliability.migrations.upDownChecksum: migrations apply in transactions, roll back, and checksum drift is detected"
+   ]
+  },
+  "907": {
+   "title": "Migration execution locks",
+   "tests": [
+    "reliability.migrations.locks: a held advisory lock refuses the run; the file lock is exclusive and clears stale holders"
+   ]
+  },
+  "908": {
+   "title": "Database connection health checks",
+   "tests": [
+    "reliability.db.health: SELECT 1 round-trip reports latency, version and clock skew; failures and timeouts are classified"
+   ]
+  },
+  "909": {
+   "title": "Connection pool saturation alerts",
+   "tests": [
+    "reliability.db.poolSaturation: utilisation levels, waiting requests and alerts on level change only"
+   ]
+  },
+  "910": {
+   "title": "Transaction retry policies",
+   "tests": [
+    "reliability.db.retry: serialization failures and deadlocks retry with backoff, other errors do not"
+   ]
+  },
+  "912": {
+   "title": "Referential integrity monitoring",
+   "tests": [
+    "reliability.integrity.referential: orphaned foreign keys are counted per relation with a trend over runs"
+   ]
+  },
+  "913": {
+   "title": "Duplicate record detection",
+   "tests": [
+    "reliability.integrity.duplicates: normalised duplicate groups in memory and through generated SQL"
+   ]
+  },
+  "914": {
+   "title": "Data repair review queues",
+   "tests": [
+    "reliability.integrity.repairQueue: findings are deduplicated, reviewed, applied only when approved, and persisted"
+   ]
+  },
+  "916": {
+   "title": "Job lease expiration",
+   "tests": [
+    "reliability.jobs.leases: claims carry a lease, heartbeats extend it, completion needs the lease owner"
+   ]
+  },
+  "917": {
+   "title": "Stalled worker recovery",
+   "tests": [
+    "reliability.jobs.stalledRecovery: expired leases return to pending, repeated stalls dead-letter, failures back off then die"
+   ]
+  },
+  "918": {
+   "title": "Graceful server shutdown",
+   "tests": [
+    "reliability.lifecycle.gracefulShutdown: in-flight requests finish, new ones get 503, hooks run in reverse, server closes"
+   ]
+  },
+  "919": {
+   "title": "Readiness probe endpoints",
+   "tests": [
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+   ]
+  },
+  "920": {
+   "title": "Liveness probe endpoints",
+   "tests": [
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+   ]
+  },
+  "921": {
+   "title": "Dependency health summaries",
+   "tests": [
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+   ]
+  },
+  "923": {
+   "title": "Distributed request tracing",
+   "tests": [
+    "reliability.tracing.traceparent: W3C headers are validated, generated and propagated with correlation ids",
+    "reliability.tracing.structuredLogs: JSON lines carry trace ids from the async context and redact secrets"
+   ]
+  },
+  "924": {
+   "title": "Trace-to-error navigation",
+   "tests": [
+    "reliability.tracing.errorIndex: errors are findable by trace and correlation id, bounded, and grouped by fingerprint",
+    "jobs and the error index are readable; failures are indexed without leaking internals"
+   ]
+  },
+  "925": {
+   "title": "Service-level objective dashboards",
+   "tests": [
+    "reliability.slo.dashboardAndBudget: SLIs, error budgets and burn rates per objective, with status transitions",
+    "objectives follow observed requests and resources report alerts"
+   ]
+  },
+  "926": {
+   "title": "Error budget tracking",
+   "tests": [
+    "reliability.slo.dashboardAndBudget: SLIs, error budgets and burn rates per objective, with status transitions"
+   ]
+  },
+  "927": {
+   "title": "Latency percentile monitoring",
+   "tests": [
+    "reliability.slo.latencyPercentiles: ring buffer keeps the last N values and computes p50/p95/p99 over a window"
+   ]
+  },
+  "928": {
+   "title": "Resource exhaustion alerts",
+   "tests": [
+    "reliability.slo.resourceAlerts: heap, RSS, loop lag, file descriptors and disk are judged against thresholds",
+    "objectives follow observed requests and resources report alerts"
+   ]
+  },
+  "929": {
+   "title": "Storage capacity forecasts",
+   "tests": [
+    "reliability.slo.storageForecast: linear regression projects growth, days until full and the horizon status"
+   ]
+  },
+  "930": {
+   "title": "Automated backup scheduling",
+   "tests": [
+    "reliability.backups.scheduler: backups run on the policy interval, alternate full/incremental, and prune beyond retention"
+   ]
+  },
+  "931": {
+   "title": "Backup encryption verification",
+   "tests": [
+    "reliability.backups.createVerify: encrypted tar.gz with a sha256 manifest; wrong keys, tampering and stale manifests are caught",
+    "backups refuse to run unencrypted, then create, list, verify and drill with the key"
+   ]
+  },
+  "932": {
+   "title": "Backup integrity verification",
+   "tests": [
+    "reliability.backups.createVerify: encrypted tar.gz with a sha256 manifest; wrong keys, tampering and stale manifests are caught",
+    "reliability.backups.tar: the pure-JS ustar writer round-trips and is readable by GNU tar"
+   ]
+  },
+  "933": {
+   "title": "Automated restore drills",
+   "tests": [
+    "reliability.backups.pointInTimeAndDrill: full+incremental chains restore the state at a chosen time and the drill compares with live data",
+    "backups refuse to run unencrypted, then create, list, verify and drill with the key"
+   ]
+  },
+  "934": {
+   "title": "Point-in-time database recovery",
+   "tests": [
+    "reliability.backups.pointInTimeAndDrill: full+incremental chains restore the state at a chosen time and the drill compares with live data"
+   ]
+  },
+  "935": {
+   "title": "Disaster recovery runbooks",
+   "tests": [
+    "reliability.runbooks.store: default runbooks cover every service, are validated on upsert and record drills",
+    "runbooks record tests and the recovery report uses backups and drills"
+   ]
+  },
+  "936": {
+   "title": "Recovery objective reporting",
+   "tests": [
+    "reliability.runbooks.objectives: RPO comes from backup age, RTO from drills, with met/at-risk/breached per service",
+    "runbooks record tests and the recovery report uses backups and drills"
+   ]
+  },
+  "937": {
+   "title": "Cross-region recovery planning",
+   "tests": [
+    "reliability.runbooks.crossRegion: failover order follows dependencies and gaps name missing secondaries, residency and untested plans"
+   ]
+  },
+  "938": {
+   "title": "Deployment preflight checks",
+   "tests": [
+    "reliability.config.failsClearly: each bad value is reported with its key and environment variable",
+    "reliability.secrets.readiness: missing secrets are listed by name only, required ones depend on what is enabled",
+    "reliability.toolchain.runtime: engines and .nvmrc are checked and the pin files can be written"
+   ]
+  },
+  "977": {
+   "title": "End-to-end authentication tests",
+   "tests": [
+    "registration creates an ordinary user with a live session and never returns secrets",
+    "sign-in answers the same for unknown email and wrong password, then locks out",
+    "authenticator app: enrol, confirm, required at sign-in, replay refused, recovery code works once"
+   ]
+  },
+  "985": {
+   "title": "Automated accessibility audits",
+   "tests": [
+    "a11yAudit.dom",
+    "a11yAudit.colours",
+    "a11yAudit.realmWindow"
+   ]
+  },
+  "988": {
+   "title": "Database migration rehearsal tests",
+   "tests": [
+    "reliability.migrations.plan: the shipped migrations load in pairs and plan in dry-run mode without a database",
+    "reliability.migrations.upDownChecksum: migrations apply in transactions, roll back, and checksum drift is detected"
+   ]
+  },
+  "989": {
+   "title": "Backup restoration acceptance tests",
+   "tests": [
+    "backups refuse to run unencrypted, then create, list, verify and drill with the key",
+    "reliability.backups.pointInTimeAndDrill: full+incremental chains restore the state at a chosen time and the drill compares with live data"
+   ]
+  },
+  "990": {
+   "title": "Offline synchronization failure tests",
+   "tests": [
+    "offline.queue",
+    "offline.offlineBlocksFlush"
+   ]
+  },
+  "991": {
+   "title": "Multi-tenant isolation tests",
+   "tests": [
+    "governance.tenancy.verifyIsolation reports leaked records",
+    "governance.tenancy.scopedStore stamps records and refuses cross-tenant reads"
+   ]
+  },
+  "992": {
+   "title": "Permission boundary regression tests",
+   "tests": [
+    "roles: anonymous refused, users cannot read registers, auditors read but cannot write",
+    "every reliability route needs an administrator"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "n": 3,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 6,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 7,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 10,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 11,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 12,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 14,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 15,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 16,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 20,
+   "reason": "Served by the server API; the realm has no screen for it yet."
+  },
+  {
+   "n": 22,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 24,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 26,
+   "reason": "Served by the server API; the realm has no screen for it yet."
+  },
+  {
+   "n": 27,
+   "reason": "Served by the server API; the realm has no screen for it yet."
+  },
+  {
+   "n": 29,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 30,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 31,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 32,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 33,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 34,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 36,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 38,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 39,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 40,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 41,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 43,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 44,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 45,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 47,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 48,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 49,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 50,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 301,
+   "reason": "The server accepts a batch of files in one upload; the realm has no drag-and-drop screen for it yet."
+  },
+  {
+   "n": 304,
+   "reason": "Known-bad patterns are refused; every other file is held as \"unscanned\" until a virus scanner is installed on the server."
+  },
+  {
+   "n": 313,
+   "reason": "Needs the tesseract program installed on the server; without it the server says so plainly instead of guessing."
+  },
+  {
+   "n": 314,
+   "reason": "Needs a handwriting model plugged in; none is installed, and the server says so plainly."
+  },
+  {
+   "n": 318,
+   "reason": "Needs the tesseract program installed on the server; without it the server says so plainly instead of guessing."
+  },
+  {
+   "n": 751,
+   "reason": "Works on the hosted site; inside the Claude artifact page the browser does not allow a service worker, so it cannot be installed from there."
+  },
+  {
+   "n": 833,
+   "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
+  },
+  {
+   "n": 835,
+   "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
+  },
+  {
+   "n": 836,
+   "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
+  },
+  {
+   "n": 837,
+   "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
+  },
+  {
+   "n": 838,
+   "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
+  },
+  {
+   "n": 839,
+   "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
+  },
+  {
+   "n": 840,
+   "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
+  },
+  {
+   "n": 851,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 852,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 853,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 854,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 855,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 856,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 857,
+   "reason": "Served by the server API; the realm has no screen for it yet."
+  },
+  {
+   "n": 859,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 860,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 862,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 865,
+   "reason": "Built and tested, but deliberately not offered over the network yet: changing personal records needs a person to approve it first."
+  },
+  {
+   "n": 866,
+   "reason": "Built and tested, but deliberately not offered over the network yet: deleting personal records needs a person to approve it first."
+  },
+  {
+   "n": 867,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 868,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 869,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 871,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 872,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 875,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 876,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 878,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 880,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 881,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 882,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 883,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 884,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 885,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 886,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 887,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 888,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 890,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 891,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 895,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 897,
+   "reason": "Built and tested, but deliberately not offered over the network: only the dry run is, so nothing is deleted without a person deciding."
+  },
+  {
+   "n": 898,
+   "reason": "Built and tested, but deliberately not offered over the network yet: deleting personal records needs a person to approve it first."
+  },
+  {
+   "n": 905,
+   "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
+  },
+  {
+   "n": 906,
+   "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
+  },
+  {
+   "n": 907,
+   "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
+  },
+  {
+   "n": 908,
+   "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
+  },
+  {
+   "n": 909,
+   "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
+  },
+  {
+   "n": 910,
+   "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
+  },
+  {
+   "n": 912,
+   "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
+  },
+  {
+   "n": 913,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 914,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 918,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 919,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 920,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 921,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 923,
+   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+  },
+  {
+   "n": 925,
+   "reason": "Served by the server API; the realm has no screen for it yet."
+  },
+  {
+   "n": 930,
+   "reason": "Built and tested, but the timer is not started by the running server: backups are taken on request, and only once a backup key is set."
+  },
+  {
+   "n": 934,
+   "reason": "Restores the data folder to a chosen backup time; the PostgreSQL database is switched off in this deployment."
+  }
+ ]
+}

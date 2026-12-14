@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarFlow Minion World Loader</title>
+    <meta name="description" content="SolarFlow: solar and battery compliance workspace with AS/NZS standards references, a product catalogue and the minion realm simulation.">
+    <meta name="theme-color" content="#1976d2">
+    <meta name="version" content="2.4.0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f6c343'/%3E%3Cg stroke='%23f6c343' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 4v10M32 50v10M4 32h10M50 32h10M12 12l7 7M45 45l7 7M12 52l7-7M45 19l7-7'/%3E%3C/g%3E%3C/svg%3E">
+    <style>
+        :root {
+            --primary: #1976d2; --success: #388e3c; --warning: #f57c00; --danger: #d32f2f;
+            --bg-dark: #0a0a0a; --bg-light: #1a1a1a; --text: #ffffff; --text-muted: #b0b0b0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-light));
+            color: var(--text); min-height: 100vh; padding: 1rem;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            text-align: center; margin-bottom: 2rem; padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .header p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 0.5rem; }
+        .version-info {
+            font-size: 0.9rem; background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem; border-radius: 20px; display: inline-block; margin-top: 1rem;
+        }
+
+        .systems-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+
+        .system-category {
+            background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .category-title {
+            font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem;
+            color: var(--primary); display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        .buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+
+        .btn {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: var(--primary); color: white; border: none; padding: 1rem 0.75rem;
+            border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+            transition: all 0.3s ease; text-decoration: none; text-align: center; min-height: 80px;
+        }
+        .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(25,118,210,0.4); outline: none; }
+        .btn.success { background: var(--success); }
+        .btn.warning { background: var(--warning); }
+        .btn.danger { background: var(--danger); }
+        .btn-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+        .btn-text { font-size: 0.8rem; }
+
+        .status-bar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;
+            margin-bottom: 2rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 12px;
+        }
+        .status-item { text-align: center; }
+        .status-value { font-size: 1.5rem; font-weight: bold; color: var(--success); }
+        .status-label { font-size: 0.8rem; color: var(--text-muted); }
+
+        .quick-actions {
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            color: white; padding: 1.5rem; border-radius: 16px; text-align: center;
+        }
+        .quick-actions h3 { margin-bottom: 1rem; }
+        .action-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .action-btn {
+            background: rgba(255,255,255,0.2); border: 2px solid white; color: white; padding: 1rem;
+            border-radius: 12px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; font-size: 0.95rem;
+        }
+        .action-btn:hover, .action-btn:focus-visible { background: white; color: var(--primary); outline: none; }
+
+        .notice {
+            margin: 0 0 1.5rem; padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.9rem;
+            background: rgba(245,124,0,0.12); border: 1px solid rgba(245,124,0,0.4); color: #ffcc80;
+        }
+        .notice a { color: #fff; }
+
+        .footer { text-align: center; margin-top: 2rem; padding: 1rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); font-size: 0.9rem; }
+        #system-status {
+            background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; margin: 10px 0;
+            border: 1px solid rgba(255,255,255,0.15); color: var(--text); text-align: left;
+        }
+        #real-status-display { font-size: 0.9rem; opacity: 0.9; }
+
+        .modal {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #1a1a1a; color: white; padding: 20px; border-radius: 12px;
+            max-width: 640px; width: 90%; max-height: 80%; overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5); z-index: 10000; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px;
+        }
+        .modal h3 { margin-bottom: 15px; color: #4caf50; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .modal .lines { margin-bottom: 15px; white-space: pre-wrap; line-height: 1.5; }
+        .modal button { padding: 8px 16px; background: #2196f3; color: white; border: none; border-radius: 4px; cursor: pointer; }
+
+        .version-indicator {
+            position: fixed; bottom: 10px; right: 10px; background: var(--primary);
+            color: white; padding: 0.5rem; border-radius: 8px; font-size: 0.7rem; z-index: 1000; opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .systems-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) { .btn, .action-btn { transition: none; } }
+    </style>
+</head>
+<body>
+    <noscript>
+        <div class="notice">SolarFlow needs JavaScript to load its data and tools. Please enable JavaScript.</div>
+    </noscript>
+    <div class="container">
+        <header class="header">
+            <h1>🌞 SolarFlow Minion World Loader</h1>
+            <p>Solar/battery compliance workspace, product catalogue and minion realm</p>
+            <div class="version-info">
+                Version <span id="app-version">2.4.0</span> · Build <span id="app-build">loading…</span>
+                <br><span class="boot-status" id="boot-status">⏳ Initialising…</span>
+            </div>
+        </header>
+
+        <div class="notice" id="data-notice" hidden>
+            The product catalogue shown on this site is a <strong>simulated dataset</strong> for demonstration.
+            The official approved product lists are published by the
+            <a href="https://www.cleanenergycouncil.org.au/industry-programs/products-program" target="_blank" rel="noopener">Clean Energy Council</a>.
+        </div>
+
+        <div class="status-bar" role="status" aria-live="polite">
+            <div class="status-item">
+                <div class="status-value" id="stat-systems">–</div>
+                <div class="status-label">Modules Ready</div>
+            </div>
+            <div class="status-item">
+                <div class="status-value" id="stat-health">–</div>
+                <div class="status-label">Browser Health</div>
+            </div>
+            <div class="status-item">
+                <div class="status-value" id="stat-products">–</div>
+                <div class="status-label">Catalogue Products</div>
+            </div>
+            <div class="status-item">
+                <div class="status-value" id="uptime">0s</div>
+                <div class="status-label">Session Uptime</div>
+            </div>
+        </div>
+
+        <nav class="systems-grid" aria-label="SolarFlow sections">
+            <div class="system-category">
+                <h3 class="category-title">🎮 Core Systems</h3>
+                <div class="buttons-grid">
+                    <a class="btn" href="./roster.html"><span class="btn-icon">👥</span><span class="btn-text">Minion Roster</span></a>
+                    <a class="btn success" href="./realm/index.html"><span class="btn-icon">🏰</span><span class="btn-text">SolarFlow Realm (3D game)</span></a>
+                    <a class="btn" href="./ultimate-3d-realm-llm.html"><span class="btn-icon">🌐</span><span class="btn-text">3D Realm</span></a>
+                    <a class="btn success" href="./persistent-data-system.html"><span class="btn-icon">💾</span><span class="btn-text">Data System</span></a>
+                    <button class="btn warning" type="button" onclick="location.reload()"><span class="btn-icon">🔄</span><span class="btn-text">Refresh</span></button>
+                </div>
+            </div>
+
+            <div class="system-category">
+                <h3 class="category-title">🇦🇺 Solar Compliance</h3>
+                <div class="buttons-grid">
+                    <a class="btn success" href="./project-solar-australia-WORKING.html"><span class="btn-icon">⚡</span><span class="btn-text">Project Solar</span></a>
+                    <a class="btn" href="./as-nzs-3000-integration.html"><span class="btn-icon">📋</span><span class="btn-text">AS/NZS 3000</span></a>
+                    <a class="btn warning" href="./cer-products.html"><span class="btn-icon">🔌</span><span class="btn-text">Product Catalogue</span></a>
+                    <a class="btn" href="./processed-documents.html"><span class="btn-icon">📄</span><span class="btn-text">Documents</span></a>
+                </div>
+            </div>
+
+            <div class="system-category">
+                <h3 class="category-title">🚀 Advanced Features</h3>
+                <div class="buttons-grid">
+                    <a class="btn" href="./autonomous-world.html"><span class="btn-icon">🤖</span><span class="btn-text">Autonomous</span></a>
+                    <a class="btn" href="./solar-operations.html"><span class="btn-icon">🧠</span><span class="btn-text">Operations</span></a>
+                    <a class="btn success" href="./minion-control.html"><span class="btn-icon">🎯</span><span class="btn-text">Control</span></a>
+                    <a class="btn warning" href="./activity-feed.html"><span class="btn-icon">📊</span><span class="btn-text">Activity</span></a>
+                    <a class="btn" href="./minion-chat.html"><span class="btn-icon">💬</span><span class="btn-text">Chat</span></a>
+                    <a class="btn" href="./dominion-city.html"><span class="btn-icon">🏙️</span><span class="btn-text">City Sim</span></a>
+                    <a class="btn" href="./dominion-engine.html"><span class="btn-icon">🚀</span><span class="btn-text">Engine</span></a>
+                    <a class="btn warning" href="./server-setup-guide.html"><span class="btn-icon">🖥️</span><span class="btn-text">Server Setup</span></a>
+                </div>
+            </div>
+
+            <div class="system-category">
+                <h3 class="category-title">🔧 Utilities &amp; Tools</h3>
+                <div class="buttons-grid">
+                    <a class="btn" href="./function-inventory-complete.html"><span class="btn-icon">📋</span><span class="btn-text">Functions</span></a>
+                    <a class="btn success" href="./system-diagnostics.html"><span class="btn-icon">🔍</span><span class="btn-text">Diagnostics</span></a>
+                    <a class="btn danger" href="./real-system-test.html"><span class="btn-icon">⚡</span><span class="btn-text">System Test</span></a>
+                    <a class="btn" href="./autonomous-minion-knowledge-system.html"><span class="btn-icon">🤖</span><span class="btn-text">Knowledge</span></a>
+                    <a class="btn" href="./existential-threat-system.html" style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);color:#ff6666"><span class="btn-icon">💀</span><span class="btn-text">Threat</span></a>
+                    <a class="btn" href="./honest-system-status.html"><span class="btn-icon">🧾</span><span class="btn-text">Honest Status</span></a>
+                    <a class="btn" href="./status.html"><span class="btn-icon">🐝</span><span class="btn-text">Realm Status</span></a>
+                </div>
+            </div>
+        </nav>
+
+        <section class="quick-actions" aria-label="Quick actions">
+            <h3>⚡ Quick Actions</h3>
+            <div class="action-buttons">
+                <button class="action-btn" type="button" onclick="runSystemTest()">✅ Test All Systems</button>
+                <button class="action-btn" type="button" onclick="generateReport()">📋 Generate Report</button>
+                <button class="action-btn" type="button" onclick="backupData()">💾 Export Local Data</button>
+                <button class="action-btn" type="button" onclick="checkVersion()">🔍 Version Check</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div id="system-status">
+                <div style="font-size: 1rem; margin-bottom: 5px;">⚡ <span style="color: #8bc34a;">Live System Status</span></div>
+                <div id="real-status-display">🔄 Loading system metrics…</div>
+            </div>
+            <p>SolarFlow Minion World Loader · <a href="https://github.com/samskiezz/solarflowminoinworldlloader" style="color:inherit">source on GitHub</a></p>
+        </footer>
+    </div>
+
+    <div class="version-indicator" id="version-indicator">v2.4.0</div>
+
+    <!-- CONFIG -->
+    <script src="./solarflow-config.js"></script>
+
+    <!-- FOUNDATION LAYER -->
+    <script src="./storage-manager.js"></script>
+    <script src="./event-manager.js"></script>
+    <script src="./error-handler.js"></script>
+    <script src="./security-utils.js"></script>
+    <script src="./performance-monitor.js"></script>
+
+    <!-- CORE SYSTEMS -->
+    <script src="./central-data-loader.js"></script>
+    <script src="./unified-credit-system.js"></script>
+
+    <!-- INITIALISATION ORCHESTRATOR - manages startup order -->
+    <script src="./init-orchestrator.js"></script>
+
+    <!-- PERSISTENCE (shared across all pages) -->
+    <script src="./universal-bootloader.js"></script>
+    <script src="./working-persistence.js"></script>
+
+    <!-- REAL-TIME MODULES -->
+    <script src="./real-vps-integration.js"></script>
+    <script src="./real-health-monitor.js"></script>
+    <script src="./real-neural-processor.js"></script>
+    <script src="./real-compliance-engine.js"></script>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const SESSION_START = Date.now();
+            const buildInfo = { version: (window.SOLARFLOW_CONFIG && window.SOLARFLOW_CONFIG.version) || '2.4.0', gitSha: 'unknown', builtAt: null };
+
+            const $ = (id) => document.getElementById(id);
+            const setText = (id, text) => { const el = $(id); if (el) el.textContent = text; };
+
+            // ------------------------------------------------------------ helpers
+
+            function esc(value) {
+                return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+            }
+
+            function formatDuration(ms) {
+                const s = Math.floor(ms / 1000);
+                if (s < 60) return s + 's';
+                if (s < 3600) return Math.floor(s / 60) + 'm ' + (s % 60) + 's';
+                return Math.floor(s / 3600) + 'h ' + Math.floor((s % 3600) / 60) + 'm';
+            }
+
+            function showModal(title, lines) {
+                const existing = $('solarflow-modal');
+                if (existing) existing.remove();
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.id = 'solarflow-modal';
+                modal.setAttribute('role', 'dialog');
+                modal.setAttribute('aria-label', title);
+                const heading = document.createElement('h3');
+                heading.textContent = title;
+                const body = document.createElement('div');
+                body.className = 'lines';
+                body.textContent = lines.join('\n');
+                const close = document.createElement('button');
+                close.type = 'button';
+                close.textContent = 'Close';
+                close.onclick = () => modal.remove();
+                modal.append(heading, body, close);
+                document.body.appendChild(modal);
+                close.focus();
+                return {
+                    update: (newLines) => { body.textContent = newLines.join('\n'); }
+                };
+            }
+
+            function downloadJSON(filename, data) {
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+
+            // --------------------------------------------------------- module state
+
+            function moduleStatus() {
+                const orchestrator = window.initOrchestrator ? window.initOrchestrator.getStatus() : null;
+                const loader = window.centralDataLoader;
+                const products = loader && loader.get('cerProducts');
+                const summary = loader && loader.get('cerSummary');
+                return {
+                    orchestrator,
+                    modulesReady: orchestrator ? orchestrator.ready.length : 0,
+                    modulesFailed: orchestrator ? orchestrator.failed.length : 0,
+                    health: window.realHealthMonitor && window.realHealthMonitor.getCurrentMetrics ? window.realHealthMonitor.getCurrentMetrics() : null,
+                    neural: window.realNeuralProcessor && window.realNeuralProcessor.initialized ? window.realNeuralProcessor.getMetrics() : null,
+                    compliance: window.realComplianceEngine && window.realComplianceEngine.initialized ? window.realComplianceEngine.getStatus() : null,
+                    vps: window.realVPS ? { connected: window.realVPS.isConnected(), reason: window.realVPS.getStatusText ? window.realVPS.getStatusText() : '' } : null,
+                    productCount: products ? products.length : (summary ? summary.totalProducts : null),
+                    simulated: summary ? Boolean(summary.simulated) : null,
+                    minions: loader && loader.get('minions') ? loader.get('minions').length : null,
+                    standards: loader && loader.get('standards') ? Object.keys(loader.get('standards')).length : null
+                };
+            }
+
+            function refreshStatusBar() {
+                const status = moduleStatus();
+                setText('uptime', formatDuration(Date.now() - SESSION_START));
+
+                if (status.orchestrator) {
+                    const total = status.modulesReady + status.modulesFailed;
+                    setText('stat-systems', total ? status.modulesReady + '/' + total : '–');
+                }
+                if (status.health && status.health.overallHealth) {
+                    const el = $('stat-health');
+                    el.textContent = status.health.overallHealth.score + '%';
+                    el.style.color = status.health.overallHealth.color;
+                }
+                if (status.productCount !== null) {
+                    setText('stat-products', status.productCount.toLocaleString());
+                    if (status.simulated) $('data-notice').hidden = false;
+                }
+            }
+
+            function refreshStatusLine() {
+                const status = moduleStatus();
+                const parts = [];
+                parts.push(status.health && status.health.overallHealth ? '✅ Browser health ' + status.health.overallHealth.score + '%' : '⏳ Health monitor starting');
+                parts.push(status.neural ? '🧠 Neural workers: ' + status.neural.workers : '⏳ Neural processor initialising');
+                parts.push(status.compliance ? '⚖️ ' + status.compliance.standards + ' standards rules loaded' : '⏳ Compliance engine loading');
+                parts.push(status.vps && status.vps.connected ? '🌐 VPS connected' : '📊 VPS: local mode');
+                if (status.productCount !== null) parts.push('📋 ' + status.productCount.toLocaleString() + (status.simulated ? ' simulated' : '') + ' products');
+                if (status.minions !== null) parts.push('👥 ' + status.minions + ' minions');
+                setText('real-status-display', parts.join(' | '));
+            }
+
+            // ------------------------------------------------------------- actions
+
+            window.runSystemTest = async function runSystemTest() {
+                const lines = ['🚀 Running system tests…'];
+                const modal = showModal('System test', lines);
+                const push = (line) => { lines.push(line); modal.update(lines); };
+                const pause = () => new Promise((resolve) => setTimeout(resolve, 150));
+
+                const status = moduleStatus();
+                await pause();
+                push(status.orchestrator && status.orchestrator.initialized
+                    ? '✅ Init orchestrator: ' + status.modulesReady + ' modules ready' + (status.modulesFailed ? ', ' + status.modulesFailed + ' failed (' + status.orchestrator.failed.join(', ') + ')' : '')
+                    : '❌ Init orchestrator: not initialised');
+
+                await pause();
+                push(status.health && status.health.overallHealth ? '✅ Health monitor: ' + status.health.overallHealth.score + '% (' + status.health.overallHealth.status + ')' : '❌ Health monitor: not initialised');
+
+                await pause();
+                if (window.realNeuralProcessor && window.realNeuralProcessor.initialized) {
+                    try {
+                        const result = await window.realNeuralProcessor.analyzeText('This is a test of solar panel efficiency and battery storage.');
+                        push('✅ Neural processor: analysed ' + (result.wordCount || 'n/a') + ' words');
+                    } catch (error) {
+                        push('⚠️ Neural processor: active but test failed (' + error.message + ')');
+                    }
+                } else {
+                    push('❌ Neural processor: not initialised');
+                }
+
+                await pause();
+                push(status.compliance ? '✅ Compliance engine: ' + status.compliance.standards + ' standards loaded' : '❌ Compliance engine: not initialised');
+
+                await pause();
+                push(status.vps ? (status.vps.connected ? '✅ VPS integration: connected' : '✅ VPS integration: local mode (' + status.vps.reason + ')') : '❌ VPS integration: not loaded');
+
+                await pause();
+                try {
+                    const key = 'system-test-' + Date.now();
+                    localStorage.setItem(key, JSON.stringify({ ok: true }));
+                    const ok = JSON.parse(localStorage.getItem(key)).ok === true;
+                    localStorage.removeItem(key);
+                    push(ok ? '✅ Data persistence: localStorage read/write OK' : '❌ Data persistence: integrity check failed');
+                } catch (error) {
+                    push('❌ Data persistence: ' + error.message);
+                }
+
+                await pause();
+                push(status.productCount ? '✅ Product catalogue: ' + status.productCount.toLocaleString() + ' products' + (status.simulated ? ' (simulated dataset)' : '') : '❌ Product catalogue: not loaded');
+                push(status.minions ? '✅ Minion roster: ' + status.minions + ' minions' : '❌ Minion roster: not loaded');
+                push(status.standards ? '✅ Standards reference: ' + status.standards + ' groups' : '❌ Standards reference: not loaded');
+
+                await pause();
+                const features = {
+                    'Web Workers': typeof Worker !== 'undefined',
+                    'localStorage': typeof Storage !== 'undefined',
+                    'fetch': typeof fetch !== 'undefined',
+                    'WebGL': (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } })()
+                };
+                const supported = Object.values(features).filter(Boolean).length;
+                push((supported === 4 ? '✅' : '⚠️') + ' Browser features: ' + supported + '/4 (' + Object.entries(features).filter(([, v]) => !v).map(([k]) => 'missing ' + k).join(', ') + ')');
+
+                const passed = lines.filter((l) => l.startsWith('✅')).length;
+                const total = lines.filter((l) => /^[✅❌⚠️]/.test(l)).length;
+                push('');
+                push('📊 ' + passed + '/' + total + ' checks passed (' + Math.round(passed / total * 100) + '%)');
+            };
+
+            window.generateReport = function generateReport() {
+                const status = moduleStatus();
+                const report = {
+                    title: 'SolarFlow system report',
+                    generatedAt: new Date().toISOString(),
+                    version: buildInfo.version,
+                    build: buildInfo,
+                    page: location.href,
+                    modules: status.orchestrator,
+                    health: status.health ? { overall: status.health.overallHealth, scores: status.health.healthScores } : null,
+                    neural: status.neural,
+                    compliance: status.compliance,
+                    vps: status.vps,
+                    data: { products: status.productCount, simulatedCatalogue: status.simulated, minions: status.minions, standardsGroups: status.standards },
+                    storage: window.storageManager ? window.storageManager.getUsage() : null,
+                    errors: window.errorHandler ? window.errorHandler.getErrorStats() : null
+                };
+                const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SolarFlow System Report</title>'
+                    + '<style>body{font-family:ui-monospace,Menlo,monospace;background:#000;color:#0f0;padding:20px;white-space:pre-wrap;}</style></head><body>'
+                    + esc(JSON.stringify(report, null, 2)) + '</body></html>';
+                const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+                const win = window.open(url, '_blank', 'noopener');
+                if (!win) downloadJSON('solarflow-report-' + Date.now() + '.json', report);
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            };
+
+            window.backupData = function backupData() {
+                const payload = window.storageManager ? window.storageManager.exportData() : { data: {} };
+                // Include legacy (non-namespaced) keys other pages still use.
+                payload.legacy = {};
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && !key.startsWith(window.storageManager ? window.storageManager.namespace : '\u0000')) {
+                        payload.legacy[key] = localStorage.getItem(key);
+                    }
+                }
+                downloadJSON('solarflow-backup-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json', payload);
+                showModal('Export complete', ['💾 Local data exported as a JSON download.', 'Namespaced keys: ' + Object.keys(payload.data).length, 'Legacy keys: ' + Object.keys(payload.legacy).length]);
+            };
+
+            window.checkVersion = async function checkVersion() {
+                const lines = ['Page version: ' + buildInfo.version, 'Build: ' + buildInfo.gitSha + (buildInfo.builtAt ? ' (' + buildInfo.builtAt + ')' : '')];
+                try {
+                    const response = await fetch('./build.json', { cache: 'no-cache' });
+                    const remote = await response.json();
+                    lines.push('Deployed build: ' + (remote.gitSha || 'unknown') + ' (' + (remote.builtAt || remote.buildTime || 'unknown') + ')');
+                    lines.push(remote.gitSha && remote.gitSha !== buildInfo.gitSha ? '⚠️ A newer build is deployed. Refresh to update.' : '✅ You are running the deployed build.');
+                } catch (error) {
+                    lines.push('⚠️ Could not read build.json: ' + error.message);
+                }
+                showModal('Version check', lines);
+            };
+
+            // ---------------------------------------------------------- bootstrap
+
+            async function loadBuildInfo() {
+                try {
+                    const response = await fetch('./build.json', { cache: 'no-cache' });
+                    const data = await response.json();
+                    buildInfo.gitSha = data.gitSha || 'unknown';
+                    buildInfo.builtAt = data.builtAt || data.buildTime || null;
+                    if (data.version) buildInfo.version = data.version;
+                } catch (error) {
+                    buildInfo.gitSha = 'unknown';
+                }
+                setText('app-version', buildInfo.version);
+                setText('app-build', buildInfo.gitSha);
+                setText('version-indicator', 'v' + buildInfo.version + (buildInfo.gitSha !== 'unknown' ? ' · ' + buildInfo.gitSha : ''));
+            }
+
+            function loadOptionalScripts() {
+                const scripts = ['./neural-integration-core.js', './minion-standards-integration.js', './real_status_loader.js'];
+                if (window.SOLARFLOW_CONFIG && window.SOLARFLOW_CONFIG.getVpsUrl()) scripts.push('./vps-neural-integration.js');
+                scripts.forEach((src) => {
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.async = true;
+                    script.onerror = () => console.warn('Optional module failed to load: ' + src);
+                    document.head.appendChild(script);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loadBuildInfo();
+                refreshStatusBar();
+                setInterval(refreshStatusBar, 1000);
+                setInterval(refreshStatusLine, 15000);
+                setTimeout(refreshStatusLine, 2500);
+                loadOptionalScripts();
+            });
+
+            window.addEventListener('solarflow-ready', (event) => {
+                const status = (event.detail && event.detail.status) || (window.initOrchestrator && window.initOrchestrator.getStatus());
+                const failed = status && status.failed ? status.failed.length : 0;
+                setText('boot-status', failed ? '🟠 Running with ' + failed + ' optional module(s) unavailable' : '🟢 All modules initialised');
+                refreshStatusBar();
+                refreshStatusLine();
+            });
+            window.addEventListener('solarflow-init-failed', () => setText('boot-status', '🔴 Initialisation failed – see console'));
+            window.addEventListener('health-metrics-update', refreshStatusBar);
+        })();
+    </script>
+</body>
+</html>
