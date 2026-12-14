@@ -9,7 +9,7 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | Verified in Node (this run) | 783 passed, 0 failed |
 | Browser-verified (DOM) features | 420 |
 | Modules | 170 |
-| Generated | 2026-12-14T12:58:35.773Z |
+| Generated | 2026-12-14T13:26:23.557Z |
 
 ## By area
 

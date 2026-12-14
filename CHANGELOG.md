@@ -2,6 +2,39 @@
 
 All notable changes to SolarFlow Minion World Loader.
 
+## [2.13.0] - 2026-12-14
+
+### The programme branches, merged and connected
+
+- **Merged** the nine programme branches (server platform, reliability, security, accounts, documents and
+  telemetry, notifications and workflows, design and energy, mobile and testing, knowledge, reports and
+  operations) into one tree, with 24 new realm modules registered and five new windows: Notification
+  Centre **Alt+N**, Scheduling **Alt+S**, Workflows **Alt+W**, Research **Alt+K**, Studio **Alt+U**.
+- **Automation heartbeat** (`core/automation.js`): world events are published to the notification centre
+  and to published workflows without anyone clicking; findings from a business sync are raised once and
+  again only after a week; the emergency-stop policy halts it; stores are pruned (unacknowledged critical
+  alerts are kept).
+- **Accessibility and offline in the shell**: skip links, keyboard window moves, reduced motion and the
+  other preference styles are installed at start; the offline write queue and service worker start on the
+  hosted site (`sw.js` serves code network-first so a new release is never stuck behind a cache).
+- **Server areas reachable over HTTP**: `/api/v1/accounts`, `/api/v1/governance`, `/api/v1/reliability`
+  joined documents and platform. The platform area now mounts last, because its not-found handler was
+  swallowing every other area (`tests/areas-mount.test.js` guards this on the real server).
+- **Programme record**: 458 more items are backed by named, passing tests. Counts: **609 live, 96 built,
+  160 registers, 58 policies, 77 specified** (was 247 / – / 393 / 130 / 230). The new *built* status keeps
+  tested-but-limited work out of the live count, each with its limit in plain words, shown in the
+  Programme window. `tests/programme-backing.test.js` keeps the record honest.
+
+### Known limits
+
+- No mail, SMS or push provider is connected: reset, invitation and notification messages are queued or
+  dropped, never sent.
+- SAML, OpenID Connect, SCIM, passkeys, API tokens, tenancy and policy middleware, key rotation, CSRF/CSP
+  helpers and the backup timer are tested libraries that no route uses yet.
+- Database-dependent pieces (migrations, pool health, integrity checks) need PostgreSQL, which is off.
+- OCR of scanned pages needs tesseract on the server; handwriting needs a model; neither is installed.
+- Connectors to outside services are tested against local stand-ins only.
+
 ## [2.12.0] - 2026-10-17
 
 ### The Programme: the thousand-feature list, worked by the minions

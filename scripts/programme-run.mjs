@@ -33,6 +33,8 @@ const world = new World({ seed: 2026 });
 world.library = library;
 world.programme.load(programme); world.programme.setMode(mode);
 if (previous && previous.state) world.programme.state = previous.state; // carry the signed items forward; only the open ones get worked again
+// An item that has since been built no longer needs the specification the minions wrote for it.
+for (const item of world.programme.items) { const rec = world.programme.state[item.n]; if (rec && rec.spec && item.status !== 'spec') delete rec.spec; }
 
 const before = world.programme.summary();
 let t = 0; while (t < hours && world.programme.summary().signedTotal < programme.total) { world.tick(1); t++; }

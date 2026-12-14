@@ -2,7 +2,8 @@
 /**
  * Build docs/data/programme.json – the thousand-feature programme – from the
  * plain list in docs/data/programme-list.txt. Every item gets a status:
- *   live      – implemented by named, self-tested realm features (ids checked against the ledger)
+ *   live      – implemented by named, passing tests: realm self-tests (ids checked against the ledger) or server tests (names checked against tests/)
+ *   built     – tested code with a limit stated in a manifest: not connected to the running app yet, or it needs something that is not installed
  *   register  – implemented by a typed register (core/registers.js)
  *   policy    – implemented by a configurable policy or feature flag (core/policies.js)
  *   spec      – not runnable in the static realm (needs a server, a device or an external system);
@@ -77,6 +78,16 @@ const LIVE = {
 async function main() {
     const ledger = fs.readFileSync(path.join(root, 'docs', 'realm', 'FEATURES.md'), 'utf8');
     const known = new Set([...ledger.matchAll(/^\| \d+ \| `([^`]+)` \|/gm)].map((m) => m[1]));
+    // Server node:test names count as backing too (manifests cite them for server-side items).
+    const serverTests = new Set(); const testsDir = path.join(root, 'tests');
+    for (const f of fs.readdirSync(testsDir).filter((x) => /\.test\.(js|mjs)$/.test(x))) for (const m of fs.readFileSync(path.join(testsDir, f), 'utf8').matchAll(/\btest\(\s*(['"`])((?:\\.|(?!\1).)*)\1/g)) serverTests.add(m[2]);
+    // Hand-reviewed manifests (docs/data/manifests/*.json) extend the LIVE map and state limits in plain words.
+    const manifestDir = path.join(root, 'docs', 'data', 'manifests'); const fromManifests = {}; const limits = {};
+    if (fs.existsSync(manifestDir)) for (const f of fs.readdirSync(manifestDir).filter((x) => x.endsWith('.json')).sort()) {
+        const m = JSON.parse(fs.readFileSync(path.join(manifestDir, f), 'utf8'));
+        for (const [n, rec] of Object.entries(m.items || {})) { const tests = (rec && rec.tests) || []; if (tests.length) fromManifests[n] = [...(fromManifests[n] || []), ...tests]; }
+        for (const l of m.limits || []) limits[l.n] = l.reason;
+    }
     const { REGISTER_DEFS } = await import(path.join(root, 'docs', 'realm', 'js', 'core', 'registers.js'));
     const { POLICY_DEFS } = await import(path.join(root, 'docs', 'realm', 'js', 'core', 'policies.js'));
     const regFor = new Map(); for (const d of REGISTER_DEFS) for (const n of d.items) { if (!regFor.has(n)) regFor.set(n, []); regFor.get(n).push(d.id); }
@@ -87,12 +98,14 @@ async function main() {
         const m = line.match(/^(\d+)\. (.+)$/);
         if (!m) { if (line.trim()) domain = line.trim(); continue; }
         const n = Number(m[1]); const [domainId, team] = DOMAIN_IDS[domain] || ['other', 'review'];
-        const features = (LIVE[n] || []).filter((id) => { const ok = known.has(id); if (!ok) missing.push(`${n}:${id}`); return ok; });
+        const features = [...new Set([...(LIVE[n] || []), ...(fromManifests[n] || [])])].filter((id) => { const ok = known.has(id) || serverTests.has(id); if (!ok) missing.push(`${n}:${id}`); return ok; });
         const registers = regFor.get(n) || []; const policies = polFor.get(n) || [];
-        const status = features.length ? 'live' : registers.length ? 'register' : policies.length ? 'policy' : 'spec';
-        items.push({ n, title: m[2].trim(), domain: domainId, domainTitle: domain, team, status, features, registers, policies });
+        // 'live' means it runs in the app as shipped; 'built' means tested code with a stated limit (not connected, or needs something that is not installed).
+        const limit = (features.length && limits[n]) || null;
+        const status = features.length ? (limit ? 'built' : 'live') : registers.length ? 'register' : policies.length ? 'policy' : 'spec';
+        items.push({ n, title: m[2].trim(), domain: domainId, domainTitle: domain, team, status, features, registers, policies, limit });
     }
-    if (missing.length) { console.error('LIVE map names features missing from the ledger:', missing.join(' ')); process.exit(1); }
+    if (missing.length) { console.error('The LIVE map or a manifest names tests that do not exist:', missing.join(' ')); process.exit(1); }
     const counts = {}; for (const it of items) counts[it.status] = (counts[it.status] || 0) + 1;
     const out = { generatedAt: new Date().toISOString(), total: items.length, counts, domains: Object.entries(DOMAIN_IDS).map(([title, [id, team]]) => ({ id, title, team })), items };
     fs.writeFileSync(outPath, JSON.stringify(out, null, 1));

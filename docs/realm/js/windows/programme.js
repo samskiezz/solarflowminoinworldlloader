@@ -6,7 +6,7 @@ import { POLICY_BY_ID } from '../core/policies.js';
 import { section, row, grid, statCard } from './_shared.js';
 import { makeTestCtx, openWindow, q, qa, fire } from './_testing.js';
 
-const STATUS_KIND = { live: 'ok', register: 'accent', policy: 'neutral', spec: 'warn' };
+const STATUS_KIND = { live: 'ok', built: 'accent', register: 'accent', policy: 'neutral', spec: 'warn' };
 const STATE_KIND = { open: 'neutral', queued: 'accent', signed: 'ok' };
 
 function renderOverview(body, ctx) {
@@ -36,10 +36,11 @@ function renderItems(body, ctx) {
         body.append(section(`#${item.n} ${item.title}`, row(badge(item.status, STATUS_KIND[item.status]), badge(st.status, STATE_KIND[st.status] || 'neutral'), st.verified === true ? badge('verified', 'ok') : st.verified === false ? badge('self-test failed', 'bad') : null, h('span', { class: 'muted small' }, `${item.domainTitle} · ${ctx.world.workforce.team(item.team)?.name || item.team}`)),
             h('div', { class: 'programme-evidence' },
                 item.features.length ? h('p', {}, h('b', {}, 'Backed by features: '), item.features.map((f) => h('code', { class: 'mono' }, f, ' '))) : null,
+                item.limit ? h('p', { class: 'programme-limit' }, h('b', {}, 'Limit: '), item.limit) : null,
                 item.registers.length ? h('p', {}, h('b', {}, 'Register: '), item.registers.map((r) => button(REGISTER_BY_ID[r]?.title || r, () => { ctx.store.set('ui.register', r); ctx.open('registers', { tab: 'rows' }); }, { small: true }))) : null,
                 item.policies.length ? h('p', {}, h('b', {}, 'Policy: '), item.policies.map((id) => button(POLICY_BY_ID[id]?.title || id, () => { ctx.store.set('ui.policyDomain', POLICY_BY_ID[id]?.domain || 'automation'); ctx.open('policies'); }, { small: true }))) : null,
                 st.citations && st.citations.length ? h('p', {}, h('b', {}, 'Research citations: '), st.citations.map((c) => h('span', { class: 'badge badge-neutral' }, `${c.code}${c.heading ? ` – ${c.heading}` : ''} `))) : h('p', { class: 'muted small' }, st.status === 'open' ? 'Not yet swept into the workforce.' : 'No library passage matched; the research stage found nothing to cite.'),
-                st.spec ? h('div', { class: 'programme-spec' }, h('b', {}, `Specification (depends on: ${st.spec.dependsOn})`), h('ol', {}, st.spec.requirements.map((r) => h('li', {}, r))), h('b', {}, 'Acceptance'), h('ul', {}, st.spec.acceptance.map((a) => h('li', {}, a)))) : null,
+                st.spec && item.status === 'spec' ? h('div', { class: 'programme-spec' }, h('b', {}, `Specification (depends on: ${st.spec.dependsOn})`), h('ol', {}, st.spec.requirements.map((r) => h('li', {}, r))), h('b', {}, 'Acceptance'), h('ul', {}, st.spec.acceptance.map((a) => h('li', {}, a)))) : null,
                 st.signedAt ? h('p', { class: 'muted small' }, `Signed off after ${st.handoffs} hand-offs${st.reworks ? ` and ${st.reworks} rework` : ''}.`) : null),
             row(button('Close', () => { ctx.store.set('ui.programmeItem', null); ctx.refresh('programme'); }, { small: true }))));
     }
@@ -47,7 +48,7 @@ function renderItems(body, ctx) {
 }
 
 function renderSpecs(body, ctx) {
-    const p = ctx.world.programme; const specs = p.items.filter((i) => p.stateOf(i.n).spec);
+    const p = ctx.world.programme; const specs = p.items.filter((i) => i.status === 'spec' && p.stateOf(i.n).spec);
     body.append(section(`Specifications the minions have written (${specs.length})`, specs.length ? h('table', { class: 'data-table spec-table' }, h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'Feature'), h('th', {}, 'Depends on'), h('th', {}, 'Citations'))), h('tbody', {}, specs.map((i) => { const st = p.stateOf(i.n); return h('tr', { class: 'spec-row', onclick: () => { ctx.store.set('ui.programmeItem', i.n); ctx.open('programme', { tab: 'items' }); ctx.refresh('programme'); } }, h('td', { class: 'mono' }, String(i.n)), h('td', {}, i.title), h('td', {}, badge(st.spec.dependsOn, st.spec.dependsOn === 'server' ? 'accent' : st.spec.dependsOn === 'device' ? 'neutral' : 'warn')), h('td', { class: 'small' }, st.spec.citations.map((c) => c.code).join(', ') || '–')); }))) : empty('No specifications yet – they appear as the workforce signs off server-side items.'),
         row(button('Export specifications', () => download('programme-specs.json', JSON.stringify(specs.map((i) => ({ n: i.n, title: i.title, domain: i.domainTitle, ...p.stateOf(i.n).spec })), null, 2), 'application/json'), { small: true }))));
 }

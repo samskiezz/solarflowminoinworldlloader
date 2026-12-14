@@ -10,8 +10,8 @@
  */
 import { searchLibrary } from '../domain/library.js';
 
-export const STATUSES = ['live', 'register', 'policy', 'spec'];
-export const STATUS_LABEL = { live: 'Live – self-tested feature', register: 'Register – typed rows, history, export', policy: 'Policy – configurable, enforced', spec: 'Specified – needs a server, device or external system' };
+export const STATUSES = ['live', 'built', 'register', 'policy', 'spec'];
+export const STATUS_LABEL = { live: 'Live – self-tested feature', built: 'Built – tested code with a stated limit (not connected yet, or needs something not installed)', register: 'Register – typed rows, history, export', policy: 'Policy – configurable, enforced', spec: 'Specified – needs a server, device or external system' };
 export const BATCH_BY_MODE = { full: 80, test: 5, paused: 0 };
 
 /** What a spec item depends on, from its title: a server, a device, or an external system. */
@@ -90,8 +90,8 @@ export class Programme {
         return { verified, failed };
     }
     summary() {
-        const by = { live: 0, register: 0, policy: 0, spec: 0 }; const signed = { live: 0, register: 0, policy: 0, spec: 0 }; let queued = 0; let verified = 0; let specs = 0;
-        for (const i of this.items) { by[i.status]++; const s = this.state[i.n]; if (!s) continue; if (s.status === 'signed') signed[i.status]++; else if (s.status === 'queued') queued++; if (s.verified === true) verified++; if (s.spec) specs++; }
+        const by = { live: 0, built: 0, register: 0, policy: 0, spec: 0 }; const signed = { live: 0, built: 0, register: 0, policy: 0, spec: 0 }; let queued = 0; let verified = 0; let specs = 0;
+        for (const i of this.items) { by[i.status]++; const s = this.state[i.n]; if (!s) continue; if (s.status === 'signed') signed[i.status]++; else if (s.status === 'queued') queued++; if (s.verified === true) verified++; if (s.spec && i.status === 'spec') specs++; }
         const total = this.items.length; const signedTotal = Object.values(signed).reduce((a, b) => a + b, 0);
         const domains = this.domains.map((d) => { const its = this.items.filter((i) => i.domain === d.id); return { ...d, total: its.length, signed: its.filter((i) => (this.state[i.n] || {}).status === 'signed').length, live: its.filter((i) => i.status === 'live').length }; });
         return { total, by, signed, signedTotal, queued, open: total - signedTotal - queued, verified, specs, mode: this.mode, pct: total ? Math.round((signedTotal / total) * 100) : 0, domains };

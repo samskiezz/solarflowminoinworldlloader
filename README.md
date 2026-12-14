@@ -144,6 +144,31 @@ enforced in the shell). Status meanings, honestly: *live* = a named self-tested 
 static realm cannot run it (server, device or external system), so the minions research it against the
 library and write a specification record for whoever builds it.
 
+### The built-out programme (2.13.0)
+
+2.13.0 merges the work from the nine programme branches and connects it to the running app:
+
+- **In the realm** – new windows for the Notification Centre (**Alt+N**), Scheduling (**Alt+S**), Workflows
+  (**Alt+W**), Research (**Alt+K**) and the Studio for search, dashboards, reports and exports (**Alt+U**);
+  design, storage, electrification, tariff and economics calculators; accessibility helpers, offline queue
+  and capture. An automation heartbeat (`core/automation.js`) sends what happens in the world to the
+  notification centre and to published workflows by itself.
+- **On the server** – `/api/v1/accounts` (register, sign in with lockout and authenticator codes, sessions,
+  password reset, organisations and invitations, administration), `/api/v1/governance` (audit chain,
+  breaches, privacy requests, exceptions, findings, controls, training, retention dry run, bill of
+  materials, secret and personal-data scans), `/api/v1/reliability` (health, objectives, resources,
+  backups, runbooks, jobs, error index), next to the documents and platform areas.
+- **The record** – `docs/data/programme.json` now reads **609 live, 96 built, 160 registers, 58 policies,
+  77 specified**. *Built* is a new, deliberately separate status: tested code with a limit stated in plain
+  words (not connected to a route yet, needs the database, needs a program that is not installed, or has
+  only been run against a stand-in for the outside service). The backing for each item is in
+  `docs/data/manifests/built-2.13.json` and `tests/programme-backing.test.js` fails if a cited test
+  disappears or a limited item is called live.
+
+What is still not there, plainly: no mail, SMS or push provider is connected (messages queue to a local
+outbox); SAML, OpenID Connect, SCIM, passkeys and API-token management are tested libraries without
+routes; the PostgreSQL database is off; the realm has no sign-in screens for the accounts API.
+
 ## What the data is (and is not)
 
 - **Product catalogue** (`docs/cer-product-database.json`, 9,247 records) is a **simulated dataset**
