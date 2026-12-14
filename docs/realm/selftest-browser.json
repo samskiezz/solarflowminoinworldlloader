@@ -1,7 +1,7 @@
 {
- "at": "2026-12-07T12:58:29.989Z",
- "total": 881,
- "passed": 881,
+ "at": "2026-12-14T13:09:47.090Z",
+ "total": 1203,
+ "passed": 1203,
  "failed": 0,
  "results": [
   {
@@ -176,6 +176,30 @@
    "id": "core.i18n.translate",
    "module": "core/i18n",
    "title": "Message lookup with interpolation",
+   "status": "passed"
+  },
+  {
+   "id": "core.i18n.missingKeys",
+   "module": "core/i18n",
+   "title": "Missing-key report counts fallbacks per locale and clears when a translation is added",
+   "status": "passed"
+  },
+  {
+   "id": "core.i18n.catalogue",
+   "module": "core/i18n",
+   "title": "Catalogues export with blanks for a translator and import back, raising coverage; runtime locales register with direction",
+   "status": "passed"
+  },
+  {
+   "id": "core.i18n.regionNumbers",
+   "module": "core/i18n",
+   "title": "Regional number formatting follows the organisation region, with currency, percent and unit styles",
+   "status": "passed"
+  },
+  {
+   "id": "core.i18n.measures",
+   "module": "core/i18n",
+   "title": "Measurements convert for display (metres, mm, m², kg, °C) by the units policy while the stored value stays metric",
    "status": "passed"
   },
   {
@@ -1592,6 +1616,1776 @@
    "id": "library.load",
    "module": "domain/library",
    "title": "loadLibrary fetches the shelf and every book it can, skipping the ones that fail",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.describeErrors",
+   "module": "core/a11y",
+   "title": "Form errors become one spoken summary naming each field and its problem",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.describeSeries",
+   "module": "core/a11y",
+   "title": "Chart descriptions state trend, extremes and average in words",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.statusGlyphs",
+   "module": "core/a11y",
+   "title": "Every status kind has a glyph and a word so colour is never the only signal",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.captions",
+   "module": "core/a11y",
+   "title": "Audio cues map to captions, cues round-trip through WebVTT with speakers",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.plainErrors",
+   "module": "core/a11y",
+   "title": "Errors get a plain-language title, explanation and next step; unknown ones still get guidance",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.drafts",
+   "module": "core/a11y",
+   "title": "Form drafts save, restore, expire after a week and clear",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.recoveryPlan",
+   "module": "core/a11y",
+   "title": "Recovery offers only the methods the account has, in plain words, keyboard and screen-reader friendly",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.feedbackRegister",
+   "module": "core/a11y",
+   "title": "Accessibility feedback is filed into the feedback register, tagged with kind and severity; empty reports are refused",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.directionSync",
+   "module": "core/a11y",
+   "title": "Text direction follows the locale and the sync helper honours the OS reduced-motion preference once",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.keyboardAudit",
+   "module": "core/a11y",
+   "title": "The keyboard audit flags clickable elements that cannot be reached or have no name; roving tabindex makes one tab stop with arrow movement",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.modality",
+   "module": "core/a11y",
+   "title": "Keyboard use switches the body into visible-focus mode; pointer use switches it off",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.skipLinks",
+   "module": "core/a11y",
+   "title": "Skip links are the first thing in the page and move focus to the workspace",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.modalDialog",
+   "module": "core/a11y",
+   "title": "Dialogs get role, aria-modal and a labelled title; Tab is trapped, Escape closes, focus returns",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.formErrors",
+   "module": "core/a11y",
+   "title": "Invalid fields get aria-invalid and a described error; the summary is announced in an alert region",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.tablesCharts",
+   "module": "core/a11y",
+   "title": "Tables get captions, column scopes and keyboard-sortable headers; charts get a role and a spoken description",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.statusBadge",
+   "module": "core/a11y",
+   "title": "Status badges carry a glyph and screen-reader text, not just a colour",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.reflow320",
+   "module": "core/a11y",
+   "title": "At 320 px wide a window with a data table and form does not overflow horizontally",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.keyboardWindows",
+   "module": "core/a11y",
+   "title": "Alt+Arrows move the focused window and Alt+Shift+Arrows resize it – the drag alternative",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.fileUpload",
+   "module": "core/a11y",
+   "title": "The upload control is a labelled input with a keyboard button, accepted-type hint and spoken selection",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.transcriptCaptions",
+   "module": "core/a11y",
+   "title": "Transcripts render as a timed list and the caption strip shows cue captions when the policy is on",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.recoveryForm",
+   "module": "core/a11y",
+   "title": "The recovery form is a labelled fieldset of radio options with descriptions and a submit",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.feedbackForm",
+   "module": "core/a11y",
+   "title": "The accessibility feedback form files into the register and announces errors for an empty report",
+   "status": "passed"
+  },
+  {
+   "id": "a11y.policyStyles",
+   "module": "core/a11y",
+   "title": "Large targets, sunlight, high contrast, text scale and reduced motion change the rendered styles",
+   "status": "passed"
+  },
+  {
+   "id": "a11yAudit.colours",
+   "module": "core/a11y-audit",
+   "title": "Colours parse from hex, rgb(a) and names; contrast follows WCAG (21:1 black on white, 1:1 same colour, alpha composited)",
+   "status": "passed"
+  },
+  {
+   "id": "a11yAudit.thresholds",
+   "module": "core/a11y-audit",
+   "title": "Large or bold text needs 3:1, normal text 4.5:1; AAA is reported too",
+   "status": "passed"
+  },
+  {
+   "id": "a11yAudit.dom",
+   "module": "core/a11y-audit",
+   "title": "The DOM audit finds unlabelled inputs, nameless buttons, missing alt, unreachable controls, duplicate ids, bad contrast and reports a score",
+   "status": "passed"
+  },
+  {
+   "id": "a11yAudit.realmWindow",
+   "module": "core/a11y-audit",
+   "title": "A real window (Registers) audits with no serious label, name or focus issues",
+   "status": "passed"
+  },
+  {
+   "id": "capture.code128",
+   "module": "core/capture",
+   "title": "Code 128 encodes with set B/C switching and a valid checksum, and decodes from run lengths",
+   "status": "passed"
+  },
+  {
+   "id": "capture.ean13",
+   "module": "core/capture",
+   "title": "EAN-13 encodes the parity-coded first digit and check digit and decodes back",
+   "status": "passed"
+  },
+  {
+   "id": "capture.scanline",
+   "module": "core/capture",
+   "title": "Rendered barcodes decode from an image scanline at several module widths, with noise, and upside down",
+   "status": "passed"
+  },
+  {
+   "id": "capture.homography",
+   "module": "core/capture",
+   "title": "A homography maps four points exactly and corners order top-left clockwise",
+   "status": "passed"
+  },
+  {
+   "id": "capture.perspectiveCrop",
+   "module": "core/capture",
+   "title": "The four-point crop warps a skewed document to an upright rectangle and a barcode inside it still decodes",
+   "status": "passed"
+  },
+  {
+   "id": "capture.camera",
+   "module": "core/capture",
+   "title": "Camera access reports unsupported browsers and denied permission; the scanner names its engine and falls back to the scanline decoders",
+   "status": "passed"
+  },
+  {
+   "id": "capture.voiceNotes",
+   "module": "core/capture",
+   "title": "Voice notes use SpeechRecognition when present (interim and final text), report unsupported otherwise",
+   "status": "passed"
+  },
+  {
+   "id": "capture.voiceField",
+   "module": "core/capture",
+   "title": "The field-note control dictates into the textarea and saves typed or spoken notes",
+   "status": "passed"
+  },
+  {
+   "id": "offline.stampConflict",
+   "module": "core/offline",
+   "title": "Version stamps hash user fields and detect fast-forward, remote-newer, both-changed and deleted conflicts",
+   "status": "passed"
+  },
+  {
+   "id": "offline.mergePreview",
+   "module": "core/offline",
+   "title": "Field-level merge preview auto-merges disjoint edits, lists conflicts with both values, and resolves by choice",
+   "status": "passed"
+  },
+  {
+   "id": "offline.queue",
+   "module": "core/offline",
+   "title": "The write queue persists, flushes due items, backs off failures with retry controls, isolates conflicts and re-queues resolutions",
+   "status": "passed"
+  },
+  {
+   "id": "offline.offlineBlocksFlush",
+   "module": "core/offline",
+   "title": "Nothing is sent while offline; the indicator says what is waiting",
+   "status": "passed"
+  },
+  {
+   "id": "offline.permission",
+   "module": "core/offline",
+   "title": "Offline permissions carry an expiry from policy and report days left or expired",
+   "status": "passed"
+  },
+  {
+   "id": "offline.encrypt",
+   "module": "core/offline",
+   "title": "Offline data is AES-GCM encrypted under a device key, decrypts on the same device, and the wrong key fails closed",
+   "status": "passed"
+  },
+  {
+   "id": "offline.vaultRevoke",
+   "module": "core/offline",
+   "title": "The vault stores encrypted records, ignores revocations for other devices and wipes everything on its own",
+   "status": "passed"
+  },
+  {
+   "id": "offline.downloadsPlan",
+   "module": "core/offline",
+   "title": "Selective downloads respect the storage limit, prefer selected items and explain what was skipped",
+   "status": "passed"
+  },
+  {
+   "id": "offline.storageUsage",
+   "module": "core/offline",
+   "title": "Storage usage reads navigator.storage.estimate and warns near the policy limit",
+   "status": "passed"
+  },
+  {
+   "id": "offline.bandwidth",
+   "module": "core/offline",
+   "title": "Low-bandwidth mode follows policy, data saver, slow or metered links, and changes photo quality, prefetch and polling",
+   "status": "passed"
+  },
+  {
+   "id": "offline.photoTarget",
+   "module": "core/offline",
+   "title": "Photo compression targets follow the quality policy and tighten in low-bandwidth mode; dimensions fit the edge and bytes are estimated",
+   "status": "passed"
+  },
+  {
+   "id": "offline.compressPhoto",
+   "module": "core/offline",
+   "title": "A photo is drawn to a canvas at the target size and encoded as JPEG at the policy quality",
+   "status": "passed"
+  },
+  {
+   "id": "offline.uploadQueue",
+   "module": "core/offline",
+   "title": "The upload queue defers on metered links, uploads with progress and limited concurrency, retries with back-off and reports bytes waiting",
+   "status": "passed"
+  },
+  {
+   "id": "offline.searchIndex",
+   "module": "core/offline",
+   "title": "An offline inverted index answers prefix and exact queries by score",
+   "status": "passed"
+  },
+  {
+   "id": "offline.connectivity",
+   "module": "core/offline",
+   "title": "Connectivity tracks online/offline events from the window and notifies listeners once per change",
+   "status": "passed"
+  },
+  {
+   "id": "offline.serviceWorker",
+   "module": "core/offline",
+   "title": "Service-worker registration reports unsupported browsers and registration errors instead of throwing",
+   "status": "passed"
+  },
+  {
+   "id": "offline.installPrompt",
+   "module": "core/offline",
+   "title": "The install prompt is captured from beforeinstallprompt and replayed on demand",
+   "status": "passed"
+  },
+  {
+   "id": "offline.createOffline",
+   "module": "core/offline",
+   "title": "createOffline wires policies, queue, vault, bandwidth mode and permissions to a context; writes queue and sync emits bus events",
+   "status": "passed"
+  },
+  {
+   "id": "offline.pendingIndicator",
+   "module": "core/offline",
+   "title": "The pending indicator is a live region that follows the queue and offers retry",
+   "status": "passed"
+  },
+  {
+   "id": "core.pdf.structure",
+   "module": "core/pdf",
+   "title": "The PDF writer emits a valid 1.4 file: header, objects, pages, fonts, correct xref offsets and trailer",
+   "status": "passed"
+  },
+  {
+   "id": "core.pdf.report",
+   "module": "core/pdf",
+   "title": "Report helper paginates headings, wrapped paragraphs and tables across pages",
+   "status": "passed"
+  },
+  {
+   "id": "core.zip.crc",
+   "module": "core/zip",
+   "title": "CRC-32 matches the reference values",
+   "status": "passed"
+  },
+  {
+   "id": "core.zip.roundTrip",
+   "module": "core/zip",
+   "title": "A stored zip round-trips through the reader with correct names, sizes and CRCs",
+   "status": "passed"
+  },
+  {
+   "id": "core.zip.xlsx",
+   "module": "core/zip",
+   "title": "The xlsx builder writes the OOXML parts with numbers, booleans and inline strings in the right cells",
+   "status": "passed"
+  },
+  {
+   "id": "automation.worldMap",
+   "module": "core/automation",
+   "title": "World events worth knowing become notifications; chatter does not",
+   "status": "passed"
+  },
+  {
+   "id": "automation.findingMap",
+   "module": "core/automation",
+   "title": "Business findings map to severities and dedupe on the finding id",
+   "status": "passed"
+  },
+  {
+   "id": "automation.publishes",
+   "module": "core/automation",
+   "title": "A failed task in the world lands in the notification centre without anyone pressing a button",
+   "status": "passed"
+  },
+  {
+   "id": "automation.findings",
+   "module": "core/automation",
+   "title": "Real-business findings are published once each sync and raised again only after a week",
+   "status": "passed"
+  },
+  {
+   "id": "automation.workflowTrigger",
+   "module": "core/automation",
+   "title": "A published workflow with an event trigger runs when the world raises that event",
+   "status": "passed"
+  },
+  {
+   "id": "automation.tick",
+   "module": "core/automation",
+   "title": "The heartbeat releases digests and advances workflows on its own",
+   "status": "passed"
+  },
+  {
+   "id": "automation.prune",
+   "module": "core/automation",
+   "title": "Stored notifications stay bounded and unacknowledged critical alerts are kept",
+   "status": "passed"
+  },
+  {
+   "id": "automation.emergencyStop",
+   "module": "core/automation",
+   "title": "The emergency stop holds workflows while alerts still arrive",
+   "status": "passed"
+  },
+  {
+   "id": "economics.weatherYear",
+   "module": "domain/economics",
+   "title": "Weather-year selection scales the forecast",
+   "status": "passed"
+  },
+  {
+   "id": "economics.uncertainty",
+   "module": "domain/economics",
+   "title": "P50/P90/P10 bands from quadrature-combined uncertainties",
+   "status": "passed"
+  },
+  {
+   "id": "economics.selfConsumption",
+   "module": "domain/economics",
+   "title": "Monthly self-consumption forecast with and without a battery",
+   "status": "passed"
+  },
+  {
+   "id": "economics.exportRevenue",
+   "module": "domain/economics",
+   "title": "Export revenue with flat or time-varying feed-in and clipping",
+   "status": "passed"
+  },
+  {
+   "id": "economics.arbitrage",
+   "module": "domain/economics",
+   "title": "Battery arbitrage nets efficiency and degradation against the ToU spread",
+   "status": "passed"
+  },
+  {
+   "id": "economics.demandReduction",
+   "module": "domain/economics",
+   "title": "Demand charge savings from peak shaving with a reliability factor",
+   "status": "passed"
+  },
+  {
+   "id": "economics.assumptions",
+   "module": "domain/economics",
+   "title": "Financial assumption sets with overrides, register rows and escalation scenarios",
+   "status": "passed"
+  },
+  {
+   "id": "economics.cashFlow",
+   "module": "domain/economics",
+   "title": "Cash-flow forecast with replacements, discounted payback, NPV and IRR",
+   "status": "passed"
+  },
+  {
+   "id": "economics.npv",
+   "module": "domain/economics",
+   "title": "Net present value of an arbitrary series",
+   "status": "passed"
+  },
+  {
+   "id": "economics.loan",
+   "module": "domain/economics",
+   "title": "Loan amortisation schedule and financed cash flow",
+   "status": "passed"
+  },
+  {
+   "id": "economics.lease",
+   "module": "domain/economics",
+   "title": "Lease scenario: payments, buyout and lifetime net",
+   "status": "passed"
+  },
+  {
+   "id": "economics.ppa",
+   "module": "domain/economics",
+   "title": "PPA scenario finds the crossover year when the escalating PPA rate beats the tariff",
+   "status": "passed"
+  },
+  {
+   "id": "economics.sensitivity",
+   "module": "domain/economics",
+   "title": "Sensitivity table ranks parameters by NPV swing",
+   "status": "passed"
+  },
+  {
+   "id": "economics.rateVersions",
+   "module": "domain/economics",
+   "title": "Incentive rate versioning by effective date",
+   "status": "passed"
+  },
+  {
+   "id": "economics.screen",
+   "module": "domain/economics",
+   "title": "Incentive screening by state, battery, VPP and income",
+   "status": "passed"
+  },
+  {
+   "id": "economics.applications",
+   "module": "domain/economics",
+   "title": "Incentive application tracking with valid transitions and follow-up dates",
+   "status": "passed"
+  },
+  {
+   "id": "economics.certificates",
+   "module": "domain/economics",
+   "title": "Certificate quantities for solar plus battery",
+   "status": "passed"
+  },
+  {
+   "id": "economics.certValuation",
+   "module": "domain/economics",
+   "title": "Certificate valuation scenarios with agent fees",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.mppt.allocate",
+   "module": "domain/electrical",
+   "title": "MPPT allocation groups strings by orientation within current and voltage limits",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.mppt.limits",
+   "module": "domain/electrical",
+   "title": "Strings that break the voltage or current limits are reported unassigned",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.mppt.mixedWarning",
+   "module": "domain/electrical",
+   "title": "Mixed-orientation sharing raises a warning",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.route.evaluate",
+   "module": "domain/electrical",
+   "title": "Cable route evaluation sums length, drop and penetrations per method",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.route.plan",
+   "module": "domain/electrical",
+   "title": "Route planner prefers a compliant route with fewer penetrations over a shorter failing one",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.conduitFill",
+   "module": "domain/electrical",
+   "title": "Conduit fill against 53/31/40 % space factors",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.selectConduit",
+   "module": "domain/electrical",
+   "title": "Smallest conduit that fits the cable bundle",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.earthing",
+   "module": "domain/electrical",
+   "title": "Earthing layout lists bonds, sizes and a bill of lugs",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.earthContinuity",
+   "module": "domain/electrical",
+   "title": "Earth continuity measurements against the limit",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.circuitInventory",
+   "module": "domain/electrical",
+   "title": "Existing circuit inventory: ways, phase loading, duplicates and missing RCDs",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.switchboard.ok",
+   "module": "domain/electrical",
+   "title": "Switchboard capacity passes with spare ways and busbar headroom",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.switchboard.fail",
+   "module": "domain/electrical",
+   "title": "Switchboard capacity flags busbar, main switch and spare-way shortfalls",
+   "status": "passed"
+  },
+  {
+   "id": "electrical.sld",
+   "module": "domain/electrical",
+   "title": "Single-line diagram SVG shows strings, isolators, inverter, switchboard, meter and battery",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.evSizing",
+   "module": "domain/electrification",
+   "title": "EV charger sizing from daily km, charging window and spare supply capacity",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.schedule",
+   "module": "domain/electrification",
+   "title": "Charging schedule honours priorities, solar hours and the site limit",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.surplus",
+   "module": "domain/electrification",
+   "title": "Solar-surplus charging only above the charger minimum, after battery priority",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.dynamicBalance",
+   "module": "domain/electrification",
+   "title": "Dynamic load balancing never exceeds the site limit and pauses under 6 A",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.v2h",
+   "module": "domain/electrification",
+   "title": "V2H compatibility (bidirectional vehicle, charger listing, protocol)",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.v2g",
+   "module": "domain/electrification",
+   "title": "V2G eligibility adds DNSP, export limit, retailer and CSIP-AUS checks",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.checklist",
+   "module": "domain/electrification",
+   "title": "Charger installation checklist grows with outdoor, load management and V2X",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.heatPump",
+   "module": "domain/electrification",
+   "title": "Heat pump load with COP falling in the cold",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.hotWater",
+   "module": "domain/electrification",
+   "title": "Hot-water scheduling in the solar window with heat-pump option",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.scenario",
+   "module": "domain/electrification",
+   "title": "Household electrification scenario: added kWh, fuel saved, net savings, payback, CO₂",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.roadmap",
+   "module": "domain/electrification",
+   "title": "Upgrade roadmap orders measures by payback within a budget and flags the supply upgrade",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.maxDemand",
+   "module": "domain/electrification",
+   "title": "AS/NZS 3000 Appendix C maximum demand by load group",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.phaseBalance",
+   "module": "domain/electrification",
+   "title": "Phase balancing assigns inverters and loads to the lightest phase",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.flexibleLoads",
+   "module": "domain/electrification",
+   "title": "Flexible load inventory with controllability and daily flexible energy",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.shedding",
+   "module": "domain/electrification",
+   "title": "Load shedding sheds in priority order until the target is met",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.demandResponse",
+   "module": "domain/electrification",
+   "title": "Demand response participation settings and event energy caps",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.vppCompare",
+   "module": "domain/electrification",
+   "title": "VPP comparison nets payments against degradation and lost arbitrage",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.vppConstraints",
+   "module": "domain/electrification",
+   "title": "VPP contract constraint tracking: events, reserve, export, term end",
+   "status": "passed"
+  },
+  {
+   "id": "electrification.libraryLink",
+   "module": "domain/electrification",
+   "title": "Builds on the appliance library and load profiles",
+   "status": "passed"
+  },
+  {
+   "id": "shading.declination",
+   "module": "domain/shading",
+   "title": "Solar declination through the year",
+   "status": "passed"
+  },
+  {
+   "id": "shading.equationOfTime",
+   "module": "domain/shading",
+   "title": "Equation of time and solar time correction",
+   "status": "passed"
+  },
+  {
+   "id": "shading.solarPosition",
+   "module": "domain/shading",
+   "title": "Sun altitude/azimuth for Sydney at solar noon and mid-afternoon",
+   "status": "passed"
+  },
+  {
+   "id": "shading.dayLength",
+   "module": "domain/shading",
+   "title": "Day length at the solstices (southern hemisphere)",
+   "status": "passed"
+  },
+  {
+   "id": "shading.sunPath",
+   "module": "domain/shading",
+   "title": "Hourly sun path only while the sun is up",
+   "status": "passed"
+  },
+  {
+   "id": "shading.horizon.parse",
+   "module": "domain/shading",
+   "title": "Horizon CSV import (header, mixed separators, wrap, validation)",
+   "status": "passed"
+  },
+  {
+   "id": "shading.horizon.interpolate",
+   "module": "domain/shading",
+   "title": "Horizon elevation interpolates around the circle",
+   "status": "passed"
+  },
+  {
+   "id": "shading.obstacle",
+   "module": "domain/shading",
+   "title": "Obstacle shadow elevation over its angular width",
+   "status": "passed"
+  },
+  {
+   "id": "shading.register",
+   "module": "domain/shading",
+   "title": "Register rows become obstacles",
+   "status": "passed"
+  },
+  {
+   "id": "shading.beamOnPlane",
+   "module": "domain/shading",
+   "title": "Beam irradiance proxy favours a north-facing plane in the south",
+   "status": "passed"
+  },
+  {
+   "id": "shading.seasonal.none",
+   "module": "domain/shading",
+   "title": "Flat horizon and no obstacles → negligible loss",
+   "status": "passed"
+  },
+  {
+   "id": "shading.seasonal.winterTree",
+   "module": "domain/shading",
+   "title": "A northern tree shades more in winter than summer",
+   "status": "passed"
+  },
+  {
+   "id": "shading.seasonal.eastHill",
+   "module": "domain/shading",
+   "title": "An eastern ridge removes mornings and the sky-view loss is counted",
+   "status": "passed"
+  },
+  {
+   "id": "shading.rowSpacing",
+   "module": "domain/shading",
+   "title": "Row spacing for tilt frames at the winter design hour",
+   "status": "passed"
+  },
+  {
+   "id": "shading.skylineSvg",
+   "module": "domain/shading",
+   "title": "Skyline SVG with three sun paths",
+   "status": "passed"
+  },
+  {
+   "id": "storage.chemistry.compare",
+   "module": "domain/storage",
+   "title": "Chemistry comparison ranks on cost, cycles, safety, efficiency and density",
+   "status": "passed"
+  },
+  {
+   "id": "storage.cycleLife",
+   "module": "domain/storage",
+   "title": "Cycle life grows at shallower depth of discharge and shrinks with heat",
+   "status": "passed"
+  },
+  {
+   "id": "storage.degradation",
+   "module": "domain/storage",
+   "title": "Degradation forecast combines calendar and cycle fade and finds end of life",
+   "status": "passed"
+  },
+  {
+   "id": "storage.warranty",
+   "module": "domain/storage",
+   "title": "Warranty model finds the binding limit (time, cycles or throughput) and claim risk",
+   "status": "passed"
+  },
+  {
+   "id": "storage.ventilation",
+   "module": "domain/storage",
+   "title": "Ventilation: hydrogen airflow for lead-acid, thermal margin for lithium",
+   "status": "passed"
+  },
+  {
+   "id": "storage.enclosure",
+   "module": "domain/storage",
+   "title": "Enclosure selection by location, corrosion, bushfire, impact and flood",
+   "status": "passed"
+  },
+  {
+   "id": "storage.fireBarrier",
+   "module": "domain/storage",
+   "title": "Fire barrier sizing: 600 mm each side and 900 mm above",
+   "status": "passed"
+  },
+  {
+   "id": "storage.signage",
+   "module": "domain/storage",
+   "title": "Signage plan lists the PV, battery and backup signs with clauses",
+   "status": "passed"
+  },
+  {
+   "id": "storage.shutdown",
+   "module": "domain/storage",
+   "title": "Shutdown procedure orders a.c. → inverter main switch → d.c. → battery and renders the label",
+   "status": "passed"
+  },
+  {
+   "id": "storage.blackStart",
+   "module": "domain/storage",
+   "title": "Black-start review: inverter capability, SoC floor, load and PV recharge",
+   "status": "passed"
+  },
+  {
+   "id": "storage.islanding",
+   "module": "domain/storage",
+   "title": "Islanding review flags missing neutral bond, passive anti-islanding and old listings",
+   "status": "passed"
+  },
+  {
+   "id": "storage.transferSwitch",
+   "module": "domain/storage",
+   "title": "Transfer switch compatibility",
+   "status": "passed"
+  },
+  {
+   "id": "storage.hybridCompat",
+   "module": "domain/storage",
+   "title": "Hybrid inverter ↔ battery compatibility (voltage window, protocol, approved list)",
+   "status": "passed"
+  },
+  {
+   "id": "storage.parallelCompat",
+   "module": "domain/storage",
+   "title": "Parallel battery compatibility (model, capacity, age, firmware, count)",
+   "status": "passed"
+  },
+  {
+   "id": "storage.firmwareCompat",
+   "module": "domain/storage",
+   "title": "Firmware matrix matching with version comparison and upgrade target",
+   "status": "passed"
+  },
+  {
+   "id": "storage.sohTrend",
+   "module": "domain/storage",
+   "title": "SoH trend regression projects the 70 % date and counts sudden drops",
+   "status": "passed"
+  },
+  {
+   "id": "storage.imbalance",
+   "module": "domain/storage",
+   "title": "Cell imbalance detection with warning and fault thresholds",
+   "status": "passed"
+  },
+  {
+   "id": "storage.temperature",
+   "module": "domain/storage",
+   "title": "Temperature alerts: cold-charge block, derate and alarm",
+   "status": "passed"
+  },
+  {
+   "id": "storage.recall",
+   "module": "domain/storage",
+   "title": "Recall matching by make, model pattern, serial range and manufacture date",
+   "status": "passed"
+  },
+  {
+   "id": "storage.replacement",
+   "module": "domain/storage",
+   "title": "Replacement planning from the SoH trend or the forecast with a sinking fund",
+   "status": "passed"
+  },
+  {
+   "id": "storage.recycling",
+   "module": "domain/storage",
+   "title": "Recycling record validation and stewardship note",
+   "status": "passed"
+  },
+  {
+   "id": "storage.reserve",
+   "module": "domain/storage",
+   "title": "Reserve configuration splits backup/VPP reserve from the cycling window",
+   "status": "passed"
+  },
+  {
+   "id": "storage.stormPrep",
+   "module": "domain/storage",
+   "title": "Storm preparation charging plan: energy needed, grid vs PV, start time",
+   "status": "passed"
+  },
+  {
+   "id": "storage.expansion",
+   "module": "domain/storage",
+   "title": "Storage expansion scenarios rank by payback on extra stored energy",
+   "status": "passed"
+  },
+  {
+   "id": "survey.schema",
+   "module": "domain/survey",
+   "title": "Guided survey schema with six sections and typed fields",
+   "status": "passed"
+  },
+  {
+   "id": "survey.validate",
+   "module": "domain/survey",
+   "title": "Completeness validation reports missing required fields and errors",
+   "status": "passed"
+  },
+  {
+   "id": "survey.validate.conditional",
+   "module": "domain/survey",
+   "title": "Battery location becomes required when a battery is in scope",
+   "status": "passed"
+  },
+  {
+   "id": "survey.photo.record",
+   "module": "domain/survey",
+   "title": "Geotagged photo records validate coordinates, source and time",
+   "status": "passed"
+  },
+  {
+   "id": "survey.photo.near",
+   "module": "domain/survey",
+   "title": "Photos near the site by haversine distance and tag coverage",
+   "status": "passed"
+  },
+  {
+   "id": "survey.polygon.area",
+   "module": "domain/survey",
+   "title": "Polygon area by the shoelace formula",
+   "status": "passed"
+  },
+  {
+   "id": "survey.polygon.edges",
+   "module": "domain/survey",
+   "title": "Roof outline from measured edges with closure error",
+   "status": "passed"
+  },
+  {
+   "id": "survey.pitch",
+   "module": "domain/survey",
+   "title": "Pitch from rise/run and slope/run; slope area",
+   "status": "passed"
+  },
+  {
+   "id": "survey.azimuth",
+   "module": "domain/survey",
+   "title": "Azimuth from bearing (with declination) and from the eave edge",
+   "status": "passed"
+  },
+  {
+   "id": "survey.roofPlane",
+   "module": "domain/survey",
+   "title": "Roof plane assembled from field measurements",
+   "status": "passed"
+  },
+  {
+   "id": "survey.material",
+   "module": "domain/survey",
+   "title": "Roof material classification from free text",
+   "status": "passed"
+  },
+  {
+   "id": "survey.condition",
+   "module": "domain/survey",
+   "title": "Roof condition score, actions and installability",
+   "status": "passed"
+  },
+  {
+   "id": "survey.structuralLoad",
+   "module": "domain/survey",
+   "title": "Structural load check: panel mass per m² against the allowance",
+   "status": "passed"
+  },
+  {
+   "id": "survey.setbacks",
+   "module": "domain/survey",
+   "title": "Setbacks reduce the usable rectangle",
+   "status": "passed"
+  },
+  {
+   "id": "survey.exclusions",
+   "module": "domain/survey",
+   "title": "Exclusion zones remove the modules they overlap",
+   "status": "passed"
+  },
+  {
+   "id": "survey.pointCloud.parse",
+   "module": "domain/survey",
+   "title": "Point cloud parser accepts CSV / XYZ and skips bad lines",
+   "status": "passed"
+  },
+  {
+   "id": "survey.pointCloud.fit",
+   "module": "domain/survey",
+   "title": "Least-squares plane fit recovers pitch and azimuth from drone/LiDAR points",
+   "status": "passed"
+  },
+  {
+   "id": "survey.pointCloud.segment",
+   "module": "domain/survey",
+   "title": "Two roof planes segmented from one cloud",
+   "status": "passed"
+  },
+  {
+   "id": "survey.satelliteTile",
+   "module": "domain/survey",
+   "title": "Satellite tile coordinates and URL template",
+   "status": "passed"
+  },
+  {
+   "id": "survey.planes.summary",
+   "module": "domain/survey",
+   "title": "Multiple roof planes summarised and ranked",
+   "status": "passed"
+  },
+  {
+   "id": "survey.revision.diff",
+   "module": "domain/survey",
+   "title": "Revision diff lists added, removed and changed design fields",
+   "status": "passed"
+  },
+  {
+   "id": "survey.approval",
+   "module": "domain/survey",
+   "title": "Approval signature bound to a content hash; edits invalidate it",
+   "status": "passed"
+  },
+  {
+   "id": "survey.assumptions",
+   "module": "domain/survey",
+   "title": "Assumption annotations with verification status and disclosure text",
+   "status": "passed"
+  },
+  {
+   "id": "survey.windRegion",
+   "module": "domain/survey",
+   "title": "Wind region classification",
+   "status": "passed"
+  },
+  {
+   "id": "survey.corrosion",
+   "module": "domain/survey",
+   "title": "Corrosion category (AS 4312) drives fastener specification",
+   "status": "passed"
+  },
+  {
+   "id": "survey.bushfire",
+   "module": "domain/survey",
+   "title": "Bushfire attack level from vegetation, distance and slope",
+   "status": "passed"
+  },
+  {
+   "id": "survey.flood",
+   "module": "domain/survey",
+   "title": "Flood exposure sets the minimum equipment height",
+   "status": "passed"
+  },
+  {
+   "id": "survey.heritage",
+   "module": "domain/survey",
+   "title": "Heritage constraints require a permit and design guidance",
+   "status": "passed"
+  },
+  {
+   "id": "survey.access",
+   "module": "domain/survey",
+   "title": "Site access constraints: hoist, scaffold, parking",
+   "status": "passed"
+  },
+  {
+   "id": "survey.fallProtection",
+   "module": "domain/survey",
+   "title": "Fall protection controls by height, pitch and edge protection",
+   "status": "passed"
+  },
+  {
+   "id": "survey.constraintRow",
+   "module": "domain/survey",
+   "title": "Classified constraints map onto the site_constraints register",
+   "status": "passed"
+  },
+  {
+   "id": "survey.clearance",
+   "module": "domain/survey",
+   "title": "Equipment clearance check finds overlaps, short clearances and out-of-bounds items",
+   "status": "passed"
+  },
+  {
+   "id": "survey.takeoff",
+   "module": "domain/survey",
+   "title": "Material takeoff from the array layout",
+   "status": "passed"
+  },
+  {
+   "id": "survey.alternatives",
+   "module": "domain/survey",
+   "title": "Design alternatives ranked by cost, yield, payback and fit",
+   "status": "passed"
+  },
+  {
+   "id": "survey.traceability",
+   "module": "domain/survey",
+   "title": "Survey-to-design traceability flags design values with no survey source",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.parseDate",
+   "module": "domain/tariffs",
+   "title": "Bill date formats",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.lineItems",
+   "module": "domain/tariffs",
+   "title": "Bill line-item extraction with quantity, rate, amount and kind",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.parseBill",
+   "module": "domain/tariffs",
+   "title": "Bill import finds retailer, NMI, period, kWh, amount and reconciles totals",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.nem12",
+   "module": "domain/tariffs",
+   "title": "NEM12 interval import (200/300 records, two channels, quality flags)",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.profileFromIntervals",
+   "module": "domain/tariffs",
+   "title": "Hourly profile from 30-minute intervals with month/weekend filters",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.reconstruct",
+   "module": "domain/tariffs",
+   "title": "Profile reconstruction from bills alone with seasonal split",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.effectivePlan",
+   "module": "domain/tariffs",
+   "title": "Tariff effective-date tracking picks the version in force",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.rateAt",
+   "module": "domain/tariffs",
+   "title": "Time-of-use, weekend and dynamic rates",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.simulate.flat",
+   "module": "domain/tariffs",
+   "title": "Flat plan simulation: energy + supply − feed-in",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.simulate.demand",
+   "module": "domain/tariffs",
+   "title": "Demand charge modelling from monthly peaks with battery peak shaving",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.simulate.tou",
+   "module": "domain/tariffs",
+   "title": "ToU simulation splits the bill by window and prices weekends off-peak",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.comparePlans",
+   "module": "domain/tariffs",
+   "title": "Retailer plan comparison ranks plans on the same usage with savings vs current",
+   "status": "passed"
+  },
+  {
+   "id": "tariffs.planFromRegister",
+   "module": "domain/tariffs",
+   "title": "Tariff register rows become plans",
+   "status": "passed"
+  },
+  {
+   "id": "notify.inbox",
+   "module": "domain/notifications",
+   "title": "Published notifications land in the inbox newest first with severity, project and unread state",
+   "status": "passed"
+  },
+  {
+   "id": "notify.readReceipts",
+   "module": "domain/notifications",
+   "title": "Read receipts record who read a notification and when; unread counts are per person",
+   "status": "passed"
+  },
+  {
+   "id": "notify.channels",
+   "module": "domain/notifications",
+   "title": "Enabled channels come from the notify.channels policy and each channel has its own transport",
+   "status": "passed"
+  },
+  {
+   "id": "notify.deliveryHistory",
+   "module": "domain/notifications",
+   "title": "Every attempt is journaled per channel with status, attempt number and error",
+   "status": "passed"
+  },
+  {
+   "id": "notify.retryBackoff",
+   "module": "domain/notifications",
+   "title": "Failed deliveries retry on tick with exponential back-off up to notify.retryMax, then fail",
+   "status": "passed"
+  },
+  {
+   "id": "notify.dedupe",
+   "module": "domain/notifications",
+   "title": "Duplicates inside the dedupe window collapse into one notification with a count; outside it they are new",
+   "status": "passed"
+  },
+  {
+   "id": "notify.quietHours",
+   "module": "domain/notifications",
+   "title": "Quiet hours defer non-critical channel deliveries until they end; critical alerts go straight through",
+   "status": "passed"
+  },
+  {
+   "id": "notify.digest",
+   "module": "domain/notifications",
+   "title": "Hourly, daily and weekly digests batch channel deliveries and flush one digest per window on tick",
+   "status": "passed"
+  },
+  {
+   "id": "notify.projectRules",
+   "module": "domain/notifications",
+   "title": "Project-specific rules add channels only for notifications that belong to a project (or one project), and can mute an event",
+   "status": "passed"
+  },
+  {
+   "id": "notify.severityRouting",
+   "module": "domain/notifications",
+   "title": "Severity decides channels: info stays in-app, warning adds email, critical uses every enabled channel and needs acknowledgement",
+   "status": "passed"
+  },
+  {
+   "id": "notify.acknowledge",
+   "module": "domain/notifications",
+   "title": "Critical alerts track acknowledgement: who, when, minutes to acknowledge; pending list shows the wait",
+   "status": "passed"
+  },
+  {
+   "id": "notify.escalation",
+   "module": "domain/notifications",
+   "title": "Unacknowledged critical alerts escalate to the on-call person after notify.escalateAfterMinutes and generate an escalation alert",
+   "status": "passed"
+  },
+  {
+   "id": "notify.oncallSchedule",
+   "module": "domain/notifications",
+   "title": "The on-call register (or default contact) names who is on call at a given time, with their backup",
+   "status": "passed"
+  },
+  {
+   "id": "notify.backupEscalation",
+   "module": "domain/notifications",
+   "title": "A second escalation interval without acknowledgement goes to the backup contact; acknowledging stops the chain",
+   "status": "passed"
+  },
+  {
+   "id": "notify.suppressionWindow",
+   "module": "domain/notifications",
+   "title": "Alert suppression windows hold notifications (not critical ones) and record why; outside the window they deliver",
+   "status": "passed"
+  },
+  {
+   "id": "notify.maintenanceSilence",
+   "module": "domain/notifications",
+   "title": "Planned maintenance windows silence every severity, scoped to one project when a scope is given",
+   "status": "passed"
+  },
+  {
+   "id": "notify.templates",
+   "module": "domain/notifications",
+   "title": "Templates render {{placeholders}} with date, number and currency formatting; organisation templates override built-ins; missing values are reported",
+   "status": "passed"
+  },
+  {
+   "id": "notify.localisation",
+   "module": "domain/notifications",
+   "title": "Templates exist in en, es, de and fr; dates and numbers format per locale through core/i18n; a missing locale falls back to English",
+   "status": "passed"
+  },
+  {
+   "id": "notify.preview",
+   "module": "domain/notifications",
+   "title": "Preview renders a template for a channel with character count, SMS segments and warnings, and can publish the result",
+   "status": "passed"
+  },
+  {
+   "id": "notify.summary",
+   "module": "domain/notifications",
+   "title": "The summary counts items, unread, pending acknowledgements, deliveries, retries, digests and escalations",
+   "status": "passed"
+  },
+  {
+   "id": "sched.icsGenerate",
+   "module": "domain/scheduling",
+   "title": "VCALENDAR output follows RFC 5545: CRLF, folded lines, escaped text, TZID/UTC/all-day dates, RRULE, attendees and VALARM triggers",
+   "status": "passed"
+  },
+  {
+   "id": "sched.icsParse",
+   "module": "domain/scheduling",
+   "title": "Parsing unfolds lines, unescapes text, resolves TZID and UTC times, all-day dates, DURATION, RRULE, attendees and VALARMs; round-trips its own output",
+   "status": "passed"
+  },
+  {
+   "id": "sched.calendarSync",
+   "module": "domain/scheduling",
+   "title": "Two-way sync by UID: new items flow each way, changes since the last sync flow to the other side, both-changed is a conflict resolved by sequence, known UIDs that vanished are deletions",
+   "status": "passed"
+  },
+  {
+   "id": "sched.meetingReminders",
+   "module": "domain/scheduling",
+   "title": "Reminders fire once at a day, an hour and 15 minutes before (or at the event’s own alarms), skip cancelled and past meetings, and come out as notification payloads",
+   "status": "passed"
+  },
+  {
+   "id": "sched.availability",
+   "module": "domain/scheduling",
+   "title": "Availability windows in a zone produce bookable slots, minus busy periods, buffers, lead time and state holidays",
+   "status": "passed"
+  },
+  {
+   "id": "sched.booking",
+   "module": "domain/scheduling",
+   "title": "Customer bookings validate the slot (future, inside availability, no clash), persist with a UID and history, raise a notice and produce a REQUEST ics",
+   "status": "passed"
+  },
+  {
+   "id": "sched.reschedule",
+   "module": "domain/scheduling",
+   "title": "Rescheduling moves an active appointment to a free time, bumps the SEQUENCE, journals from/to/who/why and raises a rescheduled notice",
+   "status": "passed"
+  },
+  {
+   "id": "sched.cancellation",
+   "module": "domain/scheduling",
+   "title": "Cancelling an appointment records who and why, computes the hours of notice, raises a cancellation notice for every channel and emits a METHOD:CANCEL ics",
+   "status": "passed"
+  },
+  {
+   "id": "sched.rrule",
+   "module": "domain/scheduling",
+   "title": "RRULE subset: DAILY/WEEKLY/MONTHLY with INTERVAL, BYDAY (incl. ordinal), BYMONTHDAY, COUNT and UNTIL; weekly 9:00 stays 9:00 across DST",
+   "status": "passed"
+  },
+  {
+   "id": "sched.recurringTemplates",
+   "module": "domain/scheduling",
+   "title": "Recurring task templates expand shorthand (weekly, fortnightly, monthly, quarterly…) into due dates from a start",
+   "status": "passed"
+  },
+  {
+   "id": "sched.businessDays",
+   "module": "domain/scheduling",
+   "title": "Business-day deadlines skip weekends and the state’s public holidays (both directions), count business days between dates, and honour the notify policies",
+   "status": "passed"
+  },
+  {
+   "id": "sched.holidayTable",
+   "module": "domain/scheduling",
+   "title": "The 2026–2027 public-holiday table covers every state with national days, state days, weekend substitutes and provisional entries flagged",
+   "status": "passed"
+  },
+  {
+   "id": "sched.holidayAware",
+   "module": "domain/scheduling",
+   "title": "Holiday-aware task schedules move occurrences that land on a weekend or holiday to the next business day and say why; organisation shutdown days count too",
+   "status": "passed"
+  },
+  {
+   "id": "sched.timezonePreview",
+   "module": "domain/scheduling",
+   "title": "Cross-timezone previews use Intl: wall time, offset, day shift and business-hours flag per zone; DST offsets resolve correctly both ways",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.definitionModel",
+   "module": "domain/workflows",
+   "title": "Definitions validate (ids, types, trigger, nested branches, join targets) and the editor helpers add, move and remove steps",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.eventTrigger",
+   "module": "domain/workflows",
+   "title": "Emitting an event starts every published workflow whose trigger matches (exact or wildcard) with the payload as input",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.scheduleTrigger",
+   "module": "domain/workflows",
+   "title": "Scheduled workflows (hourly, daily at an hour, weekly on a day, every N minutes) start on tick when due and never twice for one slot",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.conditionBranch",
+   "module": "domain/workflows",
+   "title": "Condition steps evaluate comparisons, contains/in/matches and all/any/not combinations against the input and earlier outputs, then run one branch",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.parallelBranches",
+   "module": "domain/workflows",
+   "title": "Parallel steps run every branch each tick and complete when all branches are done; a failing branch fails the run",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.dependencyJoin",
+   "module": "domain/workflows",
+   "title": "Join steps wait until every step they depend on is done and record what they are waiting for",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.delaySteps",
+   "module": "domain/workflows",
+   "title": "Delay steps sleep for their minutes and wake on the first tick at or after the wake time",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.approvalSteps",
+   "module": "domain/workflows",
+   "title": "Approval steps wait for a decision; approving continues, rejecting fails the run, and the decision is logged with who and when",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.timeoutHandling",
+   "module": "domain/workflows",
+   "title": "Steps time out after their own or the workflow.timeoutMinutes policy; timeout blocks bound nested steps; approvals can auto-approve or skip on timeout",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.compensation",
+   "module": "domain/workflows",
+   "title": "When a run fails, registered compensations (explicit steps and action compensate hooks) run in reverse order; failures in compensation are recorded",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.versionHistory",
+   "module": "domain/workflows",
+   "title": "Every save bumps the version and keeps the previous body; rollback creates a new version from an old one; saving returns a published workflow to draft",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.publicationApproval",
+   "module": "domain/workflows",
+   "title": "Workflows run only when published; publication is requested by one person and approved by another; rejection returns to draft",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.executionHistory",
+   "module": "domain/workflows",
+   "title": "Runs keep who started them, the trigger, the input, every step state and a timestamped log; the history filters by workflow, status and mode",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.failureReplay",
+   "module": "domain/workflows",
+   "title": "A failed run can be replayed from the failed step: completed steps keep their outputs and are not re-run",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.testMode",
+   "module": "domain/workflows",
+   "title": "Test mode runs unpublished workflows, records every intended action with resolved parameters, and never calls handlers",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.executionQuota",
+   "module": "domain/workflows",
+   "title": "Live runs count against the workflow.executionQuota policy per UTC day; the quota refuses the next run and resets the next day",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.ownershipTransfer",
+   "module": "domain/workflows",
+   "title": "Only the owner (or an admin) can transfer a workflow; transfers are journaled",
+   "status": "passed"
+  },
+  {
+   "id": "workflow.usageAnalytics",
+   "module": "domain/workflows",
+   "title": "Analytics report runs, success rate, average duration, failures by step, actions and triggers per workflow and overall",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.unifiedSearch",
+   "module": "domain/knowledge",
+   "title": "One search over passages, clauses, products, jobs and registers with hybrid keyword + semantic ranking",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.exactClause",
+   "module": "domain/knowledge",
+   "title": "Exact clause lookup parses \"AS/NZS 5139 4.2.2.2\" into the Codex clause and every passage citing it",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.badgesDatesReliability",
+   "module": "domain/knowledge",
+   "title": "Hits carry source badges with publication dates, reliability classes and freshness; stale sources warn per knowledge.staleDays",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.conflicts",
+   "module": "domain/knowledge",
+   "title": "Contradictory numeric limits for the same clause topic are detected, the most reliable recent source suggested, and queued for review",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.answers",
+   "module": "domain/knowledge",
+   "title": "Answers cite sources with previews and pages, carry calibrated confidence, refuse below the policy minimum and suggest follow-ups",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.approvedAnswers",
+   "module": "domain/knowledge",
+   "title": "Expert-approved answers are served first, recorded with their approver, and expire per knowledge.answerExpiryDays",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.collections",
+   "module": "domain/knowledge",
+   "title": "Research collections hold document ids, can be shared and export as a markdown summary",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.vocabulary",
+   "module": "domain/knowledge",
+   "title": "Taxonomy, synonyms, terminology and acronyms expand queries with an explained rewrite preview",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.units",
+   "module": "domain/knowledge",
+   "title": "Unit-aware extraction turns \"1500 V\", \"600mm\", \"1 MΩ\" and \"13.5 kWh\" into values with SI equivalents",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.graph",
+   "module": "domain/knowledge",
+   "title": "A knowledge graph links standards, clauses, equipment and passages with provenance back to the source",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.licensingAccess",
+   "module": "domain/knowledge",
+   "title": "Licence metadata restricts retrieval per compliance.licensedTextAccess; roles and tenants partition the index",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.feedbackEvaluation",
+   "module": "domain/knowledge",
+   "title": "Relevance feedback reweights results and the evaluation dashboard reports precision@k, recall and MRR",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.subscriptionsRobotsRate",
+   "module": "domain/knowledge",
+   "title": "Source subscriptions detect change by content hash; robots.txt is parsed and honoured; ingestion is rate-controlled and failures are diagnosed",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.ingestionApprovalPreview",
+   "module": "domain/knowledge",
+   "title": "Ingestion needs an approved site row honouring robots; import previews count new passages, clauses, quantities and duplicates",
+   "status": "passed"
+  },
+  {
+   "id": "knowledge.deletionPropagation",
+   "module": "domain/knowledge",
+   "title": "Deleting a source removes it from search, marks dependents orphaned, strips it from collections and expires answers that cited it",
+   "status": "passed"
+  },
+  {
+   "id": "projects.templatesClonesBulk",
+   "module": "domain/projects",
+   "title": "Templates come from jobs and make jobs; the clone wizard previews what it copies; bulk creation validates rows",
+   "status": "passed"
+  },
+  {
+   "id": "projects.archiveRestore",
+   "module": "domain/projects",
+   "title": "Completed projects older than projects.archiveAfterDays are archive candidates; archive and restore are journaled",
+   "status": "passed"
+  },
+  {
+   "id": "projects.stagesGates",
+   "module": "domain/projects",
+   "title": "Configurable stages, entry requirements and exit approvals gate the pipeline; the requester cannot approve their own exit",
+   "status": "passed"
+  },
+  {
+   "id": "projects.dependenciesPortfolio",
+   "module": "domain/projects",
+   "title": "Dependencies from the register form a graph with blockers per kind, a topological order and cycle detection; the portfolio view lists blockers",
+   "status": "passed"
+  },
+  {
+   "id": "projects.milestonesCalendar",
+   "module": "domain/projects",
+   "title": "The milestone calendar groups by week, flags overdue items and customer approvals awaiting the customer",
+   "status": "passed"
+  },
+  {
+   "id": "projects.baselinesChanges",
+   "module": "domain/projects",
+   "title": "Baseline snapshots compare scope, budget and milestone slip; change requests get an impact summary and, once applied, a new baseline version",
+   "status": "passed"
+  },
+  {
+   "id": "projects.workloadBudgetProfit",
+   "module": "domain/projects",
+   "title": "Workload forecasts spread remaining stage hours over weeks; budget variance alerts follow the policy threshold; time entries roll into profitability",
+   "status": "passed"
+  },
+  {
+   "id": "projects.completenessFieldsNaming",
+   "module": "domain/projects",
+   "title": "Completeness scores what is missing; custom fields are conditionally required; names follow the convention",
+   "status": "passed"
+  },
+  {
+   "id": "projects.documentsEscalationsComms",
+   "module": "domain/projects",
+   "title": "Document requirements report gaps up to the current stage; escalation policies fire on stalled projects, overdue milestones and budget overruns with a second level after hours; the comms log summarises contact",
+   "status": "passed"
+  },
+  {
+   "id": "projects.digestAllocation",
+   "module": "domain/projects",
+   "title": "The status digest summarises movement, stages, overdue milestones, budget alerts and escalations as markdown; cross-project allocation spots overloaded owners",
+   "status": "passed"
+  },
+  {
+   "id": "projects.sitesMapOwnership",
+   "module": "domain/projects",
+   "title": "Multi-site groups roll up capacity, the map places projects by postcode region and clusters them, and ownership transfers are journaled",
+   "status": "passed"
+  },
+  {
+   "id": "projects.duplicatesMerge",
+   "module": "domain/projects",
+   "title": "Duplicate detection matches normalised addresses and customer+postcode within the policy window; merge assistance previews conflicts and merges tasks, notes and stage",
+   "status": "passed"
+  },
+  {
+   "id": "projects.cancellationClosure",
+   "module": "domain/projects",
+   "title": "Cancellation needs a second person when the policy says so; closure runs from handover through the checklist and the exit approval",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.typoSearch",
+   "module": "domain/analytics",
+   "title": "Typo-tolerant cross-entity search (Damerau–Levenshtein) with highlighting, facets and role-based access filtering",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.naturalLanguage",
+   "module": "domain/analytics",
+   "title": "Natural-language project search parses size, battery, postcode, stage, phases and recency into a structured, explained query",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.savedSearches",
+   "module": "domain/analytics",
+   "title": "Saved searches run from the register, remember their matches and alert when new projects match; shared ones are visible to everyone",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.dashboardBuilder",
+   "module": "domain/analytics",
+   "title": "Dashboards start from role presets, take widgets from the catalogue, rearrange on a grid, and every widget carries its definition, source and drill-down",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.widgetsRangesCompare",
+   "module": "domain/analytics",
+   "title": "Widgets compute over a date range with the policy comparison period, report freshness, flag missing data, and KPI targets raise threshold notifications",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.reportCatalogue",
+   "module": "domain/analytics",
+   "title": "The catalogue runs funnel, throughput, compliance trends, ageing, turnaround, productivity, cost, quality, coverage, satisfaction, contractor and generation reports from live data",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.avoidedEmissions",
+   "module": "domain/analytics",
+   "title": "Avoided emissions use the pinned, versioned factor from the register and disclose the methodology; without a factor the report says what is missing",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.customReports",
+   "module": "domain/analytics",
+   "title": "The custom report builder filters, groups, aggregates and sorts jobs or any register with parameters",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.schedulesPermissionsSnapshots",
+   "module": "domain/analytics",
+   "title": "Schedules compute their next run and fall due; restricted reports honour recipients and roles; snapshots are hashed, approved and every download is audited",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.exports",
+   "module": "domain/analytics",
+   "title": "Reports export as CSV, JSON, a real PDF and a real XLSX",
+   "status": "passed"
+  },
+  {
+   "id": "analytics.backgroundExports",
+   "module": "domain/analytics",
+   "title": "Background exports run in chunks with progress, can be cancelled, expire per reports.exportExpiryDays and are purged",
    "status": "passed"
   },
   {
@@ -4496,6 +6290,144 @@
    "id": "win.live.ask",
    "module": "windows/live",
    "title": "Asking Ultron streams an answer from the real model and keeps the conversation",
+   "status": "passed"
+  },
+  {
+   "id": "win.notifyCentre.inbox",
+   "module": "windows/notifications-centre",
+   "title": "The inbox lists published notifications with severity, unread state and receipts; clicking one marks it read",
+   "status": "passed"
+  },
+  {
+   "id": "win.notifyCentre.acknowledge",
+   "module": "windows/notifications-centre",
+   "title": "Critical alerts show an Acknowledge button that records who acknowledged and after how long",
+   "status": "passed"
+  },
+  {
+   "id": "win.notifyCentre.deliveries",
+   "module": "windows/notifications-centre",
+   "title": "Deliveries tab shows per-channel history; non in-app channels queue to the outbox; the tick button advances retries and digests",
+   "status": "passed"
+  },
+  {
+   "id": "win.notifyCentre.rules",
+   "module": "windows/notifications-centre",
+   "title": "Rules tab adds routing rules and suppression windows into the registers",
+   "status": "passed"
+  },
+  {
+   "id": "win.notifyCentre.templates",
+   "module": "windows/notifications-centre",
+   "title": "Template editor previews a localised rendering with SMS segments and warnings, and saves organisation templates",
+   "status": "passed"
+  },
+  {
+   "id": "win.scheduling.book",
+   "module": "windows/scheduling",
+   "title": "Booking from the form creates a register row in the profile time zone, lists it with its status and raises a booked notice",
+   "status": "passed"
+  },
+  {
+   "id": "win.scheduling.rescheduleCancel",
+   "module": "windows/scheduling",
+   "title": "Reschedule and Cancel buttons move or cancel an appointment, journal the change and publish the cancellation to the notification centre",
+   "status": "passed"
+  },
+  {
+   "id": "win.scheduling.availability",
+   "module": "windows/scheduling",
+   "title": "Availability saves weekday windows and shows free slots for the next week, excluding holidays and bookings",
+   "status": "passed"
+  },
+  {
+   "id": "win.scheduling.recurring",
+   "module": "windows/scheduling",
+   "title": "Recurring templates are added to the register and show their next due dates with holiday shifts flagged",
+   "status": "passed"
+  },
+  {
+   "id": "win.scheduling.deadlines",
+   "module": "windows/scheduling",
+   "title": "Deadline tab computes business-day due dates per state against the holiday table, lists the holidays and previews a time across zones",
+   "status": "passed"
+  },
+  {
+   "id": "win.workflows.editor",
+   "module": "windows/workflows",
+   "title": "The step-list editor adds, reorders and removes steps, validates the definition and saves it as version 1",
+   "status": "passed"
+  },
+  {
+   "id": "win.workflows.publishRun",
+   "module": "windows/workflows",
+   "title": "Request and approve publication from the editor, then run live from the Runs tab and see the run complete with its log",
+   "status": "passed"
+  },
+  {
+   "id": "win.workflows.testMode",
+   "module": "windows/workflows",
+   "title": "A dry run lists intended actions without touching the notification centre; failed runs offer replay",
+   "status": "passed"
+  },
+  {
+   "id": "win.workflows.analytics",
+   "module": "windows/workflows",
+   "title": "Analytics tab shows runs, success rate and failures by step per workflow",
+   "status": "passed"
+  },
+  {
+   "id": "win.research.search",
+   "module": "windows/research",
+   "title": "Search lists hits across kinds with reliability, freshness and licence badges, a rewrite preview and an exact clause card",
+   "status": "passed"
+  },
+  {
+   "id": "win.research.ask",
+   "module": "windows/research",
+   "title": "Ask composes a cited answer with confidence and follow-ups, refuses when nothing matches and logs the missing-source request",
+   "status": "passed"
+  },
+  {
+   "id": "win.research.conflicts",
+   "module": "windows/research",
+   "title": "The Conflicts tab queues contradictory limits for review and records the preferred source",
+   "status": "passed"
+  },
+  {
+   "id": "win.research.collectionsEval",
+   "module": "windows/research",
+   "title": "Collections are created, shared and exported; the evaluation tab reports precision@5, recall and MRR",
+   "status": "passed"
+  },
+  {
+   "id": "win.research.sources",
+   "module": "windows/research",
+   "title": "Source subscriptions and ingestion approvals are listed with robots and rate status",
+   "status": "passed"
+  },
+  {
+   "id": "win.studio.search",
+   "module": "windows/studio",
+   "title": "Natural-language project search with facets, typo-corrected entity hits with highlighting, and saved searches with sharing",
+   "status": "passed"
+  },
+  {
+   "id": "win.studio.dashboard",
+   "module": "windows/studio",
+   "title": "The dashboard builder applies role presets, adds, moves and removes widgets, shows definitions, sources, freshness, comparison deltas, missing-data flags and KPI alerts",
+   "status": "passed"
+  },
+  {
+   "id": "win.studio.reports",
+   "module": "windows/studio",
+   "title": "Reports run from the catalogue with parameters, disclose methodology, build custom reports, schedule delivery and start background exports",
+   "status": "passed"
+  },
+  {
+   "id": "win.studio.exports",
+   "module": "windows/studio",
+   "title": "The Exports tab tracks background jobs with progress, downloads record an audit entry, snapshots can be approved and expired exports are purged",
    "status": "passed"
   },
   {

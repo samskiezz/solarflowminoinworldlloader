@@ -3,6 +3,9 @@ import { createContext } from './core/context.js';
 import { loadAll } from './modules.js';
 import { registerWindows, mountShell, restoreSession, showOnboarding, startAutosave } from './shell.js';
 import { toast } from './core/ui.js';
+import { installA11y } from './core/a11y.js';
+import { createOffline } from './core/offline.js';
+import { startAutomation } from './core/automation.js';
 
 async function boot() {
     const root = document.getElementById('realm-desktop');
@@ -13,6 +16,10 @@ async function boot() {
     const modules = await loadAll();
     registerWindows(ctx, modules);
     mountShell(ctx, { top: document.getElementById('realm-top'), bottom: document.getElementById('realm-bottom'), minimap: document.getElementById('realm-minimap'), dock: document.getElementById('realm-dock') });
+    // Keyboard, screen-reader and caption support; offline queue and vault; notifications and workflows that run themselves.
+    try { ctx.a11y = installA11y(ctx); } catch (error) { console.warn('accessibility layer', error); }
+    try { ctx.offline = createOffline(ctx); } catch (error) { console.warn('offline layer', error); }
+    try { ctx.automation = startAutomation(ctx); } catch (error) { console.warn('automation', error); }
     ctx.store.set('stats.sessions', (ctx.store.get('stats.sessions') || 0) + 1);
     // Data sits beside the realm folder; resolve it from this module so the realm runs from any page (its own, or the artifact's root page).
     const DATA = new URL('../../data/', import.meta.url).href;
@@ -58,6 +65,9 @@ async function boot() {
         ctx.clock.start();
         window.REALM_READY = true;
         if (ctx.live.available && !ctx.store.get('live.enabled')) ctx.open('live');
+        // The installable, works-offline shell only makes sense on the realm's own page over http(s); an artifact frame has no service worker.
+        if (ctx.offline && /^https?:$/.test(location.protocol) && /\/realm\/(index\.html)?$/.test(location.pathname) && !ctx.live.available) ctx.offline.start().catch((error) => console.warn('offline start', error));
+        const open = new URLSearchParams(location.search).get('open'); if (open && ctx.wm.has(open)) ctx.open(open);
     };
     play.addEventListener('click', enter);
     if (new URLSearchParams(location.search).has('autoplay')) enter();

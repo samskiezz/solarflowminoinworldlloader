@@ -104,6 +104,14 @@ server.listen(port, async () => {
         await page.mouse.move(box.x + 100, box.y + 10); await page.mouse.down(); await page.mouse.move(box.x + 300, box.y + 150, { steps: 5 }); await page.mouse.up();
         const moved = await page.evaluate(() => window.REALM.wm.windows.get('codex').rect);
         check('window drag moves and persists geometry', moved.x > 150 && (await page.evaluate(() => window.REALM.store.get('ui.windows.codex').x)) === moved.x, JSON.stringify(moved));
+        // 2.13: the merged planning, knowledge and operations windows, and the layers that run by themselves.
+        const opened = await page.evaluate(() => ['notify-centre', 'scheduling', 'workflows', 'research', 'studio'].map((id) => { try { window.REALM.open(id); const w = window.REALM.wm.windows.get(id); const ok = Boolean(w && w.body && w.body.textContent.trim().length > 40); window.REALM.wm.close(id); return ok ? null : id; } catch (e) { return `${id}: ${e.message}`; } }).filter(Boolean));
+        check('planning, research, studio, workflow and notification windows open with content', opened.length === 0, opened.join(', '));
+        check('a failed task reaches the notification centre by itself', await page.evaluate(() => { const before = window.REALM.automation.centre.inbox().length; window.REALM.notify('task_failed', 'Smoke: the insulation test failed'); const inbox = window.REALM.automation.centre.inbox(); return inbox.length === before + 1 && inbox.some((n) => n.event === 'world.task_failed'); }));
+        check('automation heartbeat runs without errors', await page.evaluate(() => { const r = window.REALM.automation.tick(); return Boolean(r) && window.REALM.automation.stats.errors === 0; }));
+        check('keyboard skip links and focus tracking installed', await page.evaluate(() => Boolean(window.REALM.a11y) && document.querySelectorAll('.skip-link').length >= 1));
+        await page.waitForFunction(() => window.REALM.offline && window.REALM.offline.registration(), null, { timeout: 15000 }).catch(() => {});
+        check('offline shell registered (service worker) and write queue ready', await page.evaluate(() => Boolean(window.REALM.offline.registration()) && window.REALM.offline.write('note', 'job:smoke', { text: 'queued' }).ok && window.REALM.offline.queue.pending().length === 1));
         if (shot) await page.screenshot({ path: shot });
         // persistence across reload
         await page.evaluate(() => { window.REALM.saveWorld(); window.REALM.store.set('ui.openWindows', window.REALM.wm.snapshot()); window.REALM.store.flush(); });

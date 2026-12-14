@@ -5,21 +5,21 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 
 | Metric | Value |
 |---|---|
-| Registered features | **881** |
-| Verified in Node (this run) | 503 passed, 0 failed |
-| Browser-verified (DOM) features | 378 |
-| Modules | 145 |
-| Generated | 2026-12-07T12:57:51.221Z |
+| Registered features | **1203** |
+| Verified in Node (this run) | 783 passed, 0 failed |
+| Browser-verified (DOM) features | 420 |
+| Modules | 170 |
+| Generated | 2026-12-14T12:58:35.773Z |
 
 ## By area
 
 | Area | Features |
 |---|---|
-| Core shell | 124 |
-| Solar engineering domain | 160 |
+| Core shell | 195 |
+| Solar engineering domain | 388 |
 | Crew simulation | 125 |
 | Shell | 86 |
-| Windows (game UI) | 277 |
+| Windows (game UI) | 300 |
 | 3D game world | 109 |
 
 ## business/bank (3)
@@ -155,6 +155,43 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 4 | `biz.xero.bills` | Bills normalise with reimbursement detection | node + browser |
 | 5 | `biz.xero.unreconciled` | Unreconciled bank entries normalise from the API shape and the table shape | node + browser |
 
+## core/a11y (23)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `a11y.describeErrors` | Form errors become one spoken summary naming each field and its problem | node + browser |
+| 2 | `a11y.describeSeries` | Chart descriptions state trend, extremes and average in words | node + browser |
+| 3 | `a11y.statusGlyphs` | Every status kind has a glyph and a word so colour is never the only signal | node + browser |
+| 4 | `a11y.captions` | Audio cues map to captions, cues round-trip through WebVTT with speakers | node + browser |
+| 5 | `a11y.plainErrors` | Errors get a plain-language title, explanation and next step; unknown ones still get guidance | node + browser |
+| 6 | `a11y.drafts` | Form drafts save, restore, expire after a week and clear | node + browser |
+| 7 | `a11y.recoveryPlan` | Recovery offers only the methods the account has, in plain words, keyboard and screen-reader friendly | node + browser |
+| 8 | `a11y.feedbackRegister` | Accessibility feedback is filed into the feedback register, tagged with kind and severity; empty reports are refused | node + browser |
+| 9 | `a11y.directionSync` | Text direction follows the locale and the sync helper honours the OS reduced-motion preference once | node + browser |
+| 10 | `a11y.keyboardAudit` | The keyboard audit flags clickable elements that cannot be reached or have no name; roving tabindex makes one tab stop with arrow movement | browser |
+| 11 | `a11y.modality` | Keyboard use switches the body into visible-focus mode; pointer use switches it off | browser |
+| 12 | `a11y.skipLinks` | Skip links are the first thing in the page and move focus to the workspace | browser |
+| 13 | `a11y.modalDialog` | Dialogs get role, aria-modal and a labelled title; Tab is trapped, Escape closes, focus returns | browser |
+| 14 | `a11y.formErrors` | Invalid fields get aria-invalid and a described error; the summary is announced in an alert region | browser |
+| 15 | `a11y.tablesCharts` | Tables get captions, column scopes and keyboard-sortable headers; charts get a role and a spoken description | browser |
+| 16 | `a11y.statusBadge` | Status badges carry a glyph and screen-reader text, not just a colour | browser |
+| 17 | `a11y.reflow320` | At 320 px wide a window with a data table and form does not overflow horizontally | browser |
+| 18 | `a11y.keyboardWindows` | Alt+Arrows move the focused window and Alt+Shift+Arrows resize it – the drag alternative | browser |
+| 19 | `a11y.fileUpload` | The upload control is a labelled input with a keyboard button, accepted-type hint and spoken selection | browser |
+| 20 | `a11y.transcriptCaptions` | Transcripts render as a timed list and the caption strip shows cue captions when the policy is on | browser |
+| 21 | `a11y.recoveryForm` | The recovery form is a labelled fieldset of radio options with descriptions and a submit | browser |
+| 22 | `a11y.feedbackForm` | The accessibility feedback form files into the register and announces errors for an empty report | browser |
+| 23 | `a11y.policyStyles` | Large targets, sunlight, high contrast, text scale and reduced motion change the rendered styles | browser |
+
+## core/a11y-audit (4)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `a11yAudit.colours` | Colours parse from hex, rgb(a) and names; contrast follows WCAG (21:1 black on white, 1:1 same colour, alpha composited) | node + browser |
+| 2 | `a11yAudit.thresholds` | Large or bold text needs 3:1, normal text 4.5:1; AAA is reported too | node + browser |
+| 3 | `a11yAudit.dom` | The DOM audit finds unlabelled inputs, nameless buttons, missing alt, unreachable controls, duplicate ids, bad contrast and reports a score | browser |
+| 4 | `a11yAudit.realmWindow` | A real window (Registers) audits with no serious label, name or focus issues | browser |
+
 ## core/audio (4)
 
 | # | Feature | What it verifies | Runs in |
@@ -163,6 +200,19 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 2 | `core.audio.synth` | Nine synthesised cues play when enabled | node + browser |
 | 3 | `core.audio.loops` | Ambience loops follow phase, weather and the campfire | node + browser |
 | 4 | `core.audio.noContext` | Without WebAudio support everything is a safe no-op | node + browser |
+
+## core/automation (8)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `automation.worldMap` | World events worth knowing become notifications; chatter does not | node + browser |
+| 2 | `automation.findingMap` | Business findings map to severities and dedupe on the finding id | node + browser |
+| 3 | `automation.publishes` | A failed task in the world lands in the notification centre without anyone pressing a button | node + browser |
+| 4 | `automation.findings` | Real-business findings are published once each sync and raised again only after a week | node + browser |
+| 5 | `automation.workflowTrigger` | A published workflow with an event trigger runs when the world raises that event | node + browser |
+| 6 | `automation.tick` | The heartbeat releases digests and advances workflows on its own | node + browser |
+| 7 | `automation.prune` | Stored notifications stay bounded and unacknowledged critical alerts are kept | node + browser |
+| 8 | `automation.emergencyStop` | The emergency stop holds workflows while alerts still arrive | node + browser |
 
 ## core/bridge (4)
 
@@ -183,6 +233,19 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 4 | `core.bus.wildcard` | Wildcard listeners see every event | node + browser |
 | 5 | `core.bus.errorIsolation` | A throwing handler never breaks other handlers | node + browser |
 | 6 | `core.bus.history` | Bounded event history for the debug console | node + browser |
+
+## core/capture (8)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `capture.code128` | Code 128 encodes with set B/C switching and a valid checksum, and decodes from run lengths | node + browser |
+| 2 | `capture.ean13` | EAN-13 encodes the parity-coded first digit and check digit and decodes back | node + browser |
+| 3 | `capture.scanline` | Rendered barcodes decode from an image scanline at several module widths, with noise, and upside down | node + browser |
+| 4 | `capture.homography` | A homography maps four points exactly and corners order top-left clockwise | node + browser |
+| 5 | `capture.perspectiveCrop` | The four-point crop warps a skewed document to an upright rectangle and a barcode inside it still decodes | node + browser |
+| 6 | `capture.camera` | Camera access reports unsupported browsers and denied permission; the scanner names its engine and falls back to the scanline decoders | node + browser |
+| 7 | `capture.voiceNotes` | Voice notes use SpeechRecognition when present (interim and final text), report unsupported otherwise | node + browser |
+| 8 | `capture.voiceField` | The field-note control dictates into the textarea and saves typed or spoken notes | browser |
 
 ## core/clock (9)
 
@@ -232,18 +295,22 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 6 | `core.ctx.products` | Inline product catalogue indexing | node + browser |
 | 7 | `core.ctx.worldEvents` | World events are republished on the bus | node + browser |
 
-## core/i18n (8)
+## core/i18n (12)
 
 | # | Feature | What it verifies | Runs in |
 |---|---|---|---|
 | 1 | `core.i18n.translate` | Message lookup with interpolation | node + browser |
-| 2 | `core.i18n.locales` | Six locales with English fallback | node + browser |
-| 3 | `core.i18n.coverage` | Translation coverage metric | node + browser |
-| 4 | `core.i18n.number` | Locale-aware number formatting | node + browser |
-| 5 | `core.i18n.currency` | Currency formatting | node + browser |
-| 6 | `core.i18n.date` | Date formatting | node + browser |
-| 7 | `core.i18n.relative` | Relative time ("in 2 hours") | node + browser |
-| 8 | `core.i18n.listeners` | Locale change notifications | node + browser |
+| 2 | `core.i18n.missingKeys` | Missing-key report counts fallbacks per locale and clears when a translation is added | node + browser |
+| 3 | `core.i18n.catalogue` | Catalogues export with blanks for a translator and import back, raising coverage; runtime locales register with direction | node + browser |
+| 4 | `core.i18n.regionNumbers` | Regional number formatting follows the organisation region, with currency, percent and unit styles | node + browser |
+| 5 | `core.i18n.measures` | Measurements convert for display (metres, mm, m², kg, °C) by the units policy while the stored value stays metric | node + browser |
+| 6 | `core.i18n.locales` | Six locales with English fallback | node + browser |
+| 7 | `core.i18n.coverage` | Translation coverage metric | node + browser |
+| 8 | `core.i18n.number` | Locale-aware number formatting | node + browser |
+| 9 | `core.i18n.currency` | Currency formatting | node + browser |
+| 10 | `core.i18n.date` | Date formatting | node + browser |
+| 11 | `core.i18n.relative` | Relative time ("in 2 hours") | node + browser |
+| 12 | `core.i18n.listeners` | Locale change notifications | node + browser |
 
 ## core/keybinds (8)
 
@@ -280,6 +347,37 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 4 | `core.llm.completeAndRateLimit` | Completes through fetch with rate limiting | node + browser |
 | 5 | `core.llm.replyAs` | Replies as a minion with memories and clause context | node + browser |
 | 6 | `core.llm.errors` | HTTP errors surface as test failures, not crashes | node + browser |
+
+## core/offline (19)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `offline.stampConflict` | Version stamps hash user fields and detect fast-forward, remote-newer, both-changed and deleted conflicts | node + browser |
+| 2 | `offline.mergePreview` | Field-level merge preview auto-merges disjoint edits, lists conflicts with both values, and resolves by choice | node + browser |
+| 3 | `offline.queue` | The write queue persists, flushes due items, backs off failures with retry controls, isolates conflicts and re-queues resolutions | node + browser |
+| 4 | `offline.offlineBlocksFlush` | Nothing is sent while offline; the indicator says what is waiting | node + browser |
+| 5 | `offline.permission` | Offline permissions carry an expiry from policy and report days left or expired | node + browser |
+| 6 | `offline.encrypt` | Offline data is AES-GCM encrypted under a device key, decrypts on the same device, and the wrong key fails closed | node + browser |
+| 7 | `offline.vaultRevoke` | The vault stores encrypted records, ignores revocations for other devices and wipes everything on its own | node + browser |
+| 8 | `offline.downloadsPlan` | Selective downloads respect the storage limit, prefer selected items and explain what was skipped | node + browser |
+| 9 | `offline.storageUsage` | Storage usage reads navigator.storage.estimate and warns near the policy limit | node + browser |
+| 10 | `offline.bandwidth` | Low-bandwidth mode follows policy, data saver, slow or metered links, and changes photo quality, prefetch and polling | node + browser |
+| 11 | `offline.photoTarget` | Photo compression targets follow the quality policy and tighten in low-bandwidth mode; dimensions fit the edge and bytes are estimated | node + browser |
+| 12 | `offline.compressPhoto` | A photo is drawn to a canvas at the target size and encoded as JPEG at the policy quality | browser |
+| 13 | `offline.uploadQueue` | The upload queue defers on metered links, uploads with progress and limited concurrency, retries with back-off and reports bytes waiting | node + browser |
+| 14 | `offline.searchIndex` | An offline inverted index answers prefix and exact queries by score | node + browser |
+| 15 | `offline.connectivity` | Connectivity tracks online/offline events from the window and notifies listeners once per change | node + browser |
+| 16 | `offline.serviceWorker` | Service-worker registration reports unsupported browsers and registration errors instead of throwing | node + browser |
+| 17 | `offline.installPrompt` | The install prompt is captured from beforeinstallprompt and replayed on demand | node + browser |
+| 18 | `offline.createOffline` | createOffline wires policies, queue, vault, bandwidth mode and permissions to a context; writes queue and sync emits bus events | node + browser |
+| 19 | `offline.pendingIndicator` | The pending indicator is a live region that follows the queue and offers retry | browser |
+
+## core/pdf (2)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `core.pdf.structure` | The PDF writer emits a valid 1.4 file: header, objects, pages, fonts, correct xref offsets and trailer | node + browser |
+| 2 | `core.pdf.report` | Report helper paginates headings, wrapped paragraphs and tables across pages | node + browser |
 
 ## core/policies (5)
 
@@ -364,6 +462,14 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 13 | `core.wm.contextMenu` | Title-bar context menu (close others, cascade, tile) | browser |
 | 14 | `core.wm.renderErrorIsolation` | A crashing window shows an error instead of breaking the shell | browser |
 
+## core/zip (3)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `core.zip.crc` | CRC-32 matches the reference values | node + browser |
+| 2 | `core.zip.roundTrip` | A stored zip round-trips through the reader with correct names, sizes and CRCs | node + browser |
+| 3 | `core.zip.xlsx` | The xlsx builder writes the OOXML parts with numbers, booleans and inline strings in the right cells | node + browser |
+
 ## domain/ac (12)
 
 | # | Feature | What it verifies | Runs in |
@@ -380,6 +486,22 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 10 | `ac.checkSinglePhaseCapacity` | Single-phase capacity rule (30 kVA) | node + browser |
 | 11 | `ac.inverterMainSwitchRule` | Inverter main switch / master switch rule | node + browser |
 | 12 | `ac.checkExportLimit` | DNSP export limit check | node + browser |
+
+## domain/analytics (11)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `analytics.typoSearch` | Typo-tolerant cross-entity search (Damerau–Levenshtein) with highlighting, facets and role-based access filtering | node + browser |
+| 2 | `analytics.naturalLanguage` | Natural-language project search parses size, battery, postcode, stage, phases and recency into a structured, explained query | node + browser |
+| 3 | `analytics.savedSearches` | Saved searches run from the register, remember their matches and alert when new projects match; shared ones are visible to everyone | node + browser |
+| 4 | `analytics.dashboardBuilder` | Dashboards start from role presets, take widgets from the catalogue, rearrange on a grid, and every widget carries its definition, source and drill-down | node + browser |
+| 5 | `analytics.widgetsRangesCompare` | Widgets compute over a date range with the policy comparison period, report freshness, flag missing data, and KPI targets raise threshold notifications | node + browser |
+| 6 | `analytics.reportCatalogue` | The catalogue runs funnel, throughput, compliance trends, ageing, turnaround, productivity, cost, quality, coverage, satisfaction, contractor and generation reports from live data | node + browser |
+| 7 | `analytics.avoidedEmissions` | Avoided emissions use the pinned, versioned factor from the register and disclose the methodology; without a factor the report says what is missing | node + browser |
+| 8 | `analytics.customReports` | The custom report builder filters, groups, aggregates and sorts jobs or any register with parameters | node + browser |
+| 9 | `analytics.schedulesPermissionsSnapshots` | Schedules compute their next run and fall due; restricted reports honour recipients and roles; snapshots are hashed, approved and every download is audited | node + browser |
+| 10 | `analytics.exports` | Reports export as CSV, JSON, a real PDF and a real XLSX | node + browser |
+| 11 | `analytics.backgroundExports` | Background exports run in chunks with progress, can be cancelled, expire per reports.exportExpiryDays and are purged | node + browser |
 
 ## domain/battery (10)
 
@@ -455,6 +577,71 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 3 | `dnsp.validate` | Application validation with NMI format and export allowance | node + browser |
 | 4 | `dnsp.summary` | Application summary text | node + browser |
 
+## domain/economics (18)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `economics.weatherYear` | Weather-year selection scales the forecast | node + browser |
+| 2 | `economics.uncertainty` | P50/P90/P10 bands from quadrature-combined uncertainties | node + browser |
+| 3 | `economics.selfConsumption` | Monthly self-consumption forecast with and without a battery | node + browser |
+| 4 | `economics.exportRevenue` | Export revenue with flat or time-varying feed-in and clipping | node + browser |
+| 5 | `economics.arbitrage` | Battery arbitrage nets efficiency and degradation against the ToU spread | node + browser |
+| 6 | `economics.demandReduction` | Demand charge savings from peak shaving with a reliability factor | node + browser |
+| 7 | `economics.assumptions` | Financial assumption sets with overrides, register rows and escalation scenarios | node + browser |
+| 8 | `economics.cashFlow` | Cash-flow forecast with replacements, discounted payback, NPV and IRR | node + browser |
+| 9 | `economics.npv` | Net present value of an arbitrary series | node + browser |
+| 10 | `economics.loan` | Loan amortisation schedule and financed cash flow | node + browser |
+| 11 | `economics.lease` | Lease scenario: payments, buyout and lifetime net | node + browser |
+| 12 | `economics.ppa` | PPA scenario finds the crossover year when the escalating PPA rate beats the tariff | node + browser |
+| 13 | `economics.sensitivity` | Sensitivity table ranks parameters by NPV swing | node + browser |
+| 14 | `economics.rateVersions` | Incentive rate versioning by effective date | node + browser |
+| 15 | `economics.screen` | Incentive screening by state, battery, VPP and income | node + browser |
+| 16 | `economics.applications` | Incentive application tracking with valid transitions and follow-up dates | node + browser |
+| 17 | `economics.certificates` | Certificate quantities for solar plus battery | node + browser |
+| 18 | `economics.certValuation` | Certificate valuation scenarios with agent fees | node + browser |
+
+## domain/electrical (13)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `electrical.mppt.allocate` | MPPT allocation groups strings by orientation within current and voltage limits | node + browser |
+| 2 | `electrical.mppt.limits` | Strings that break the voltage or current limits are reported unassigned | node + browser |
+| 3 | `electrical.mppt.mixedWarning` | Mixed-orientation sharing raises a warning | node + browser |
+| 4 | `electrical.route.evaluate` | Cable route evaluation sums length, drop and penetrations per method | node + browser |
+| 5 | `electrical.route.plan` | Route planner prefers a compliant route with fewer penetrations over a shorter failing one | node + browser |
+| 6 | `electrical.conduitFill` | Conduit fill against 53/31/40 % space factors | node + browser |
+| 7 | `electrical.selectConduit` | Smallest conduit that fits the cable bundle | node + browser |
+| 8 | `electrical.earthing` | Earthing layout lists bonds, sizes and a bill of lugs | node + browser |
+| 9 | `electrical.earthContinuity` | Earth continuity measurements against the limit | node + browser |
+| 10 | `electrical.circuitInventory` | Existing circuit inventory: ways, phase loading, duplicates and missing RCDs | node + browser |
+| 11 | `electrical.switchboard.ok` | Switchboard capacity passes with spare ways and busbar headroom | node + browser |
+| 12 | `electrical.switchboard.fail` | Switchboard capacity flags busbar, main switch and spare-way shortfalls | node + browser |
+| 13 | `electrical.sld` | Single-line diagram SVG shows strings, isolators, inverter, switchboard, meter and battery | node + browser |
+
+## domain/electrification (19)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `electrification.evSizing` | EV charger sizing from daily km, charging window and spare supply capacity | node + browser |
+| 2 | `electrification.schedule` | Charging schedule honours priorities, solar hours and the site limit | node + browser |
+| 3 | `electrification.surplus` | Solar-surplus charging only above the charger minimum, after battery priority | node + browser |
+| 4 | `electrification.dynamicBalance` | Dynamic load balancing never exceeds the site limit and pauses under 6 A | node + browser |
+| 5 | `electrification.v2h` | V2H compatibility (bidirectional vehicle, charger listing, protocol) | node + browser |
+| 6 | `electrification.v2g` | V2G eligibility adds DNSP, export limit, retailer and CSIP-AUS checks | node + browser |
+| 7 | `electrification.checklist` | Charger installation checklist grows with outdoor, load management and V2X | node + browser |
+| 8 | `electrification.heatPump` | Heat pump load with COP falling in the cold | node + browser |
+| 9 | `electrification.hotWater` | Hot-water scheduling in the solar window with heat-pump option | node + browser |
+| 10 | `electrification.scenario` | Household electrification scenario: added kWh, fuel saved, net savings, payback, CO₂ | node + browser |
+| 11 | `electrification.roadmap` | Upgrade roadmap orders measures by payback within a budget and flags the supply upgrade | node + browser |
+| 12 | `electrification.maxDemand` | AS/NZS 3000 Appendix C maximum demand by load group | node + browser |
+| 13 | `electrification.phaseBalance` | Phase balancing assigns inverters and loads to the lightest phase | node + browser |
+| 14 | `electrification.flexibleLoads` | Flexible load inventory with controllability and daily flexible energy | node + browser |
+| 15 | `electrification.shedding` | Load shedding sheds in priority order until the target is met | node + browser |
+| 16 | `electrification.demandResponse` | Demand response participation settings and event energy caps | node + browser |
+| 17 | `electrification.vppCompare` | VPP comparison nets payments against degradation and lost arbitrage | node + browser |
+| 18 | `electrification.vppConstraints` | VPP contract constraint tracking: events, reserve, export, term end | node + browser |
+| 19 | `electrification.libraryLink` | Builds on the appliance library and load profiles | node + browser |
+
 ## domain/handover (4)
 
 | # | Feature | What it verifies | Runs in |
@@ -510,6 +697,26 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 2 | `jurisdictions.limit` | Jurisdiction limit lookup | node + browser |
 | 3 | `jurisdictions.standards` | Standards per jurisdiction | node + browser |
 
+## domain/knowledge (15)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `knowledge.unifiedSearch` | One search over passages, clauses, products, jobs and registers with hybrid keyword + semantic ranking | node + browser |
+| 2 | `knowledge.exactClause` | Exact clause lookup parses "AS/NZS 5139 4.2.2.2" into the Codex clause and every passage citing it | node + browser |
+| 3 | `knowledge.badgesDatesReliability` | Hits carry source badges with publication dates, reliability classes and freshness; stale sources warn per knowledge.staleDays | node + browser |
+| 4 | `knowledge.conflicts` | Contradictory numeric limits for the same clause topic are detected, the most reliable recent source suggested, and queued for review | node + browser |
+| 5 | `knowledge.answers` | Answers cite sources with previews and pages, carry calibrated confidence, refuse below the policy minimum and suggest follow-ups | node + browser |
+| 6 | `knowledge.approvedAnswers` | Expert-approved answers are served first, recorded with their approver, and expire per knowledge.answerExpiryDays | node + browser |
+| 7 | `knowledge.collections` | Research collections hold document ids, can be shared and export as a markdown summary | node + browser |
+| 8 | `knowledge.vocabulary` | Taxonomy, synonyms, terminology and acronyms expand queries with an explained rewrite preview | node + browser |
+| 9 | `knowledge.units` | Unit-aware extraction turns "1500 V", "600mm", "1 MΩ" and "13.5 kWh" into values with SI equivalents | node + browser |
+| 10 | `knowledge.graph` | A knowledge graph links standards, clauses, equipment and passages with provenance back to the source | node + browser |
+| 11 | `knowledge.licensingAccess` | Licence metadata restricts retrieval per compliance.licensedTextAccess; roles and tenants partition the index | node + browser |
+| 12 | `knowledge.feedbackEvaluation` | Relevance feedback reweights results and the evaluation dashboard reports precision@k, recall and MRR | node + browser |
+| 13 | `knowledge.subscriptionsRobotsRate` | Source subscriptions detect change by content hash; robots.txt is parsed and honoured; ingestion is rate-controlled and failures are diagnosed | node + browser |
+| 14 | `knowledge.ingestionApprovalPreview` | Ingestion needs an approved site row honouring robots; import previews count new passages, clauses, quantities and duplicates | node + browser |
+| 15 | `knowledge.deletionPropagation` | Deleting a source removes it from search, marks dependents orphaned, strips it from collections and expires answers that cited it | node + browser |
+
 ## domain/labels (6)
 
 | # | Feature | What it verifies | Runs in |
@@ -542,6 +749,31 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 4 | `loads.peakKw` | Peak demand (kW) | node + browser |
 | 5 | `loads.eveningSharePct` | Evening share for battery sizing | node + browser |
 | 6 | `loads.maximumDemandA` | Maximum demand estimate | node + browser |
+
+## domain/notifications (20)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `notify.inbox` | Published notifications land in the inbox newest first with severity, project and unread state | node + browser |
+| 2 | `notify.readReceipts` | Read receipts record who read a notification and when; unread counts are per person | node + browser |
+| 3 | `notify.channels` | Enabled channels come from the notify.channels policy and each channel has its own transport | node + browser |
+| 4 | `notify.deliveryHistory` | Every attempt is journaled per channel with status, attempt number and error | node + browser |
+| 5 | `notify.retryBackoff` | Failed deliveries retry on tick with exponential back-off up to notify.retryMax, then fail | node + browser |
+| 6 | `notify.dedupe` | Duplicates inside the dedupe window collapse into one notification with a count; outside it they are new | node + browser |
+| 7 | `notify.quietHours` | Quiet hours defer non-critical channel deliveries until they end; critical alerts go straight through | node + browser |
+| 8 | `notify.digest` | Hourly, daily and weekly digests batch channel deliveries and flush one digest per window on tick | node + browser |
+| 9 | `notify.projectRules` | Project-specific rules add channels only for notifications that belong to a project (or one project), and can mute an event | node + browser |
+| 10 | `notify.severityRouting` | Severity decides channels: info stays in-app, warning adds email, critical uses every enabled channel and needs acknowledgement | node + browser |
+| 11 | `notify.acknowledge` | Critical alerts track acknowledgement: who, when, minutes to acknowledge; pending list shows the wait | node + browser |
+| 12 | `notify.escalation` | Unacknowledged critical alerts escalate to the on-call person after notify.escalateAfterMinutes and generate an escalation alert | node + browser |
+| 13 | `notify.oncallSchedule` | The on-call register (or default contact) names who is on call at a given time, with their backup | node + browser |
+| 14 | `notify.backupEscalation` | A second escalation interval without acknowledgement goes to the backup contact; acknowledging stops the chain | node + browser |
+| 15 | `notify.suppressionWindow` | Alert suppression windows hold notifications (not critical ones) and record why; outside the window they deliver | node + browser |
+| 16 | `notify.maintenanceSilence` | Planned maintenance windows silence every severity, scoped to one project when a scope is given | node + browser |
+| 17 | `notify.templates` | Templates render {{placeholders}} with date, number and currency formatting; organisation templates override built-ins; missing values are reported | node + browser |
+| 18 | `notify.localisation` | Templates exist in en, es, de and fr; dates and numbers format per locale through core/i18n; a missing locale falls back to English | node + browser |
+| 19 | `notify.preview` | Preview renders a template for a channel with character count, SMS segments and warnings, and can publish the result | node + browser |
+| 20 | `notify.summary` | The summary counts items, unread, pending acknowledgements, deliveries, retries, digests and escalations | node + browser |
 
 ## domain/pipeline (7)
 
@@ -579,6 +811,24 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 7 | `products.matchBatteries` | Battery matching by usable capacity | node + browser |
 | 8 | `products.designCompatibility` | Design compatibility and expiry warnings | node + browser |
 
+## domain/projects (13)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `projects.templatesClonesBulk` | Templates come from jobs and make jobs; the clone wizard previews what it copies; bulk creation validates rows | node + browser |
+| 2 | `projects.archiveRestore` | Completed projects older than projects.archiveAfterDays are archive candidates; archive and restore are journaled | node + browser |
+| 3 | `projects.stagesGates` | Configurable stages, entry requirements and exit approvals gate the pipeline; the requester cannot approve their own exit | node + browser |
+| 4 | `projects.dependenciesPortfolio` | Dependencies from the register form a graph with blockers per kind, a topological order and cycle detection; the portfolio view lists blockers | node + browser |
+| 5 | `projects.milestonesCalendar` | The milestone calendar groups by week, flags overdue items and customer approvals awaiting the customer | node + browser |
+| 6 | `projects.baselinesChanges` | Baseline snapshots compare scope, budget and milestone slip; change requests get an impact summary and, once applied, a new baseline version | node + browser |
+| 7 | `projects.workloadBudgetProfit` | Workload forecasts spread remaining stage hours over weeks; budget variance alerts follow the policy threshold; time entries roll into profitability | node + browser |
+| 8 | `projects.completenessFieldsNaming` | Completeness scores what is missing; custom fields are conditionally required; names follow the convention | node + browser |
+| 9 | `projects.documentsEscalationsComms` | Document requirements report gaps up to the current stage; escalation policies fire on stalled projects, overdue milestones and budget overruns with a second level after hours; the comms log summarises contact | node + browser |
+| 10 | `projects.digestAllocation` | The status digest summarises movement, stages, overdue milestones, budget alerts and escalations as markdown; cross-project allocation spots overloaded owners | node + browser |
+| 11 | `projects.sitesMapOwnership` | Multi-site groups roll up capacity, the map places projects by postcode region and clusters them, and ownership transfers are journaled | node + browser |
+| 12 | `projects.duplicatesMerge` | Duplicate detection matches normalised addresses and customer+postcode within the policy window; merge assistance previews conflicts and merges tasks, notes and stage | node + browser |
+| 13 | `projects.cancellationClosure` | Cancellation needs a second person when the policy says so; closure runs from handover through the checklist and the exit approval | node + browser |
+
 ## domain/pv (14)
 
 | # | Feature | What it verifies | Runs in |
@@ -607,6 +857,25 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 3 | `report.buildJobReport` | Full job report document | node + browser |
 | 4 | `report.extraSections` | Reports accept extra sections (proposal, serials, warranties) | node + browser |
 
+## domain/scheduling (14)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `sched.icsGenerate` | VCALENDAR output follows RFC 5545: CRLF, folded lines, escaped text, TZID/UTC/all-day dates, RRULE, attendees and VALARM triggers | node + browser |
+| 2 | `sched.icsParse` | Parsing unfolds lines, unescapes text, resolves TZID and UTC times, all-day dates, DURATION, RRULE, attendees and VALARMs; round-trips its own output | node + browser |
+| 3 | `sched.calendarSync` | Two-way sync by UID: new items flow each way, changes since the last sync flow to the other side, both-changed is a conflict resolved by sequence, known UIDs that vanished are deletions | node + browser |
+| 4 | `sched.meetingReminders` | Reminders fire once at a day, an hour and 15 minutes before (or at the event’s own alarms), skip cancelled and past meetings, and come out as notification payloads | node + browser |
+| 5 | `sched.availability` | Availability windows in a zone produce bookable slots, minus busy periods, buffers, lead time and state holidays | node + browser |
+| 6 | `sched.booking` | Customer bookings validate the slot (future, inside availability, no clash), persist with a UID and history, raise a notice and produce a REQUEST ics | node + browser |
+| 7 | `sched.reschedule` | Rescheduling moves an active appointment to a free time, bumps the SEQUENCE, journals from/to/who/why and raises a rescheduled notice | node + browser |
+| 8 | `sched.cancellation` | Cancelling an appointment records who and why, computes the hours of notice, raises a cancellation notice for every channel and emits a METHOD:CANCEL ics | node + browser |
+| 9 | `sched.rrule` | RRULE subset: DAILY/WEEKLY/MONTHLY with INTERVAL, BYDAY (incl. ordinal), BYMONTHDAY, COUNT and UNTIL; weekly 9:00 stays 9:00 across DST | node + browser |
+| 10 | `sched.recurringTemplates` | Recurring task templates expand shorthand (weekly, fortnightly, monthly, quarterly…) into due dates from a start | node + browser |
+| 11 | `sched.businessDays` | Business-day deadlines skip weekends and the state’s public holidays (both directions), count business days between dates, and honour the notify policies | node + browser |
+| 12 | `sched.holidayTable` | The 2026–2027 public-holiday table covers every state with national days, state days, weekend substitutes and provisional entries flagged | node + browser |
+| 13 | `sched.holidayAware` | Holiday-aware task schedules move occurrences that land on a weekend or holiday to the next business day and say why; organisation shutdown days count too | node + browser |
+| 14 | `sched.timezonePreview` | Cross-timezone previews use Intl: wall time, offset, day shift and business-hours flag per zone; DST offsets resolve correctly both ways | node + browser |
+
 ## domain/serials (5)
 
 | # | Feature | What it verifies | Runs in |
@@ -617,6 +886,26 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 4 | `serials.duplicatesAcross` | Duplicates across categories are flagged | node + browser |
 | 5 | `serials.csv` | Serial CSV export | node + browser |
 
+## domain/shading (15)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `shading.declination` | Solar declination through the year | node + browser |
+| 2 | `shading.equationOfTime` | Equation of time and solar time correction | node + browser |
+| 3 | `shading.solarPosition` | Sun altitude/azimuth for Sydney at solar noon and mid-afternoon | node + browser |
+| 4 | `shading.dayLength` | Day length at the solstices (southern hemisphere) | node + browser |
+| 5 | `shading.sunPath` | Hourly sun path only while the sun is up | node + browser |
+| 6 | `shading.horizon.parse` | Horizon CSV import (header, mixed separators, wrap, validation) | node + browser |
+| 7 | `shading.horizon.interpolate` | Horizon elevation interpolates around the circle | node + browser |
+| 8 | `shading.obstacle` | Obstacle shadow elevation over its angular width | node + browser |
+| 9 | `shading.register` | Register rows become obstacles | node + browser |
+| 10 | `shading.beamOnPlane` | Beam irradiance proxy favours a north-facing plane in the south | node + browser |
+| 11 | `shading.seasonal.none` | Flat horizon and no obstacles → negligible loss | node + browser |
+| 12 | `shading.seasonal.winterTree` | A northern tree shades more in winter than summer | node + browser |
+| 13 | `shading.seasonal.eastHill` | An eastern ridge removes mornings and the sky-view loss is counted | node + browser |
+| 14 | `shading.rowSpacing` | Row spacing for tilt frames at the winter design hour | node + browser |
+| 15 | `shading.skylineSvg` | Skyline SVG with three sun paths | node + browser |
+
 ## domain/standards (4)
 
 | # | Feature | What it verifies | Runs in |
@@ -625,6 +914,116 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 2 | `standards.standardById` | Standard lookup | node + browser |
 | 3 | `standards.findClause` | Clause lookup | node + browser |
 | 4 | `standards.search` | Full-text clause search | node + browser |
+
+## domain/storage (24)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `storage.chemistry.compare` | Chemistry comparison ranks on cost, cycles, safety, efficiency and density | node + browser |
+| 2 | `storage.cycleLife` | Cycle life grows at shallower depth of discharge and shrinks with heat | node + browser |
+| 3 | `storage.degradation` | Degradation forecast combines calendar and cycle fade and finds end of life | node + browser |
+| 4 | `storage.warranty` | Warranty model finds the binding limit (time, cycles or throughput) and claim risk | node + browser |
+| 5 | `storage.ventilation` | Ventilation: hydrogen airflow for lead-acid, thermal margin for lithium | node + browser |
+| 6 | `storage.enclosure` | Enclosure selection by location, corrosion, bushfire, impact and flood | node + browser |
+| 7 | `storage.fireBarrier` | Fire barrier sizing: 600 mm each side and 900 mm above | node + browser |
+| 8 | `storage.signage` | Signage plan lists the PV, battery and backup signs with clauses | node + browser |
+| 9 | `storage.shutdown` | Shutdown procedure orders a.c. → inverter main switch → d.c. → battery and renders the label | node + browser |
+| 10 | `storage.blackStart` | Black-start review: inverter capability, SoC floor, load and PV recharge | node + browser |
+| 11 | `storage.islanding` | Islanding review flags missing neutral bond, passive anti-islanding and old listings | node + browser |
+| 12 | `storage.transferSwitch` | Transfer switch compatibility | node + browser |
+| 13 | `storage.hybridCompat` | Hybrid inverter ↔ battery compatibility (voltage window, protocol, approved list) | node + browser |
+| 14 | `storage.parallelCompat` | Parallel battery compatibility (model, capacity, age, firmware, count) | node + browser |
+| 15 | `storage.firmwareCompat` | Firmware matrix matching with version comparison and upgrade target | node + browser |
+| 16 | `storage.sohTrend` | SoH trend regression projects the 70 % date and counts sudden drops | node + browser |
+| 17 | `storage.imbalance` | Cell imbalance detection with warning and fault thresholds | node + browser |
+| 18 | `storage.temperature` | Temperature alerts: cold-charge block, derate and alarm | node + browser |
+| 19 | `storage.recall` | Recall matching by make, model pattern, serial range and manufacture date | node + browser |
+| 20 | `storage.replacement` | Replacement planning from the SoH trend or the forecast with a sinking fund | node + browser |
+| 21 | `storage.recycling` | Recycling record validation and stewardship note | node + browser |
+| 22 | `storage.reserve` | Reserve configuration splits backup/VPP reserve from the cycling window | node + browser |
+| 23 | `storage.stormPrep` | Storm preparation charging plan: energy needed, grid vs PV, start time | node + browser |
+| 24 | `storage.expansion` | Storage expansion scenarios rank by payback on extra stored energy | node + browser |
+
+## domain/survey (35)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `survey.schema` | Guided survey schema with six sections and typed fields | node + browser |
+| 2 | `survey.validate` | Completeness validation reports missing required fields and errors | node + browser |
+| 3 | `survey.validate.conditional` | Battery location becomes required when a battery is in scope | node + browser |
+| 4 | `survey.photo.record` | Geotagged photo records validate coordinates, source and time | node + browser |
+| 5 | `survey.photo.near` | Photos near the site by haversine distance and tag coverage | node + browser |
+| 6 | `survey.polygon.area` | Polygon area by the shoelace formula | node + browser |
+| 7 | `survey.polygon.edges` | Roof outline from measured edges with closure error | node + browser |
+| 8 | `survey.pitch` | Pitch from rise/run and slope/run; slope area | node + browser |
+| 9 | `survey.azimuth` | Azimuth from bearing (with declination) and from the eave edge | node + browser |
+| 10 | `survey.roofPlane` | Roof plane assembled from field measurements | node + browser |
+| 11 | `survey.material` | Roof material classification from free text | node + browser |
+| 12 | `survey.condition` | Roof condition score, actions and installability | node + browser |
+| 13 | `survey.structuralLoad` | Structural load check: panel mass per m² against the allowance | node + browser |
+| 14 | `survey.setbacks` | Setbacks reduce the usable rectangle | node + browser |
+| 15 | `survey.exclusions` | Exclusion zones remove the modules they overlap | node + browser |
+| 16 | `survey.pointCloud.parse` | Point cloud parser accepts CSV / XYZ and skips bad lines | node + browser |
+| 17 | `survey.pointCloud.fit` | Least-squares plane fit recovers pitch and azimuth from drone/LiDAR points | node + browser |
+| 18 | `survey.pointCloud.segment` | Two roof planes segmented from one cloud | node + browser |
+| 19 | `survey.satelliteTile` | Satellite tile coordinates and URL template | node + browser |
+| 20 | `survey.planes.summary` | Multiple roof planes summarised and ranked | node + browser |
+| 21 | `survey.revision.diff` | Revision diff lists added, removed and changed design fields | node + browser |
+| 22 | `survey.approval` | Approval signature bound to a content hash; edits invalidate it | node + browser |
+| 23 | `survey.assumptions` | Assumption annotations with verification status and disclosure text | node + browser |
+| 24 | `survey.windRegion` | Wind region classification | node + browser |
+| 25 | `survey.corrosion` | Corrosion category (AS 4312) drives fastener specification | node + browser |
+| 26 | `survey.bushfire` | Bushfire attack level from vegetation, distance and slope | node + browser |
+| 27 | `survey.flood` | Flood exposure sets the minimum equipment height | node + browser |
+| 28 | `survey.heritage` | Heritage constraints require a permit and design guidance | node + browser |
+| 29 | `survey.access` | Site access constraints: hoist, scaffold, parking | node + browser |
+| 30 | `survey.fallProtection` | Fall protection controls by height, pitch and edge protection | node + browser |
+| 31 | `survey.constraintRow` | Classified constraints map onto the site_constraints register | node + browser |
+| 32 | `survey.clearance` | Equipment clearance check finds overlaps, short clearances and out-of-bounds items | node + browser |
+| 33 | `survey.takeoff` | Material takeoff from the array layout | node + browser |
+| 34 | `survey.alternatives` | Design alternatives ranked by cost, yield, payback and fit | node + browser |
+| 35 | `survey.traceability` | Survey-to-design traceability flags design values with no survey source | node + browser |
+
+## domain/tariffs (13)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `tariffs.parseDate` | Bill date formats | node + browser |
+| 2 | `tariffs.lineItems` | Bill line-item extraction with quantity, rate, amount and kind | node + browser |
+| 3 | `tariffs.parseBill` | Bill import finds retailer, NMI, period, kWh, amount and reconciles totals | node + browser |
+| 4 | `tariffs.nem12` | NEM12 interval import (200/300 records, two channels, quality flags) | node + browser |
+| 5 | `tariffs.profileFromIntervals` | Hourly profile from 30-minute intervals with month/weekend filters | node + browser |
+| 6 | `tariffs.reconstruct` | Profile reconstruction from bills alone with seasonal split | node + browser |
+| 7 | `tariffs.effectivePlan` | Tariff effective-date tracking picks the version in force | node + browser |
+| 8 | `tariffs.rateAt` | Time-of-use, weekend and dynamic rates | node + browser |
+| 9 | `tariffs.simulate.flat` | Flat plan simulation: energy + supply − feed-in | node + browser |
+| 10 | `tariffs.simulate.demand` | Demand charge modelling from monthly peaks with battery peak shaving | node + browser |
+| 11 | `tariffs.simulate.tou` | ToU simulation splits the bill by window and prices weekends off-peak | node + browser |
+| 12 | `tariffs.comparePlans` | Retailer plan comparison ranks plans on the same usage with savings vs current | node + browser |
+| 13 | `tariffs.planFromRegister` | Tariff register rows become plans | node + browser |
+
+## domain/workflows (18)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `workflow.definitionModel` | Definitions validate (ids, types, trigger, nested branches, join targets) and the editor helpers add, move and remove steps | node + browser |
+| 2 | `workflow.eventTrigger` | Emitting an event starts every published workflow whose trigger matches (exact or wildcard) with the payload as input | node + browser |
+| 3 | `workflow.scheduleTrigger` | Scheduled workflows (hourly, daily at an hour, weekly on a day, every N minutes) start on tick when due and never twice for one slot | node + browser |
+| 4 | `workflow.conditionBranch` | Condition steps evaluate comparisons, contains/in/matches and all/any/not combinations against the input and earlier outputs, then run one branch | node + browser |
+| 5 | `workflow.parallelBranches` | Parallel steps run every branch each tick and complete when all branches are done; a failing branch fails the run | node + browser |
+| 6 | `workflow.dependencyJoin` | Join steps wait until every step they depend on is done and record what they are waiting for | node + browser |
+| 7 | `workflow.delaySteps` | Delay steps sleep for their minutes and wake on the first tick at or after the wake time | node + browser |
+| 8 | `workflow.approvalSteps` | Approval steps wait for a decision; approving continues, rejecting fails the run, and the decision is logged with who and when | node + browser |
+| 9 | `workflow.timeoutHandling` | Steps time out after their own or the workflow.timeoutMinutes policy; timeout blocks bound nested steps; approvals can auto-approve or skip on timeout | node + browser |
+| 10 | `workflow.compensation` | When a run fails, registered compensations (explicit steps and action compensate hooks) run in reverse order; failures in compensation are recorded | node + browser |
+| 11 | `workflow.versionHistory` | Every save bumps the version and keeps the previous body; rollback creates a new version from an old one; saving returns a published workflow to draft | node + browser |
+| 12 | `workflow.publicationApproval` | Workflows run only when published; publication is requested by one person and approved by another; rejection returns to draft | node + browser |
+| 13 | `workflow.executionHistory` | Runs keep who started them, the trigger, the input, every step state and a timestamped log; the history filters by workflow, status and mode | node + browser |
+| 14 | `workflow.failureReplay` | A failed run can be replayed from the failed step: completed steps keep their outputs and are not re-run | node + browser |
+| 15 | `workflow.testMode` | Test mode runs unpublished workflows, records every intended action with resolved parameters, and never calls handlers | node + browser |
+| 16 | `workflow.executionQuota` | Live runs count against the workflow.executionQuota policy per UTC day; the quota refuses the next run and resets the next day | node + browser |
+| 17 | `workflow.ownershipTransfer` | Only the owner (or an admin) can transfer a workflow; transfers are journaled | node + browser |
+| 18 | `workflow.usageAnalytics` | Analytics report runs, success rate, average duration, failures by step, actions and triggers per workflow and overall | node + browser |
 
 ## domain/yield (8)
 
@@ -1437,6 +1836,16 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 5 | `win.notify.crewOnly` | Townsfolk level-ups stay out of the inbox | browser |
 | 6 | `win.notify.searchClauses` | Search finds standard clauses | browser |
 
+## windows/notifications-centre (5)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `win.notifyCentre.inbox` | The inbox lists published notifications with severity, unread state and receipts; clicking one marks it read | browser |
+| 2 | `win.notifyCentre.acknowledge` | Critical alerts show an Acknowledge button that records who acknowledged and after how long | browser |
+| 3 | `win.notifyCentre.deliveries` | Deliveries tab shows per-channel history; non in-app channels queue to the outbox; the tick button advances retries and digests | browser |
+| 4 | `win.notifyCentre.rules` | Rules tab adds routing rules and suppression windows into the registers | browser |
+| 5 | `win.notifyCentre.templates` | Template editor previews a localised rendering with SMS segments and warnings, and saves organisation templates | browser |
+
 ## windows/policies (3)
 
 | # | Feature | What it verifies | Runs in |
@@ -1497,6 +1906,16 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 4 | `win.reports.extras` | Report includes proposal, serials and warranties when present | browser |
 | 5 | `win.reports.escaping` | Customer input is HTML-escaped in reports | browser |
 
+## windows/research (5)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `win.research.search` | Search lists hits across kinds with reliability, freshness and licence badges, a rewrite preview and an exact clause card | browser |
+| 2 | `win.research.ask` | Ask composes a cited answer with confidence and follow-ups, refuses when nothing matches and logs the missing-source request | browser |
+| 3 | `win.research.conflicts` | The Conflicts tab queues contradictory limits for review and records the preferred source | browser |
+| 4 | `win.research.collectionsEval` | Collections are created, shared and exported; the evaluation tab reports precision@5, recall and MRR | browser |
+| 5 | `win.research.sources` | Source subscriptions and ingestion approvals are listed with robots and rate status | browser |
+
 ## windows/roster (4)
 
 | # | Feature | What it verifies | Runs in |
@@ -1516,6 +1935,16 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 4 | `win.schedule.weather` | Storm events warn on roof work | browser |
 | 5 | `win.schedule.navigate` | Navigate weeks and remove bookings | browser |
 | 6 | `win.schedule.helpers` | Week and conflict helpers | node + browser |
+
+## windows/scheduling (5)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `win.scheduling.book` | Booking from the form creates a register row in the profile time zone, lists it with its status and raises a booked notice | browser |
+| 2 | `win.scheduling.rescheduleCancel` | Reschedule and Cancel buttons move or cancel an appointment, journal the change and publish the cancellation to the notification centre | browser |
+| 3 | `win.scheduling.availability` | Availability saves weekday windows and shows free slots for the next week, excluding holidays and bookings | browser |
+| 4 | `win.scheduling.recurring` | Recurring templates are added to the register and show their next due dates with holiday shifts flagged | browser |
+| 5 | `win.scheduling.deadlines` | Deadline tab computes business-day due dates per state against the holiday table, lists the holidays and previews a time across zones | browser |
 
 ## windows/selftest (2)
 
@@ -1591,6 +2020,15 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 1 | `win.staff.roster` | Roster merges ServiceM8 staff with contractor accounts, weekly payments and on-site counts | browser |
 | 2 | `win.staff.cost` | Cost tab ranks labour cost with revenue per labour dollar | browser |
 
+## windows/studio (4)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `win.studio.search` | Natural-language project search with facets, typo-corrected entity hits with highlighting, and saved searches with sharing | browser |
+| 2 | `win.studio.dashboard` | The dashboard builder applies role presets, adds, moves and removes widgets, shows definitions, sources, freshness, comparison deltas, missing-data flags and KPI alerts | browser |
+| 3 | `win.studio.reports` | Reports run from the catalogue with parameters, disclose methodology, build custom reports, schedule delivery and start background exports | browser |
+| 4 | `win.studio.exports` | The Exports tab tracks background jobs with progress, downloads record an audit entry, snapshots can be approved and expired exports are purged | browser |
+
 ## windows/suggestions (5)
 
 | # | Feature | What it verifies | Runs in |
@@ -1627,3 +2065,12 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 1 | `win.wizard.steps` | Workflow steps derived from the job and design | browser |
 | 2 | `win.wizard.progress` | Progress and next step | node + browser |
 | 3 | `win.wizard.render` | Stepper highlights the next step and jumps to its window | browser |
+
+## windows/workflows (4)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `win.workflows.editor` | The step-list editor adds, reorders and removes steps, validates the definition and saves it as version 1 | browser |
+| 2 | `win.workflows.publishRun` | Request and approve publication from the editor, then run live from the Runs tab and see the run complete with its log | browser |
+| 3 | `win.workflows.testMode` | A dry run lists intended actions without touching the notification centre; failed runs offer replay | browser |
+| 4 | `win.workflows.analytics` | Analytics tab shows runs, success rate and failures by step per workflow | browser |
