@@ -77,30 +77,20 @@ const LIVE = {
 async function main() {
     const ledger = fs.readFileSync(path.join(root, 'docs', 'realm', 'FEATURES.md'), 'utf8');
     const known = new Set([...ledger.matchAll(/^\| \d+ \| `([^`]+)` \|/gm)].map((m) => m[1]));
-    // Server node:test names count as backing too (manifests cite them for server-side items).
-    const serverTests = new Set(); const testsDir = path.join(root, 'tests');
-    for (const f of fs.readdirSync(testsDir).filter((x) => /\.test\.(js|mjs)$/.test(x))) for (const m of fs.readFileSync(path.join(testsDir, f), 'utf8').matchAll(/\btest\(\s*(['"`])((?:\\.|(?!\1).)*)\1/g)) serverTests.add(m[2]);
     const { REGISTER_DEFS } = await import(path.join(root, 'docs', 'realm', 'js', 'core', 'registers.js'));
     const { POLICY_DEFS } = await import(path.join(root, 'docs', 'realm', 'js', 'core', 'policies.js'));
     const regFor = new Map(); for (const d of REGISTER_DEFS) for (const n of d.items) { if (!regFor.has(n)) regFor.set(n, []); regFor.get(n).push(d.id); }
     const polFor = new Map(); for (const d of POLICY_DEFS) for (const n of d.items) { if (!polFor.has(n)) polFor.set(n, []); polFor.get(n).push(d.id); }
 
-    // Manifests from the programme build agents (docs/data/manifests/*.json) extend the LIVE map with their tests.
-    const manifestDir = path.join(root, 'docs', 'data', 'manifests'); const fromManifests = {}; const limits = {};
-    if (fs.existsSync(manifestDir)) for (const f of fs.readdirSync(manifestDir).filter((x) => x.endsWith('.json'))) {
-        let m; try { m = JSON.parse(fs.readFileSync(path.join(manifestDir, f), 'utf8')); } catch (e) { console.error(`manifest ${f} unreadable: ${e.message}`); continue; }
-        for (const [n, rec] of Object.entries(m.items || {})) { const tests = (rec && rec.tests) || []; if (tests.length) fromManifests[n] = [...(fromManifests[n] || []), ...tests]; }
-        for (const l of m.limits || []) limits[l.n] = l.reason;
-    }
     const items = []; let domain = null; let missing = [];
     for (const line of fs.readFileSync(listPath, 'utf8').split('\n')) {
         const m = line.match(/^(\d+)\. (.+)$/);
         if (!m) { if (line.trim()) domain = line.trim(); continue; }
         const n = Number(m[1]); const [domainId, team] = DOMAIN_IDS[domain] || ['other', 'review'];
-        const features = [...new Set([...(LIVE[n] || []), ...(fromManifests[n] || [])])].filter((id) => { const ok = known.has(id) || serverTests.has(id); if (!ok) missing.push(`${n}:${id}`); return ok; });
+        const features = (LIVE[n] || []).filter((id) => { const ok = known.has(id); if (!ok) missing.push(`${n}:${id}`); return ok; });
         const registers = regFor.get(n) || []; const policies = polFor.get(n) || [];
         const status = features.length ? 'live' : registers.length ? 'register' : policies.length ? 'policy' : 'spec';
-        items.push({ n, title: m[2].trim(), domain: domainId, domainTitle: domain, team, status, features, registers, policies, limit: limits[n] || null });
+        items.push({ n, title: m[2].trim(), domain: domainId, domainTitle: domain, team, status, features, registers, policies });
     }
     if (missing.length) { console.error('LIVE map names features missing from the ledger:', missing.join(' ')); process.exit(1); }
     const counts = {}; for (const it of items) counts[it.status] = (counts[it.status] || 0) + 1;
