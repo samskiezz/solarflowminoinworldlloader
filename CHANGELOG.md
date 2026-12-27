@@ -39,6 +39,12 @@ All notable changes to SolarFlow Minion World Loader.
   scanned pages and photos (tested here against tesseract 5.3 with a sample scan); the Docker image now
   installs it. Asking for a language whose data is not installed falls back to English and says so, and a
   scan that cannot be read is reported as unread instead of as an empty page.
+- **The 3D models now load inside the Claude page.** There the page may not fetch `data:` addresses, which
+  is how the model loader read each model's embedded data, so all 263 models failed and the town showed
+  fallback shapes. Models shipped as JSON are now repacked in memory (`packEmbedded` in `game/assets.js`)
+  and nothing is fetched from a `data:` address. The first model also settles which file type the host
+  serves before the rest are requested, which removes 262 failed requests at start-up.
+- The Account window offers sign-in only once a server has answered; a page that cannot reach one says so.
 - **Sign-ins are named by device**, for example "Chrome on Windows", instead of by an internal code.
 - **Fixed** a realm self-test (`offline.vaultRevoke`) that failed by chance about once in seventy runs.
 - **Fixed** an intermittent failure of the whole `tests/vps-server.test.js` file (about one full run in

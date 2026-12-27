@@ -1,7 +1,7 @@
 {
- "at": "2026-12-27T22:00:24.266Z",
- "total": 1219,
- "passed": 1219,
+ "at": "2026-12-27T22:28:25.308Z",
+ "total": 1220,
+ "passed": 1220,
  "failed": 0,
  "results": [
   {
@@ -6920,6 +6920,12 @@
    "id": "game.assets.manifest",
    "module": "game/assets",
    "title": "The asset manifest names every CC0 kit model the town uses, with houses, trees and landmark models mapped",
+   "status": "passed"
+  },
+  {
+   "id": "game.assets.packEmbedded",
+   "module": "game/assets",
+   "title": "A model shipped as JSON with its data embedded is repacked in memory as a binary model, so nothing has to be fetched from a data: address (which the Claude page forbids)",
    "status": "passed"
   },
   {

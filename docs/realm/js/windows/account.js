@@ -74,7 +74,7 @@ function noServer(ctx, unanswered) {
     const useIt = () => { const value = url.value.trim().replace(/\/+$/, ''); if (!/^https?:\/\/[^\s/]+/i.test(value)) { say(ctx, 'Enter the full address, starting with https://', 'bad'); ctx.refresh('account'); return; } ctx.cloud.save({ url: value }); say(ctx, null); recheck(ctx); };
     if (unanswered) {
         return section('No server answered',
-            h('p', { class: 'account-unanswered' }, `Accounts live on the SolarFlow server, and nothing at ${unanswered.base} answered as one (${unanswered.reason}). There is nothing to sign in to from here. Everything else in the realm works without an account.`),
+            h('p', { class: 'account-unanswered' }, `Accounts live on the SolarFlow server, and nothing at ${unanswered.own ? 'the address this page was opened from' : unanswered.base} answered as one (${unanswered.reason}). There is nothing to sign in to from here. Everything else in the realm works without an account.`),
             h('p', { class: 'muted small' }, 'A page opened inside Claude cannot reach outside servers at all. To use accounts, run the server (npm start) and open the realm from it, or enter the address of a server this page is allowed to reach.'),
             row(url, button('Use this server', useIt, { kind: 'primary', small: true }), button('Try again', () => recheck(ctx), { small: true })));
     }
@@ -173,7 +173,7 @@ function render(body, ctx, tab) {
     if (!a.signedIn() || !v.me) {
         // The forms are offered only once a server has answered; a page that cannot reach one says so instead.
         if (!v.status) { if (!v.loading && !v.triedStatus) { v.triedStatus = true; load(ctx); } return add(section(null, h('p', { class: 'muted account-looking' }, 'Looking for the server…'))); }
-        if (v.status.ok !== true) return add(noServer(ctx, { base: ctx.cloud.base(), reason: v.status.reason || 'no answer' }));
+        if (v.status.ok !== true) return add(noServer(ctx, { base: ctx.cloud.base(), own: typeof location !== 'undefined' && ctx.cloud.base() === location.origin, reason: v.status.reason || 'no answer' }));
         return add(signedOut(ctx));
     }
     if (tab === 'sessions') return add(sessionsTab(ctx));

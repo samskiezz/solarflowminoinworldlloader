@@ -5,11 +5,11 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 
 | Metric | Value |
 |---|---|
-| Registered features | **1219** |
+| Registered features | **1220** |
 | Verified in Node (this run) | 792 passed, 0 failed |
-| Browser-verified (DOM) features | 427 |
+| Browser-verified (DOM) features | 428 |
 | Modules | 172 |
-| Generated | 2026-12-27T21:59:45.195Z |
+| Generated | 2026-12-27T22:34:59.019Z |
 
 ## By area
 
@@ -20,7 +20,7 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | Crew simulation | 125 |
 | Shell | 86 |
 | Windows (game UI) | 307 |
-| 3D game world | 109 |
+| 3D game world | 110 |
 
 ## business/bank (3)
 
@@ -1052,14 +1052,15 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 7 | `yield.co2Offset` | CO₂ offset estimate | node + browser |
 | 8 | `yield.selfConsumption` | Self-consumption with battery | node + browser |
 
-## game/assets (4)
+## game/assets (5)
 
 | # | Feature | What it verifies | Runs in |
 |---|---|---|---|
 | 1 | `game.assets.manifest` | The asset manifest names every CC0 kit model the town uses, with houses, trees and landmark models mapped | browser |
-| 2 | `game.assets.fallback` | Before anything loads, instances are null and the status says so, so the town can fall back to its procedural look | browser |
-| 3 | `game.assets.fit` | fitTo scales an object to a footprint and stands it on the ground | browser |
-| 4 | `game.assets.load` | Models load from the site (GLB), clone with shadows, and rigged characters come with their animations | browser |
+| 2 | `game.assets.packEmbedded` | A model shipped as JSON with its data embedded is repacked in memory as a binary model, so nothing has to be fetched from a data: address (which the Claude page forbids) | browser |
+| 3 | `game.assets.fallback` | Before anything loads, instances are null and the status says so, so the town can fall back to its procedural look | browser |
+| 4 | `game.assets.fit` | fitTo scales an object to a footprint and stands it on the ground | browser |
+| 5 | `game.assets.load` | Models load from the site (GLB), clone with shadows, and rigged characters come with their animations | browser |
 
 ## game/awareness (5)
 
