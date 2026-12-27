@@ -4,14 +4,24 @@
   "1": {
    "title": "Email verification",
    "tests": [
-    "accounts.tokens.emailVerification hands a message to the sender and burns the token once"
+    "accounts.tokens.emailVerification hands a message to the sender and burns the token once",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ]
   },
   "2": {
    "title": "Password reset",
    "tests": [
     "password reset: always 202, the link goes to mail only, and old sessions die",
-    "accounts.tokens.passwordReset does not leak existence, expires and supersedes older tokens"
+    "accounts.tokens.passwordReset does not leak existence, expires and supersedes older tokens",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ]
   },
   "3": {
@@ -19,7 +29,8 @@
    "tests": [
     "accounts.passkeys.register accepts none and packed self-attestation for ES256 and RS256 keys",
     "accounts.passkeys.register rejects wrong challenge, RP hash, origin, missing presence, bad self-attestation and expired challenges",
-    "accounts.passkeys.assert verifies ES256 and RS256 signatures and detects stale counters"
+    "accounts.passkeys.assert verifies ES256 and RS256 signatures and detects stale counters",
+    "accounts.routes.passkeys register on a signed-in account, sign in with the passkey, refuse a replay, remove with the password"
    ]
   },
   "4": {
@@ -43,62 +54,80 @@
     "accounts.saml.login builds a POST-binding AuthnRequest and the SP metadata",
     "accounts.saml.response verifies a signed assertion against the IdP certificate and maps attributes",
     "accounts.saml.response accepts a Response-level signature (SHA-1 and SHA-256) and rejects tampering or wrong keys",
-    "accounts.saml.response enforces audience, recipient, time window, status, issuer and request binding"
+    "accounts.saml.response enforces audience, recipient, time window, status, issuer and request binding",
+    "accounts.routes.saml accepts a signed response from the identity provider and refuses a tampered or replayed one"
    ]
   },
   "7": {
    "title": "OpenID Connect login",
    "tests": [
     "accounts.oidc.flow runs discovery, PKCE authorization code exchange and id_token verification",
-    "accounts.oidc.idToken rejects wrong issuer, audience, nonce, expiry and unknown signing keys"
+    "accounts.oidc.idToken rejects wrong issuer, audience, nonce, expiry and unknown signing keys",
+    "accounts.routes.oidc signs a person in through the identity provider and creates their account and membership"
    ]
   },
   "8": {
    "title": "Team invitation links",
    "tests": [
-    "organisations: owner invites by mail, invitee joins, roles and membership are enforced"
+    "organisations: owner invites by mail, invitee joins, roles and membership are enforced",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ]
   },
   "9": {
    "title": "Expiring invitations",
    "tests": [
-    "accounts.tokens.invitations expire after the policy days, can be revoked and create accounts on acceptance"
+    "accounts.tokens.invitations expire after the policy days, can be revoked and create accounts on acceptance",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ]
   },
   "10": {
    "title": "Organization switching",
    "tests": [
-    "accounts.sessions.switchOrg re-issues the token with the new organisation claim for members only"
+    "accounts.sessions.switchOrg re-issues the token with the new organisation claim for members only",
+    "accounts.routes.switchOrg re-issues the token for another organisation and refuses one the person is not in"
    ]
   },
   "11": {
    "title": "Custom organization roles",
    "tests": [
-    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies"
+    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies",
+    "accounts.routes.roles custom roles, project grants and the permission check"
    ]
   },
   "12": {
    "title": "Project-specific permissions",
    "tests": [
-    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies"
+    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies",
+    "accounts.routes.roles custom roles, project grants and the permission check"
    ]
   },
   "14": {
    "title": "Temporary contractor access",
    "tests": [
-    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ]
   },
   "15": {
    "title": "Customer guest accounts",
    "tests": [
-    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ]
   },
   "16": {
    "title": "Read-only auditor accounts",
    "tests": [
-    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ]
   },
   "17": {
@@ -136,13 +165,15 @@
   "22": {
    "title": "Trusted device management",
    "tests": [
-    "accounts.sessions.trustedDevices skip MFA until they expire or are revoked, taking their sessions with them"
+    "accounts.sessions.trustedDevices skip MFA until they expire or are revoked, taking their sessions with them",
+    "accounts.routes.trustedDevices a trusted device stands in for the second factor until it is revoked"
    ]
   },
   "24": {
    "title": "Account deletion requests",
    "tests": [
-    "accounts.users.deletion waits for the cooling-off period, can be cancelled, then anonymises"
+    "accounts.users.deletion waits for the cooling-off period, can be cancelled, then anonymises",
+    "accounts.routes.deletion waits for the cooling-off period, can be cancelled, and then anonymises the account"
    ]
   },
   "26": {
@@ -160,43 +191,50 @@
   "29": {
    "title": "Notification preference profiles",
    "tests": [
-    "accounts.users.notificationProfiles resolve presets and overrides; security alerts stay on"
+    "accounts.users.notificationProfiles resolve presets and overrides; security alerts stay on",
+    "accounts.routes.identity is decided by an administrator; expiry reminders go out once and respect the notification profile"
    ]
   },
   "30": {
    "title": "Delegated organization administration",
    "tests": [
-    "accounts.orgs.delegatedAdmin scopes expire and only owners/admins can delegate"
+    "accounts.orgs.delegatedAdmin scopes expire and only owners/admins can delegate",
+    "accounts.routes.delegation lets a member administer only the delegated scope until it is revoked"
    ]
   },
   "31": {
    "title": "Organization domain verification",
    "tests": [
-    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on"
+    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on",
+    "accounts.routes.domains verify by DNS TXT record and then restrict invitations; branding is validated"
    ]
   },
   "32": {
    "title": "Domain-based invitation restrictions",
    "tests": [
-    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on"
+    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on",
+    "accounts.routes.domains verify by DNS TXT record and then restrict invitations; branding is validated"
    ]
   },
   "33": {
    "title": "Automated employee provisioning",
    "tests": [
-    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates"
+    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates",
+    "accounts.routes.scim creates, lists, patches and deactivates members with a scim token, only when the policy allows"
    ]
   },
   "34": {
    "title": "Automated employee deprovisioning",
    "tests": [
-    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates"
+    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates",
+    "accounts.routes.scim creates, lists, patches and deactivates members with a scim token, only when the policy allows"
    ]
   },
   "36": {
    "title": "API token expiration",
    "tests": [
-    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history"
+    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history",
+    "accounts.routes.apiTokens scopes, expiry, rotation, revocation and usage history over HTTP"
    ]
   },
   "37": {
@@ -209,67 +247,78 @@
   "38": {
    "title": "API token usage history",
    "tests": [
-    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history"
+    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history",
+    "accounts.routes.apiTokens scopes, expiry, rotation, revocation and usage history over HTTP"
    ]
   },
   "39": {
    "title": "Organization ownership transfer",
    "tests": [
-    "accounts.orgs.ownershipTransfer requires acceptance with the token before expiry"
+    "accounts.orgs.ownershipTransfer requires acceptance with the token before expiry",
+    "accounts.routes.ownershipTransfer needs the named new owner to accept with the mailed code"
    ]
   },
   "40": {
    "title": "Inactive account suspension",
    "tests": [
-    "accounts.users.inactiveSuspension suspends idle accounts and recovery reactivates them"
+    "accounts.users.inactiveSuspension suspends idle accounts and recovery reactivates them",
+    "accounts.routes.unconfigured single sign-on answers \"not configured\", and housekeeping runs by itself on a timer"
    ]
   },
   "41": {
    "title": "User access reviews",
    "tests": [
-    "accounts.records.accessReview snapshots members, applies keep/reduce/remove and journals the changes"
+    "accounts.records.accessReview snapshots members, applies keep/reduce/remove and journals the changes",
+    "accounts.routes.accessReview snapshots members and applies keep, reduce and remove"
    ]
   },
   "43": {
    "title": "Terms acceptance tracking",
    "tests": [
-    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal"
+    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal",
+    "accounts.routes.consents record acceptance and withdrawal of each published version"
    ]
   },
   "44": {
    "title": "Privacy consent history",
    "tests": [
-    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal"
+    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal",
+    "accounts.routes.consents record acceptance and withdrawal of each published version"
    ]
   },
   "45": {
    "title": "Installer identity verification",
    "tests": [
-    "accounts.records.identity verification records are decided by someone else and feed the accreditation profile"
+    "accounts.records.identity verification records are decided by someone else and feed the accreditation profile",
+    "accounts.routes.identity is decided by an administrator; expiry reminders go out once and respect the notification profile"
    ]
   },
   "47": {
    "title": "Accreditation expiry reminders",
    "tests": [
-    "accounts.records.expiryReminders fire once per horizon and once more after expiry"
+    "accounts.records.expiryReminders fire once per horizon and once more after expiry",
+    "accounts.routes.identity is decided by an administrator; expiry reminders go out once and respect the notification profile"
    ]
   },
   "48": {
    "title": "Organization branding settings",
    "tests": [
-    "accounts.orgs.branding validates colours and logo size; directory searches members"
+    "accounts.orgs.branding validates colours and logo size; directory searches members",
+    "accounts.routes.domains verify by DNS TXT record and then restrict invitations; branding is validated"
    ]
   },
   "49": {
    "title": "Team membership directory",
    "tests": [
-    "accounts.orgs.branding validates colours and logo size; directory searches members"
+    "accounts.orgs.branding validates colours and logo size; directory searches members",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ]
   },
   "50": {
    "title": "Emergency administrator recovery",
    "tests": [
-    "accounts.sessions.breakGlass single-use emergency key creates an audited short-lived admin session and alerts owners"
+    "accounts.sessions.breakGlass single-use emergency key creates an audited short-lived admin session and alerts owners",
+    "accounts.routes.breakGlass an emergency key works once, opens a short administrator session and is audited"
    ]
   },
   "51": {
@@ -2274,37 +2323,44 @@
    "title": "Tenant isolation verification",
    "tests": [
     "governance.tenancy.verifyIsolation reports leaked records",
-    "governance.tenancy.scopedStore stamps records and refuses cross-tenant reads"
+    "governance.tenancy.scopedStore stamps records and refuses cross-tenant reads",
+    "governance.routes.tenancy each organisation reaches only its own records and the isolation check finds a misplaced one"
    ]
   },
   "852": {
    "title": "Central authorization policies",
    "tests": [
-    "governance.policy.authorize evaluates attributes with deny-overrides and default deny"
+    "governance.policy.authorize evaluates attributes with deny-overrides and default deny",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ]
   },
   "853": {
    "title": "Object-level authorization checks",
    "tests": [
-    "governance.policy.middleware performs object-level checks through the load hook"
+    "governance.policy.middleware performs object-level checks through the load hook",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ]
   },
   "854": {
    "title": "Attribute-based access policies",
    "tests": [
-    "governance.policy.authorize evaluates attributes with deny-overrides and default deny"
+    "governance.policy.authorize evaluates attributes with deny-overrides and default deny",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ]
   },
   "855": {
    "title": "Privileged action reauthentication",
    "tests": [
-    "governance.stepup.requireRecentAuth accepts fresh auth_time or a reauth token"
+    "governance.stepup.requireRecentAuth accepts fresh auth_time or a reauth token",
+    "governance.routes.approvals a privileged change needs a second administrator and a fresh password check, and old audit entries are pruned without breaking the chain",
+    "governance.routes.server in the running server a password re-check from the accounts area unlocks sensitive governance actions"
    ]
   },
   "856": {
    "title": "Administrator action approval",
    "tests": [
-    "governance.approvals.twoPerson requires a second administrator before execution"
+    "governance.approvals.twoPerson requires a second administrator before execution",
+    "governance.routes.approvals a privileged change needs a second administrator and a fresh password check, and old audit entries are pruned without breaking the chain"
    ]
   },
   "857": {
@@ -2323,13 +2379,15 @@
   "859": {
    "title": "Audit retention configuration",
    "tests": [
-    "governance.audit.retention prunes old entries and keeps a verifiable anchor"
+    "governance.audit.retention prunes old entries and keeps a verifiable anchor",
+    "governance.routes.approvals a privileged change needs a second administrator and a fresh password check, and old audit entries are pruned without breaking the chain"
    ]
   },
   "860": {
    "title": "Audit log external forwarding",
    "tests": [
-    "governance.audit.forwarding ships batches to an HTTP receiver with retry"
+    "governance.audit.forwarding ships batches to an HTTP receiver with retry",
+    "governance.routes.forwarding audit entries go to an approved outside receiver with its token, and never to a private or disallowed address"
    ]
   },
   "861": {
@@ -2341,7 +2399,8 @@
   "862": {
    "title": "Sensitive field masking",
    "tests": [
-    "governance.sensitive.masking keeps values recognisable and the middleware spares privileged roles"
+    "governance.sensitive.masking keeps values recognisable and the middleware spares privileged roles",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ]
   },
   "863": {
@@ -2373,19 +2432,22 @@
   "867": {
    "title": "Consent withdrawal handling",
    "tests": [
-    "governance.dsar.consentWithdrawal propagates to handlers and stored consent flags"
+    "governance.dsar.consentWithdrawal propagates to handlers and stored consent flags",
+    "governance.routes.consent saying no takes effect at once, is remembered for anything that contacts people, and can be given again"
    ]
   },
   "868": {
    "title": "Data residency controls",
    "tests": [
-    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers"
+    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ]
   },
   "869": {
    "title": "Cross-border transfer records",
    "tests": [
-    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers"
+    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ]
   },
   "870": {
@@ -2398,13 +2460,15 @@
   "871": {
    "title": "Subprocessor register management",
    "tests": [
-    "governance.residency.inventory flags activities needing a PIA and subprocessors due for review"
+    "governance.residency.inventory flags activities needing a PIA and subprocessors due for review",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ]
   },
   "872": {
    "title": "Privacy impact assessments",
    "tests": [
-    "governance.residency.pia scores risks and needs an independent approver"
+    "governance.residency.pia scores risks and needs an independent approver",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ]
   },
   "873": {
@@ -2424,20 +2488,23 @@
   "875": {
    "title": "Security incident evidence storage",
    "tests": [
-    "governance.breach.evidence is content-addressed with custody and tamper verification"
+    "governance.breach.evidence is content-addressed with custody and tamper verification",
+    "governance.routes.evidence the real file type is read from the bytes, unsafe archives are refused, and custody is recorded"
    ]
   },
   "876": {
    "title": "Encryption key rotation",
    "tests": [
     "governance.keyring.rotation keeps old envelopes readable and re-encryption moves them",
-    "governance.keyring.envelope encrypts with wrapped data keys and detects tampering"
+    "governance.keyring.envelope encrypts with wrapped data keys and detects tampering",
+    "governance.routes.keys evidence is stored encrypted, stays readable across data key and master key rotation, and a wrong key is refused"
    ]
   },
   "878": {
    "title": "Secret access auditing",
    "tests": [
-    "governance.secrets.vault audits every access and enforces who may read"
+    "governance.secrets.vault audits every access and enforces who may read",
+    "governance.routes.keys evidence is stored encrypted, stays readable across data key and master key rotation, and a wrong key is refused"
    ]
   },
   "879": {
@@ -2450,56 +2517,65 @@
   "880": {
    "title": "Session fixation protection",
    "tests": [
-    "governance.web.sessionFixation rotates the session id on login"
+    "governance.web.sessionFixation rotates the session id on login",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ]
   },
   "881": {
    "title": "CSRF protection controls",
    "tests": [
-    "governance.web.csrf double-submit requires a signed cookie echoed in the header"
+    "governance.web.csrf double-submit requires a signed cookie echoed in the header",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ]
   },
   "882": {
    "title": "Nonce-based content security policies",
    "tests": [
-    "governance.web.cspNonce issues a fresh nonce per response and stamps inline tags"
+    "governance.web.cspNonce issues a fresh nonce per response and stamps inline tags",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ]
   },
   "883": {
    "title": "Trusted HTML rendering policies",
    "tests": [
-    "governance.web.trustedHtml policies sanitise and the renderer refuses raw strings"
+    "governance.web.trustedHtml policies sanitise and the renderer refuses raw strings",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ]
   },
   "884": {
    "title": "Server-side request destination controls",
    "tests": [
-    "governance.web.ssrf allowlist blocks private addresses, schemes and rebinding"
+    "governance.web.ssrf allowlist blocks private addresses, schemes and rebinding",
+    "governance.routes.forwarding audit entries go to an approved outside receiver with its token, and never to a private or disallowed address"
    ]
   },
   "885": {
    "title": "File upload type verification",
    "tests": [
     "governance.uploads.magicBytes verifies the real type against name, declaration and allowlist",
-    "governance.uploads.middleware rejects mismatched uploads with 415"
+    "governance.uploads.middleware rejects mismatched uploads with 415",
+    "governance.routes.evidence the real file type is read from the bytes, unsafe archives are refused, and custody is recorded"
    ]
   },
   "886": {
    "title": "Archive extraction safety checks",
    "tests": [
-    "governance.uploads.zipSafety parses the central directory and flags bombs, traversal and symlinks"
+    "governance.uploads.zipSafety parses the central directory and flags bombs, traversal and symlinks",
+    "governance.routes.evidence the real file type is read from the bytes, unsafe archives are refused, and custody is recorded"
    ]
   },
   "887": {
    "title": "Dependency vulnerability triage",
    "tests": [
-    "governance.vulnerabilities.triage records advisories, matches the SBOM by semver and tracks SLAs"
+    "governance.vulnerabilities.triage records advisories, matches the SBOM by semver and tracks SLAs",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ]
   },
   "888": {
    "title": "Dependency license policies",
    "tests": [
-    "governance.sbom.licensePolicy flags denied and unknown licences with SPDX expressions"
+    "governance.sbom.licensePolicy flags denied and unknown licences with SPDX expressions",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ]
   },
   "889": {
@@ -2512,13 +2588,15 @@
   "890": {
    "title": "Signed release artifacts",
    "tests": [
-    "governance.release.ed25519 signs artifacts and verification fails on any change"
+    "governance.release.ed25519 signs artifacts and verification fails on any change",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ]
   },
   "891": {
    "title": "Build provenance verification",
    "tests": [
-    "governance.release.provenance produces a signed in-toto statement that verifies against expectations"
+    "governance.release.provenance produces a signed in-toto statement that verifies against expectations",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ]
   },
   "892": {
@@ -2545,7 +2623,8 @@
   "895": {
    "title": "Access certification evidence",
    "tests": [
-    "governance.accessCertification.campaign seals reviewer decisions into hashed evidence"
+    "governance.accessCertification.campaign seals reviewer decisions into hashed evidence",
+    "governance.routes.accessCertification a named reviewer keeps or revokes each access, revocations are applied, and the result is sealed"
    ]
   },
   "896": {
@@ -2646,13 +2725,15 @@
   "913": {
    "title": "Duplicate record detection",
    "tests": [
-    "reliability.integrity.duplicates: normalised duplicate groups in memory and through generated SQL"
+    "reliability.integrity.duplicates: normalised duplicate groups in memory and through generated SQL",
+    "reliability.routes.duplicates are found in the business records, queued once, reviewed, and closed only when really gone"
    ]
   },
   "914": {
    "title": "Data repair review queues",
    "tests": [
-    "reliability.integrity.repairQueue: findings are deduplicated, reviewed, applied only when approved, and persisted"
+    "reliability.integrity.repairQueue: findings are deduplicated, reviewed, applied only when approved, and persisted",
+    "reliability.routes.duplicates are found in the business records, queued once, reviewed, and closed only when really gone"
    ]
   },
   "916": {
@@ -2670,32 +2751,45 @@
   "918": {
    "title": "Graceful server shutdown",
    "tests": [
-    "reliability.lifecycle.gracefulShutdown: in-flight requests finish, new ones get 503, hooks run in reverse, server closes"
+    "reliability.lifecycle.gracefulShutdown: in-flight requests finish, new ones get 503, hooks run in reverse, server closes",
+    "reliability.routes.gracefulShutdown lets the request in flight finish, refuses new ones while draining, then stops",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ]
   },
   "919": {
    "title": "Readiness probe endpoints",
    "tests": [
-    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up",
+    "reliability.routes.probes liveness and readiness answer anyone without detail; the dependency summary needs an administrator",
+    "reliability.routes.probes readiness fails while a critical dependency is down and recovers with it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ]
   },
   "920": {
    "title": "Liveness probe endpoints",
    "tests": [
-    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up",
+    "reliability.routes.probes liveness and readiness answer anyone without detail; the dependency summary needs an administrator",
+    "reliability.routes.probes readiness fails while a critical dependency is down and recovers with it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ]
   },
   "921": {
    "title": "Dependency health summaries",
    "tests": [
-    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up",
+    "reliability.routes.probes liveness and readiness answer anyone without detail; the dependency summary needs an administrator",
+    "reliability.routes.probes readiness fails while a critical dependency is down and recovers with it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ]
   },
   "923": {
    "title": "Distributed request tracing",
    "tests": [
     "reliability.tracing.traceparent: W3C headers are validated, generated and propagated with correlation ids",
-    "reliability.tracing.structuredLogs: JSON lines carry trace ids from the async context and redact secrets"
+    "reliability.tracing.structuredLogs: JSON lines carry trace ids from the async context and redact secrets",
+    "reliability.routes.tracing continues a caller\\'s trace, starts one when there is none, and files errors under it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ]
   },
   "924": {
@@ -2740,7 +2834,9 @@
   "930": {
    "title": "Automated backup scheduling",
    "tests": [
-    "reliability.backups.scheduler: backups run on the policy interval, alternate full/incremental, and prune beyond retention"
+    "reliability.backups.scheduler: backups run on the policy interval, alternate full/incremental, and prune beyond retention",
+    "reliability.routes.backupTimer takes a backup by itself when one is due, not on every restart, and only with a key",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ]
   },
   "931": {
@@ -2852,52 +2948,16 @@
  },
  "limits": [
   {
-   "n": 3,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
    "n": 6,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+   "reason": "Connected and tested against a local stand-in identity provider only; it has not been run against a real one because none is configured."
   },
   {
    "n": 7,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 10,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 11,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 12,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 14,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 15,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 16,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+   "reason": "Connected and tested against a local stand-in identity provider only; it has not been run against a real one because none is configured."
   },
   {
    "n": 20,
    "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
-   "n": 22,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 24,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
   },
   {
    "n": 26,
@@ -2906,78 +2966,6 @@
   {
    "n": 27,
    "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
-   "n": 29,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 30,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 31,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 32,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 33,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 34,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 36,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 38,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 39,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 40,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 41,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 43,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 44,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 45,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 47,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 48,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 49,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 50,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
   },
   {
    "n": 301,
@@ -3032,44 +3020,8 @@
    "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
   },
   {
-   "n": 851,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 852,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 853,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 854,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 855,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 856,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
    "n": 857,
    "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
-   "n": 859,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 860,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 862,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
   },
   {
    "n": 865,
@@ -3080,84 +3032,12 @@
    "reason": "Built and tested, but deliberately not offered over the network yet: deleting personal records needs a person to approve it first."
   },
   {
-   "n": 867,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 868,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 869,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 871,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 872,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 875,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 876,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 878,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 880,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 881,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 882,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 883,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 884,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 885,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 886,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 887,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 888,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
    "n": 890,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+   "reason": "Signing, verification and the release check are connected and tested, but this copy is unsigned until the owner makes a signing key (npm run release:keygen) and signs a release."
   },
   {
    "n": 891,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 895,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
+   "reason": "Signing, verification and the release check are connected and tested, but this copy is unsigned until the owner makes a signing key (npm run release:keygen) and signs a release."
   },
   {
    "n": 897,
@@ -3196,40 +3076,8 @@
    "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
   },
   {
-   "n": 913,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 914,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 918,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 919,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 920,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 921,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
-   "n": 923,
-   "reason": "Built and tested as server code, but not yet connected to a route in the running server."
-  },
-  {
    "n": 925,
    "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
-   "n": 930,
-   "reason": "Built and tested, but the timer is not started by the running server: backups are taken on request, and only once a backup key is set."
   },
   {
    "n": 934,

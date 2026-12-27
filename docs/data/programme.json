@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-14T13:32:07.123Z",
+ "generatedAt": "2026-12-27T20:47:38.268Z",
  "total": 1000,
  "counts": {
-  "live": 609,
-  "built": 96,
+  "live": 671,
+  "built": 34,
   "spec": 77,
   "policy": 58,
   "register": 160
@@ -119,7 +119,12 @@
    "team": "review",
    "status": "live",
    "features": [
-    "accounts.tokens.emailVerification hands a message to the sender and burns the token once"
+    "accounts.tokens.emailVerification hands a message to the sender and burns the token once",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ],
    "registers": [],
    "policies": [],
@@ -134,7 +139,12 @@
    "status": "live",
    "features": [
     "password reset: always 202, the link goes to mail only, and old sessions die",
-    "accounts.tokens.passwordReset does not leak existence, expires and supersedes older tokens"
+    "accounts.tokens.passwordReset does not leak existence, expires and supersedes older tokens",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ],
    "registers": [],
    "policies": [],
@@ -146,18 +156,19 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
     "accounts.passkeys.register accepts none and packed self-attestation for ES256 and RS256 keys",
     "accounts.passkeys.register rejects wrong challenge, RP hash, origin, missing presence, bad self-attestation and expired challenges",
-    "accounts.passkeys.assert verifies ES256 and RS256 signatures and detects stale counters"
+    "accounts.passkeys.assert verifies ES256 and RS256 signatures and detects stale counters",
+    "accounts.routes.passkeys register on a signed-in account, sign in with the passkey, refuse a replay, remove with the password"
    ],
    "registers": [],
    "policies": [
     "auth.mfaRequired",
     "auth.passkeys"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 4,
@@ -206,11 +217,12 @@
     "accounts.saml.login builds a POST-binding AuthnRequest and the SP metadata",
     "accounts.saml.response verifies a signed assertion against the IdP certificate and maps attributes",
     "accounts.saml.response accepts a Response-level signature (SHA-1 and SHA-256) and rejects tampering or wrong keys",
-    "accounts.saml.response enforces audience, recipient, time window, status, issuer and request binding"
+    "accounts.saml.response enforces audience, recipient, time window, status, issuer and request binding",
+    "accounts.routes.saml accepts a signed response from the identity provider and refuses a tampered or replayed one"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": "Connected and tested against a local stand-in identity provider only; it has not been run against a real one because none is configured."
   },
   {
    "n": 7,
@@ -221,11 +233,12 @@
    "status": "built",
    "features": [
     "accounts.oidc.flow runs discovery, PKCE authorization code exchange and id_token verification",
-    "accounts.oidc.idToken rejects wrong issuer, audience, nonce, expiry and unknown signing keys"
+    "accounts.oidc.idToken rejects wrong issuer, audience, nonce, expiry and unknown signing keys",
+    "accounts.routes.oidc signs a person in through the identity provider and creates their account and membership"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": "Connected and tested against a local stand-in identity provider only; it has not been run against a real one because none is configured."
   },
   {
    "n": 8,
@@ -235,7 +248,12 @@
    "team": "review",
    "status": "live",
    "features": [
-    "organisations: owner invites by mail, invitee joins, roles and membership are enforced"
+    "organisations: owner invites by mail, invitee joins, roles and membership are enforced",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ],
    "registers": [],
    "policies": [
@@ -251,7 +269,12 @@
    "team": "review",
    "status": "live",
    "features": [
-    "accounts.tokens.invitations expire after the policy days, can be revoked and create accounts on acceptance"
+    "accounts.tokens.invitations expire after the policy days, can be revoked and create accounts on acceptance",
+    "mail.smtp delivers a message with the right envelope, headers and body, signing in first",
+    "mail.smtp refuses header injection, bad addresses, a wrong password and an unknown recipient, naming the stage",
+    "mail.smtp upgrades with STARTTLS, speaks TLS from the first byte, and never sends a password unencrypted when told to require encryption",
+    "mail.templates carry the code but no link, never dump unknown fields, and nothing is configured without a server and a sender",
+    "mail.accounts a password reset really arrives by mail and its code works; a mail server that is down does not break sign-up"
    ],
    "registers": [],
    "policies": [
@@ -265,13 +288,14 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.sessions.switchOrg re-issues the token with the new organisation claim for members only"
+    "accounts.sessions.switchOrg re-issues the token with the new organisation claim for members only",
+    "accounts.routes.switchOrg re-issues the token for another organisation and refuses one the person is not in"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 11,
@@ -279,13 +303,14 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies"
+    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies",
+    "accounts.routes.roles custom roles, project grants and the permission check"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 12,
@@ -293,13 +318,14 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies"
+    "accounts.orgs.roles custom roles, project grants and the matrix evaluator with explicit denies",
+    "accounts.routes.roles custom roles, project grants and the permission check"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 13,
@@ -319,15 +345,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ],
    "registers": [
     "contractor_access"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 15,
@@ -335,15 +362,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ],
    "registers": [
     "contractor_access"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 16,
@@ -351,15 +379,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only"
+    "accounts.users.temporary contractor, guest and auditor accounts expire and auditors are read-only",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ],
    "registers": [
     "contractor_access"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 17,
@@ -453,15 +482,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.sessions.trustedDevices skip MFA until they expire or are revoked, taking their sessions with them"
+    "accounts.sessions.trustedDevices skip MFA until they expire or are revoked, taking their sessions with them",
+    "accounts.routes.trustedDevices a trusted device stands in for the second factor until it is revoked"
    ],
    "registers": [
     "trusted_devices"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 23,
@@ -483,15 +513,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.deletion waits for the cooling-off period, can be cancelled, then anonymises"
+    "accounts.users.deletion waits for the cooling-off period, can be cancelled, then anonymises",
+    "accounts.routes.deletion waits for the cooling-off period, can be cancelled, and then anonymises the account"
    ],
    "registers": [
     "data_requests"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 25,
@@ -561,13 +592,14 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.notificationProfiles resolve presets and overrides; security alerts stay on"
+    "accounts.users.notificationProfiles resolve presets and overrides; security alerts stay on",
+    "accounts.routes.identity is decided by an administrator; expiry reminders go out once and respect the notification profile"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 30,
@@ -575,13 +607,14 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.delegatedAdmin scopes expire and only owners/admins can delegate"
+    "accounts.orgs.delegatedAdmin scopes expire and only owners/admins can delegate",
+    "accounts.routes.delegation lets a member administer only the delegated scope until it is revoked"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 31,
@@ -589,15 +622,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on"
+    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on",
+    "accounts.routes.domains verify by DNS TXT record and then restrict invitations; branding is validated"
    ],
    "registers": [],
    "policies": [
     "auth.inviteDomainsOnly"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 32,
@@ -605,15 +639,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on"
+    "accounts.orgs.domains verify through DNS TXT and gate invitations when the policy is on",
+    "accounts.routes.domains verify by DNS TXT record and then restrict invitations; branding is validated"
    ],
    "registers": [],
    "policies": [
     "auth.inviteDomainsOnly"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 33,
@@ -621,15 +656,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates"
+    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates",
+    "accounts.routes.scim creates, lists, patches and deactivates members with a scim token, only when the policy allows"
    ],
    "registers": [],
    "policies": [
     "org.autoProvision"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 34,
@@ -637,15 +673,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates"
+    "accounts.provisioning.scim creates, lists with filters, patches active=false to deprovision and reactivates",
+    "accounts.routes.scim creates, lists, patches and deactivates members with a scim token, only when the policy allows"
    ],
    "registers": [],
    "policies": [
     "org.autoProvision"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 35,
@@ -667,9 +704,10 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history"
+    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history",
+    "accounts.routes.apiTokens scopes, expiry, rotation, revocation and usage history over HTTP"
    ],
    "registers": [
     "service_accounts"
@@ -677,7 +715,7 @@
    "policies": [
     "auth.tokenExpiryDays"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 37,
@@ -702,15 +740,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history"
+    "accounts.apiTokens scopes, expiry, rotation, revocation and usage history",
+    "accounts.routes.apiTokens scopes, expiry, rotation, revocation and usage history over HTTP"
    ],
    "registers": [
     "service_accounts"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 39,
@@ -718,13 +757,14 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.ownershipTransfer requires acceptance with the token before expiry"
+    "accounts.orgs.ownershipTransfer requires acceptance with the token before expiry",
+    "accounts.routes.ownershipTransfer needs the named new owner to accept with the mailed code"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 40,
@@ -732,15 +772,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.inactiveSuspension suspends idle accounts and recovery reactivates them"
+    "accounts.users.inactiveSuspension suspends idle accounts and recovery reactivates them",
+    "accounts.routes.unconfigured single sign-on answers \"not configured\", and housekeeping runs by itself on a timer"
    ],
    "registers": [],
    "policies": [
     "auth.inactiveSuspendDays"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 41,
@@ -748,15 +789,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.records.accessReview snapshots members, applies keep/reduce/remove and journals the changes"
+    "accounts.records.accessReview snapshots members, applies keep/reduce/remove and journals the changes",
+    "accounts.routes.accessReview snapshots members and applies keep, reduce and remove"
    ],
    "registers": [
     "access_reviews"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 42,
@@ -778,15 +820,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal"
+    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal",
+    "accounts.routes.consents record acceptance and withdrawal of each published version"
    ],
    "registers": [
     "consents"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 44,
@@ -794,15 +837,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal"
+    "accounts.records.consents track terms and privacy versions with an append-only history and withdrawal",
+    "accounts.routes.consents record acceptance and withdrawal of each published version"
    ],
    "registers": [
     "consents"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 45,
@@ -810,15 +854,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.records.identity verification records are decided by someone else and feed the accreditation profile"
+    "accounts.records.identity verification records are decided by someone else and feed the accreditation profile",
+    "accounts.routes.identity is decided by an administrator; expiry reminders go out once and respect the notification profile"
    ],
    "registers": [
     "accreditations"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 46,
@@ -840,15 +885,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.records.expiryReminders fire once per horizon and once more after expiry"
+    "accounts.records.expiryReminders fire once per horizon and once more after expiry",
+    "accounts.routes.identity is decided by an administrator; expiry reminders go out once and respect the notification profile"
    ],
    "registers": [
     "accreditations"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 48,
@@ -856,13 +902,14 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.branding validates colours and logo size; directory searches members"
+    "accounts.orgs.branding validates colours and logo size; directory searches members",
+    "accounts.routes.domains verify by DNS TXT record and then restrict invitations; branding is validated"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 49,
@@ -870,15 +917,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.orgs.branding validates colours and logo size; directory searches members"
+    "accounts.orgs.branding validates colours and logo size; directory searches members",
+    "accounts.routes.temporary contractor, guest and auditor accounts need an expiry, and an auditor cannot change anything"
    ],
    "registers": [
     "team_directory"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 50,
@@ -886,15 +934,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.sessions.breakGlass single-use emergency key creates an audited short-lived admin session and alerts owners"
+    "accounts.sessions.breakGlass single-use emergency key creates an audited short-lived admin session and alerts owners",
+    "accounts.routes.breakGlass an emergency key works once, opens a short administrator session and is audited"
    ],
    "registers": [],
    "policies": [
     "auth.recoveryCodes"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 51,
@@ -12667,14 +12716,15 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
     "governance.tenancy.verifyIsolation reports leaked records",
-    "governance.tenancy.scopedStore stamps records and refuses cross-tenant reads"
+    "governance.tenancy.scopedStore stamps records and refuses cross-tenant reads",
+    "governance.routes.tenancy each organisation reaches only its own records and the isolation check finds a misplaced one"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 852,
@@ -12682,13 +12732,14 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.policy.authorize evaluates attributes with deny-overrides and default deny"
+    "governance.policy.authorize evaluates attributes with deny-overrides and default deny",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 853,
@@ -12696,13 +12747,14 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.policy.middleware performs object-level checks through the load hook"
+    "governance.policy.middleware performs object-level checks through the load hook",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 854,
@@ -12710,13 +12762,14 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.policy.authorize evaluates attributes with deny-overrides and default deny"
+    "governance.policy.authorize evaluates attributes with deny-overrides and default deny",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 855,
@@ -12724,15 +12777,17 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.stepup.requireRecentAuth accepts fresh auth_time or a reauth token"
+    "governance.stepup.requireRecentAuth accepts fresh auth_time or a reauth token",
+    "governance.routes.approvals a privileged change needs a second administrator and a fresh password check, and old audit entries are pruned without breaking the chain",
+    "governance.routes.server in the running server a password re-check from the accounts area unlocks sensitive governance actions"
    ],
    "registers": [],
    "policies": [
     "auth.reauthForPrivileged"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 856,
@@ -12740,15 +12795,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.approvals.twoPerson requires a second administrator before execution"
+    "governance.approvals.twoPerson requires a second administrator before execution",
+    "governance.routes.approvals a privileged change needs a second administrator and a fresh password check, and old audit entries are pruned without breaking the chain"
    ],
    "registers": [],
    "policies": [
     "auth.reauthForPrivileged"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 857,
@@ -12787,15 +12843,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.audit.retention prunes old entries and keeps a verifiable anchor"
+    "governance.audit.retention prunes old entries and keeps a verifiable anchor",
+    "governance.routes.approvals a privileged change needs a second administrator and a fresh password check, and old audit entries are pruned without breaking the chain"
    ],
    "registers": [],
    "policies": [
     "security.auditRetentionDays"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 860,
@@ -12803,15 +12860,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.audit.forwarding ships batches to an HTTP receiver with retry"
+    "governance.audit.forwarding ships batches to an HTTP receiver with retry",
+    "governance.routes.forwarding audit entries go to an approved outside receiver with its token, and never to a private or disallowed address"
    ],
    "registers": [],
    "policies": [
     "security.auditForwardUrl"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 861,
@@ -12835,15 +12893,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.sensitive.masking keeps values recognisable and the middleware spares privileged roles"
+    "governance.sensitive.masking keeps values recognisable and the middleware spares privileged roles",
+    "governance.routes.authz one policy engine decides object by object: your own request, staff with masking, and rules added later"
    ],
    "registers": [
     "sensitive_fields"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 863,
@@ -12917,15 +12976,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.dsar.consentWithdrawal propagates to handlers and stored consent flags"
+    "governance.dsar.consentWithdrawal propagates to handlers and stored consent flags",
+    "governance.routes.consent saying no takes effect at once, is remembered for anything that contacts people, and can be given again"
    ],
    "registers": [
     "data_requests"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 868,
@@ -12933,9 +12993,10 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers"
+    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ],
    "registers": [
     "transfers"
@@ -12943,7 +13004,7 @@
    "policies": [
     "security.dataRegion"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 869,
@@ -12951,15 +13012,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers"
+    "governance.residency.enforce refuses offshore writes without an approved transfer and logs transfers",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ],
    "registers": [
     "transfers"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 870,
@@ -12984,15 +13046,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.residency.inventory flags activities needing a PIA and subprocessors due for review"
+    "governance.residency.inventory flags activities needing a PIA and subprocessors due for review",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ],
    "registers": [
     "subprocessors"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 872,
@@ -13000,15 +13063,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.residency.pia scores risks and needs an independent approver"
+    "governance.residency.pia scores risks and needs an independent approver",
+    "governance.routes.residency data leaves the home region only under an approved transfer; subprocessors, processing and impact assessments are kept"
    ],
    "registers": [
     "pias"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 873,
@@ -13052,15 +13116,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.breach.evidence is content-addressed with custody and tamper verification"
+    "governance.breach.evidence is content-addressed with custody and tamper verification",
+    "governance.routes.evidence the real file type is read from the bytes, unsafe archives are refused, and custody is recorded"
    ],
    "registers": [
     "breaches"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 876,
@@ -13068,10 +13133,11 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
     "governance.keyring.rotation keeps old envelopes readable and re-encryption moves them",
-    "governance.keyring.envelope encrypts with wrapped data keys and detects tampering"
+    "governance.keyring.envelope encrypts with wrapped data keys and detects tampering",
+    "governance.routes.keys evidence is stored encrypted, stays readable across data key and master key rotation, and a wrong key is refused"
    ],
    "registers": [
     "keys"
@@ -13079,7 +13145,7 @@
    "policies": [
     "security.keyRotationDays"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 877,
@@ -13104,13 +13170,14 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.secrets.vault audits every access and enforces who may read"
+    "governance.secrets.vault audits every access and enforces who may read",
+    "governance.routes.keys evidence is stored encrypted, stays readable across data key and master key rotation, and a wrong key is refused"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 879,
@@ -13133,13 +13200,14 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.web.sessionFixation rotates the session id on login"
+    "governance.web.sessionFixation rotates the session id on login",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 881,
@@ -13147,15 +13215,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.web.csrf double-submit requires a signed cookie echoed in the header"
+    "governance.web.csrf double-submit requires a signed cookie echoed in the header",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ],
    "registers": [],
    "policies": [
     "security.csrf"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 882,
@@ -13163,15 +13232,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.web.cspNonce issues a fresh nonce per response and stamps inline tags"
+    "governance.web.cspNonce issues a fresh nonce per response and stamps inline tags",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ],
    "registers": [],
    "policies": [
     "security.cspNonce"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 883,
@@ -13179,15 +13249,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.web.trustedHtml policies sanitise and the renderer refuses raw strings"
+    "governance.web.trustedHtml policies sanitise and the renderer refuses raw strings",
+    "governance.routes.web a cookie session gets a new id at sign-in, changes need the CSRF token, and the report runs only nonce-carrying script"
    ],
    "registers": [],
    "policies": [
     "security.cspNonce"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 884,
@@ -13195,15 +13266,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.web.ssrf allowlist blocks private addresses, schemes and rebinding"
+    "governance.web.ssrf allowlist blocks private addresses, schemes and rebinding",
+    "governance.routes.forwarding audit entries go to an approved outside receiver with its token, and never to a private or disallowed address"
    ],
    "registers": [],
    "policies": [
     "security.ssrfAllowlist"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 885,
@@ -13211,16 +13283,17 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
     "governance.uploads.magicBytes verifies the real type against name, declaration and allowlist",
-    "governance.uploads.middleware rejects mismatched uploads with 415"
+    "governance.uploads.middleware rejects mismatched uploads with 415",
+    "governance.routes.evidence the real file type is read from the bytes, unsafe archives are refused, and custody is recorded"
    ],
    "registers": [],
    "policies": [
     "documents.allowedTypes"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 886,
@@ -13228,15 +13301,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.uploads.zipSafety parses the central directory and flags bombs, traversal and symlinks"
+    "governance.uploads.zipSafety parses the central directory and flags bombs, traversal and symlinks",
+    "governance.routes.evidence the real file type is read from the bytes, unsafe archives are refused, and custody is recorded"
    ],
    "registers": [],
    "policies": [
     "documents.allowedTypes"
    ],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 887,
@@ -13244,15 +13318,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.vulnerabilities.triage records advisories, matches the SBOM by semver and tracks SLAs"
+    "governance.vulnerabilities.triage records advisories, matches the SBOM by semver and tracks SLAs",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ],
    "registers": [
     "vulnerabilities"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 888,
@@ -13260,15 +13335,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.sbom.licensePolicy flags denied and unknown licences with SPDX expressions"
+    "governance.sbom.licensePolicy flags denied and unknown licences with SPDX expressions",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ],
    "registers": [
     "vulnerabilities"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 889,
@@ -13293,11 +13369,12 @@
    "team": "audit",
    "status": "built",
    "features": [
-    "governance.release.ed25519 signs artifacts and verification fails on any change"
+    "governance.release.ed25519 signs artifacts and verification fails on any change",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": "Signing, verification and the release check are connected and tested, but this copy is unsigned until the owner makes a signing key (npm run release:keygen) and signs a release."
   },
   {
    "n": 891,
@@ -13307,11 +13384,12 @@
    "team": "audit",
    "status": "built",
    "features": [
-    "governance.release.provenance produces a signed in-toto statement that verifies against expectations"
+    "governance.release.provenance produces a signed in-toto statement that verifies against expectations",
+    "governance.routes.supplyChain advisories are matched to this build, the licence policy is enforced, and a signed release is verified file by file"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": "Signing, verification and the release check are connected and tested, but this copy is unsigned until the owner makes a signing key (npm run release:keygen) and signs a release."
   },
   {
    "n": 892,
@@ -13370,15 +13448,16 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.accessCertification.campaign seals reviewer decisions into hashed evidence"
+    "governance.accessCertification.campaign seals reviewer decisions into hashed evidence",
+    "governance.routes.accessCertification a named reviewer keeps or revokes each access, revocations are applied, and the result is sealed"
    ],
    "registers": [
     "control_owners"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 896,
@@ -13647,13 +13726,14 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "reliability.integrity.duplicates: normalised duplicate groups in memory and through generated SQL"
+    "reliability.integrity.duplicates: normalised duplicate groups in memory and through generated SQL",
+    "reliability.routes.duplicates are found in the business records, queued once, reviewed, and closed only when really gone"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 914,
@@ -13661,13 +13741,14 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "reliability.integrity.repairQueue: findings are deduplicated, reviewed, applied only when approved, and persisted"
+    "reliability.integrity.repairQueue: findings are deduplicated, reviewed, applied only when approved, and persisted",
+    "reliability.routes.duplicates are found in the business records, queued once, reviewed, and closed only when really gone"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 915,
@@ -13717,13 +13798,15 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "reliability.lifecycle.gracefulShutdown: in-flight requests finish, new ones get 503, hooks run in reverse, server closes"
+    "reliability.lifecycle.gracefulShutdown: in-flight requests finish, new ones get 503, hooks run in reverse, server closes",
+    "reliability.routes.gracefulShutdown lets the request in flight finish, refuses new ones while draining, then stops",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 919,
@@ -13731,15 +13814,18 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up",
+    "reliability.routes.probes liveness and readiness answer anyone without detail; the dependency summary needs an administrator",
+    "reliability.routes.probes readiness fails while a critical dependency is down and recovers with it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ],
    "registers": [
     "health_checks"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 920,
@@ -13747,15 +13833,18 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up",
+    "reliability.routes.probes liveness and readiness answer anyone without detail; the dependency summary needs an administrator",
+    "reliability.routes.probes readiness fails while a critical dependency is down and recovers with it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ],
    "registers": [
     "health_checks"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 921,
@@ -13763,15 +13852,18 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up"
+    "reliability.lifecycle.probes: liveness reports loop lag, readiness follows phase and critical dependencies, health rolls up",
+    "reliability.routes.probes liveness and readiness answer anyone without detail; the dependency summary needs an administrator",
+    "reliability.routes.probes readiness fails while a critical dependency is down and recovers with it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ],
    "registers": [
     "health_checks"
    ],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 922,
@@ -13793,14 +13885,16 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
     "reliability.tracing.traceparent: W3C headers are validated, generated and propagated with correlation ids",
-    "reliability.tracing.structuredLogs: JSON lines carry trace ids from the async context and redact secrets"
+    "reliability.tracing.structuredLogs: JSON lines carry trace ids from the async context and redact secrets",
+    "reliability.routes.tracing continues a caller\\'s trace, starts one when there is none, and files errors under it",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Built and tested as server code, but not yet connected to a route in the running server."
+   "limit": null
   },
   {
    "n": 924,
@@ -13903,9 +13997,11 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "reliability.backups.scheduler: backups run on the policy interval, alternate full/incremental, and prune beyond retention"
+    "reliability.backups.scheduler: backups run on the policy interval, alternate full/incremental, and prune beyond retention",
+    "reliability.routes.backupTimer takes a backup by itself when one is due, not on every restart, and only with a key",
+    "reliability.routes.server the running server gives every response a trace, serves the probes, and drains on stop"
    ],
    "registers": [
     "backups"
@@ -13913,7 +14009,7 @@
    "policies": [
     "reliability.backupEveryHours"
    ],
-   "limit": "Built and tested, but the timer is not started by the running server: backups are taken on request, and only once a backup key is set."
+   "limit": null
   },
   {
    "n": 931,

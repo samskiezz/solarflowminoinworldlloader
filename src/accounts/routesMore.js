@@ -34,6 +34,7 @@ const dns = require('dns');
 const fs = require('fs');
 const express = require('express');
 const { HttpError } = require('./store');
+const { issueReauthToken } = require('../governance/stepup');
 const { ApiTokenService, SCOPES } = require('./apiTokens');
 const { PasskeyService } = require('./passkeys');
 const { RecordsService, DOCUMENTS, ACCREDITATION_TYPES, IDENTITY_DOCUMENTS } = require('./records');
@@ -91,7 +92,7 @@ function create({ store, users, orgs, policies, sessions, sender, options = {}, 
 
 function attach(router, services, ctx) {
     const { apiTokens, passkeys, records, provisioning, oidc, saml, sso } = services;
-    const { store, policies, users, orgs, tokens, sessions, security, sender, mailer, signedIn, admin, json, wrap, str, meta, view, orgAdmin, member, options = {} } = ctx;
+    const { store, policies, users, orgs, tokens, sessions, security, sender, mailer, signedIn, admin, json, wrap, str, meta, view, orgAdmin, member, config, options = {} } = ctx;
     const body = (req) => req.body || {};
     const orgId = (req) => req.params.orgId;
     const adminId = (req) => String(req.user.userId);
@@ -155,6 +156,20 @@ function attach(router, services, ctx) {
     router.delete('/devices/:id', signedIn, wrap(async (req, res) => { await sessions.revokeDevice(req.account.id, req.params.id, req.account.id); res.json({ ok: true }); }));
 
     // ------------------------------------------------ organisation switching
+    // ------------------------------------------- a fresh password check for sensitive actions
+    // Other areas ask for this proof (header X-Reauth-Token) before a privileged change. It lasts five minutes.
+    router.post('/reauth', signedIn, json, wrap(async (req, res) => {
+        const ip = req.ip || 'unknown'; const email = String(req.user.email || '');
+        const gate = security.checkBruteForce(ip, email);
+        if (!gate.allowed) { res.setHeader('Retry-After', String(Math.ceil(gate.remaining / 1000))); throw new HttpError(429, 'Too many failed attempts – try again later'); }
+        const user = await users.verifyPassword(email, str(body(req).password, 500));
+        if (!user || String(user.id) !== String(req.user.userId)) { security.recordFailedAttempt(ip, email); throw new HttpError(401, 'That password is not right'); }
+        security.clearFailedAttempts(ip, email);
+        const ttlSeconds = 300;
+        await store.audit({ action: 'reauth', userId: user.id, ...meta(req) });
+        res.json({ reauthToken: issueReauthToken({ userId: user.id, email: user.email, role: user.role }, { secret: config.auth.jwtSecret, issuer: config.auth.jwtIssuer, ttlSeconds }), header: 'X-Reauth-Token', expiresInSeconds: ttlSeconds });
+    }));
+
     router.post('/session/switch-org', signedIn, json, wrap(async (req, res) => {
         const out = await sessions.switchOrg(req.user, str(body(req).orgId, 80));
         res.json({ token: out.token, session: { id: out.session.id, orgId: out.session.orgId }, organisation: out.org ? { id: out.org.id, name: out.org.name, slug: out.org.slug } : null });

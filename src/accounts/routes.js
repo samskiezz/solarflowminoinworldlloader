@@ -211,7 +211,7 @@ function mount(app, deps = {}, options = {}) {
     router.post('/admin/users/:id/mfa/reset', ...admin, wrap(async (req, res) => { users.require(req.params.id); await mfa.reset(req.params.id); await sessions.revokeAll(req.params.id, { reason: 'second factor reset', actorId: String(req.user.userId) }); res.json({ ok: true }); }));
     router.get('/admin/policies', ...admin, (req, res) => res.json({ policies: policies.all(), definitions: DEFINITIONS }));
     router.put('/admin/policies/:key', ...admin, json, wrap(async (req, res) => { await policies.set(req.params.key, (req.body || {}).value); res.json({ key: req.params.key, value: policies.get(req.params.key) }); }));
-    const routes = more.attach(router, extra, { store, policies, users, orgs, tokens, sessions, security, sender, mailer, signedIn, admin, json, wrap, str, meta, view, orgAdmin, member, options });
+    const routes = more.attach(router, extra, { store, policies, users, orgs, tokens, sessions, security, sender, mailer, signedIn, admin, json, wrap, str, meta, view, orgAdmin, member, config, options });
 
     const count = (value) => (Array.isArray(value) ? value.length : Number(value) || 0);
     /** Housekeeping: idle accounts, stale sessions, expired invitations, due deletions, expiry reminders. */

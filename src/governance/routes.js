@@ -10,6 +10,10 @@
  * signed-in person can acknowledge training and accept policies for
  * themselves and open a privacy request about themselves.
  *
+ * The parts that act on the running server (key ring, evidence, policies,
+ * approvals, cookie sessions, residency, supply chain and the rest) are in
+ * routesMore.js and are attached to the same router.
+ *
  * Every write is appended to the audit log. Two things are deliberately not
  * reachable over HTTP because they change or destroy application data: the
  * privacy-request deletion and correction steps, and retention enforcement.
@@ -29,6 +33,7 @@ const { RetentionEngine } = require('./retention');
 const { sbomFromLockfile, checkLicenses } = require('./supplychain');
 const { scanText } = require('./secrets');
 const { classifyObject, maskObject } = require('./sensitive');
+const more = require('./routesMore');
 
 const BASE_PATH = '/api/v1/governance';
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -46,7 +51,8 @@ function mount(app, deps = {}, options = {}) {
 
     const audit = new AuditLog({ store, retentionDays: options.auditRetentionDays || sec.auditRetentionDays, forwardUrl: options.auditForwardUrl || sec.auditForwardUrl || null, logger });
     const record = (event) => audit.append(event).catch((error) => logger.error && logger.error('audit append failed', { message: error.message }));
-    const breaches = new BreachWorkflow({ store, audit: record, notifyWindowHours: options.notifyWindowHours });
+    const gov = more.create({ store, config, logger, env: options.env || process.env, options, record, audit, deps });
+    const breaches = new BreachWorkflow({ store, audit: record, notifyWindowHours: options.notifyWindowHours, cipher: gov.evidenceCipher });
     const requests = new DataRequestWorkflow({ store, audit: record, deadlineDays: options.deadlineDays });
     const exceptions = new ExceptionRegister({ store, maxDays: options.exceptionMaxDays });
     const findings = new PentestFindingRegister({ store });
@@ -54,7 +60,12 @@ function mount(app, deps = {}, options = {}) {
     const training = new TrainingRegister({ store });
     const policies = new PolicyAcceptance({ store });
 
-    const { authenticate, requireRole } = security.middleware();
+    const base = security.middleware();
+    const requireRole = base.requireRole;
+    // A token, or a cookie session started from one (then changes also need the CSRF token).
+    const cookies = more.cookieAuthentication(gov, base.authenticate);
+    const authenticate = cookies.authenticate;
+    let extra = null;
     const admin = [authenticate, requireRole('admin')];
     const reader = [authenticate, requireRole(['auditor', 'admin'])];
     const json = express.json({ limit: '2mb' });
@@ -80,7 +91,8 @@ function mount(app, deps = {}, options = {}) {
     router.post('/breaches/:id/notify', ...admin, json, wrap(async (req, res) => res.json({ breach: await breaches.notify(req.params.id, req.body || {}, who(req)) })));
 
     // ------------------------------------------------------------ privacy requests
-    router.get('/privacy/requests', ...reader, wrap(async (req, res) => res.json({ requests: await requests.requests.list(req.query.status ? { status: String(req.query.status) } : {}), deadlines: await requests.deadlines() })));
+    // An auditor sees that a request exists and where it stands, with the person's details masked.
+    router.get('/privacy/requests', ...reader, wrap(async (req, res) => res.json(extra.masked(req, res, { requests: await requests.requests.list(req.query.status ? { status: String(req.query.status) } : {}), deadlines: await requests.deadlines() }))));
     router.post('/privacy/requests', authenticate, json, wrap(async (req, res) => {
         const body = req.body || {};
         // Anyone may ask about themselves; only an administrator may open a request about somebody else.
@@ -131,7 +143,7 @@ function mount(app, deps = {}, options = {}) {
         const file = path.join(rootDir, 'package-lock.json');
         if (!fs.existsSync(file)) throw fail(404, 'package-lock.json not found');
         const sbom = sbomFromLockfile(JSON.parse(fs.readFileSync(file, 'utf8')));
-        const licences = checkLicenses(sbom, options.licencePolicy || {});
+        const licences = checkLicenses(sbom, await extra.licencePolicy());
         res.json(req.query.full === '1' ? { sbom, licences } : { components: sbom.components.length, licences });
     }));
     router.post('/scan/secrets', ...admin, json, (req, res) => {
@@ -147,12 +159,20 @@ function mount(app, deps = {}, options = {}) {
         res.json({ classification: classifyObject(data), masked: maskObject(data) });
     });
 
+    extra = more.attach(router, gov, { authenticate, admin, reader, json, wrap, who, uid, isAdmin, breaches, requests, rootDir, cookies });
+
     // eslint-disable-next-line no-unused-vars
     router.use((error, req, res, next) => { const status = error.status && error.status >= 400 && error.status < 600 ? error.status : (error.type === 'entity.parse.failed' ? 400 : 500); if (status >= 500 && logger.error) logger.error('governance route failed', { message: error.message }); res.status(status).json({ error: status >= 500 ? 'internal error' : error.message, details: error.errors }); });
     app.use(BASE_PATH, router);
 
     if (options.startForwarding !== false && audit.forwardUrl) audit.start();
-    return { audit, breaches, requests, exceptions, findings, controls, training, policies, record, async stop() { audit.stop(); await audit.save(); } };
+    return {
+        audit, breaches, requests, exceptions, findings, controls, training, policies, record,
+        ready: gov.ready, keyring: gov.keyring, vault: gov.vault, engine: gov.engine, approvals: gov.approvals, residency: gov.residency, destinations: gov.destinations, sessions: gov.sessions,
+        /** True when this person has withdrawn consent for the purpose; anything that contacts people asks first. */
+        suppressed: extra.suppressed, runMaintenance: extra.maintenance,
+        async stop() { extra.stop(); audit.stop(); await audit.save(); }
+    };
 }
 
 module.exports = { mount, BASE_PATH };

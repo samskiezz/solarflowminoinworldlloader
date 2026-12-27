@@ -36,6 +36,8 @@ class BreachWorkflow {
         this.audit = options.audit || (() => {});
         this.notifyWindowHours = Number(options.notifyWindowHours || 72);
         this.maxEvidenceBytes = Number(options.maxEvidenceBytes || 5 * 1024 * 1024);
+        // Optional { seal(buffer) -> envelope, open(envelope) -> buffer }: with it, evidence is encrypted where it is stored.
+        this.cipher = options.cipher || null;
         this.breaches = new Register({
             store: this.store, key: 'governance_breaches', statuses: STATUSES,
             validate: (b) => {
@@ -128,11 +130,18 @@ class BreachWorkflow {
         const hash = sha256(content);
         const at = new Date().toISOString();
         const stored = await this.store.get(this.evidenceKey(hash));
-        if (!stored) await this.store.set(this.evidenceKey(hash), { sha256: hash, contentType: input.contentType || 'application/octet-stream', base64: content.toString('base64'), storedAt: at });
+        if (!stored) await this.store.set(this.evidenceKey(hash), { sha256: hash, contentType: input.contentType || 'application/octet-stream', storedAt: at, ...(this.cipher ? { envelope: await this.cipher.seal(content) } : { base64: content.toString('base64') }) });
         const item = { id: crypto.randomUUID(), name: input.name || 'evidence', sha256: hash, size: content.length, contentType: input.contentType || 'application/octet-stream', collectedBy: input.collectedBy || actor, collectedAt: input.collectedAt || at, custody: [{ at, by: actor, event: 'attached' }] };
         await this.breaches.update(id, { evidence: [...b.evidence, item] }, actor, 'evidence_attached');
         this.audit({ type: 'breach.evidence.attached', actor, target: id, details: { sha256: hash, size: content.length } });
         return item;
+    }
+
+    /** The stored bytes, decrypted when they were stored encrypted. */
+    async evidenceBytes(stored) {
+        if (!stored.envelope) return Buffer.from(stored.base64, 'base64');
+        if (!this.cipher) { const e = new Error('Evidence is encrypted and no encryption key is loaded'); e.status = 503; throw e; }
+        return this.cipher.open(stored.envelope);
     }
 
     async getEvidence(id, evidenceId, actor) {
@@ -143,7 +152,7 @@ class BreachWorkflow {
         if (!stored) { const e = new Error('Evidence content missing'); e.status = 410; throw e; }
         item.custody.push({ at: new Date().toISOString(), by: actor || 'system', event: 'accessed' });
         await this.breaches.update(id, { evidence: b.evidence }, actor, 'evidence_accessed');
-        return { ...item, content: Buffer.from(stored.base64, 'base64') };
+        return { ...item, content: await this.evidenceBytes(stored) };
     }
 
     /** Re-hashes the stored bytes; a mismatch means the evidence was altered. */
@@ -152,8 +161,9 @@ class BreachWorkflow {
         const results = [];
         for (const item of b.evidence) {
             const stored = await this.store.get(this.evidenceKey(item.sha256));
-            const actual = stored ? sha256(Buffer.from(stored.base64, 'base64')) : null;
-            results.push({ id: item.id, name: item.name, expected: item.sha256, actual, ok: actual === item.sha256 });
+            let actual = null; let error;
+            try { actual = stored ? sha256(await this.evidenceBytes(stored)) : null; } catch (e) { error = e.message; }
+            results.push({ id: item.id, name: item.name, expected: item.sha256, actual, ok: actual === item.sha256, encrypted: Boolean(stored && stored.envelope), ...(error ? { error } : {}) });
         }
         return { breachId: id, verifiedAt: new Date().toISOString(), ok: results.every((r) => r.ok), evidence: results };
     }

@@ -21,7 +21,10 @@
     "docker:run": "docker run --rm -p 3000:3000 --env-file .env solarflow:latest",
     "features:realm": "node scripts/realm-features.mjs",
     "programme": "node scripts/programme-build.mjs && node scripts/programme-run.mjs",
-    "smoke:realm": "node tests/browser/realm-selftest.js docs docs/realm/selftest-browser.json && node tests/browser/realm-app-smoke.js docs"
+    "smoke:realm": "node tests/browser/realm-selftest.js docs docs/realm/selftest-browser.json && node tests/browser/realm-app-smoke.js docs",
+    "release:keygen": "node scripts/release-sign.mjs keygen",
+    "release:sign": "node scripts/release-sign.mjs sign",
+    "release:verify": "node scripts/release-sign.mjs verify"
   },
   "keywords": [
     "solar",
