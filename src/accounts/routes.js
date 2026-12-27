@@ -161,7 +161,7 @@ function mount(app, deps = {}, options = {}) {
     router.get('/me/export', signedIn, (req, res) => res.json(users.exportData(req.account.id, { sessions: sessions.list(req.account.id, { includeRevoked: true }).length })));
 
     // ------------------------------------------------------------ sessions and sign-in history
-    router.get('/sessions', signedIn, (req, res) => res.json({ current: req.session.id, sessions: sessions.list(req.account.id).map((s) => ({ id: s.id, device: s.device, ip: s.ip, method: s.method, mfa: s.mfa, createdAt: s.createdAt, lastSeenAt: s.lastSeenAt, current: s.id === req.session.id })) }));
+    router.get('/sessions', signedIn, (req, res) => res.json({ current: req.session.id, sessions: sessions.list(req.account.id).map((s) => ({ id: s.id, device: s.device, userAgent: s.userAgent ? String(s.userAgent).slice(0, 200) : null, ip: s.ip, method: s.method, mfa: s.mfa, createdAt: s.createdAt, lastSeenAt: s.lastSeenAt, current: s.id === req.session.id })) }));
     router.delete('/sessions/:id', signedIn, wrap(async (req, res) => {
         const target = sessions.list(req.account.id).find((s) => s.id === req.params.id);
         if (!target) throw new HttpError(404, 'Session not found');

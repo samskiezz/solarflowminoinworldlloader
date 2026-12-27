@@ -1,7 +1,7 @@
 {
- "at": "2026-12-14T13:27:07.158Z",
- "total": 1203,
- "passed": 1203,
+ "at": "2026-12-27T21:51:13.845Z",
+ "total": 1218,
+ "passed": 1218,
  "failed": 0,
  "results": [
   {
@@ -2018,6 +2018,60 @@
    "id": "automation.emergencyStop",
    "module": "core/automation",
    "title": "The emergency stop holds workflows while alerts still arrive",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.unconfigured",
+   "module": "core/account",
+   "title": "Without a server address the account client is inert and says why",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.registerSignIn",
+   "module": "core/account",
+   "title": "Register, sign out and sign in again; a wrong password is refused with the server's reason",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.secondFactor",
+   "module": "core/account",
+   "title": "When the server asks for a second factor the sign-in pauses for the code instead of failing",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.tokenStaysOffTheSave",
+   "module": "core/account",
+   "title": "The session token lives in the tab's session storage only: never in the realm save, an export or a cloud push",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.profile",
+   "module": "core/account",
+   "title": "Time zone and photo are saved through the server; an oversized or non-image photo is refused before it is sent",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.describeDevice",
+   "module": "core/account",
+   "title": "A session is named by browser and system (Chrome on Windows), not by a code",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.sessionsHistory",
+   "module": "core/account",
+   "title": "Sessions are listed and revoked, and the login history comes with its dashboard figures",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.sessionEnded",
+   "module": "core/account",
+   "title": "When the server says the session is over the client forgets the token instead of resending it",
+   "status": "passed"
+  },
+  {
+   "id": "core.account.adminViews",
+   "module": "core/account",
+   "title": "Security events and service objectives load for an administrator, carry the password proof when one is held, and are refused for others",
    "status": "passed"
   },
   {
@@ -6428,6 +6482,42 @@
    "id": "win.studio.exports",
    "module": "windows/studio",
    "title": "The Exports tab tracks background jobs with progress, downloads record an audit entry, snapshots can be approved and expired exports are purged",
+   "status": "passed"
+  },
+  {
+   "id": "win.account.noServer",
+   "module": "windows/account",
+   "title": "Without a server the window says accounts are unavailable and takes a server address; nothing is simulated",
+   "status": "passed"
+  },
+  {
+   "id": "win.account.signIn",
+   "module": "windows/account",
+   "title": "Register from the window, sign out, be refused with a wrong password, and sign in again",
+   "status": "passed"
+  },
+  {
+   "id": "win.account.secondFactor",
+   "module": "windows/account",
+   "title": "The code field appears only when the server asks for a second factor, and the code completes the sign-in",
+   "status": "passed"
+  },
+  {
+   "id": "win.account.profile",
+   "module": "windows/account",
+   "title": "Name, time zone and photo are saved to the server and shown back; the photo can be removed",
+   "status": "passed"
+  },
+  {
+   "id": "win.account.loginHistory",
+   "module": "windows/account",
+   "title": "The sign-ins tab shows each device with a way to sign it out, and the login history with its figures",
+   "status": "passed"
+  },
+  {
+   "id": "win.account.security",
+   "module": "windows/account",
+   "title": "Administrators see security events and service objectives; an ordinary account is told the views are not for it",
    "status": "passed"
   },
   {

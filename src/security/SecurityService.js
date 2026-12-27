@@ -59,7 +59,8 @@ class SecurityService {
     // -------------------------------------------------------------- headers
 
     getSecurityHeaders() {
-        const connectSrc = ["'self'", 'ws:', 'wss:', 'https://api.cleanenergyregulator.gov.au', 'https://standards.org.au'];
+        // blob: and data: are the page reading things it already holds (the 3D models' embedded textures); they reach no other server.
+        const connectSrc = ["'self'", 'blob:', 'data:', 'ws:', 'wss:', 'https://api.cleanenergyregulator.gov.au', 'https://standards.org.au'];
         if (process.env.VPS_API_URL) connectSrc.push(process.env.VPS_API_URL);
 
         return helmet({
@@ -67,7 +68,8 @@ class SecurityService {
                 directives: {
                     defaultSrc: ["'self'"],
                     // The legacy pages rely on inline scripts; nonces are a follow-up.
-                    scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdnjs.cloudflare.com', 'https://unpkg.com', 'https://cdn.jsdelivr.net'],
+                    // 'wasm-unsafe-eval' lets the 3D world compile its model decoders (WebAssembly); it does not allow eval().
+                    scriptSrc: ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'", 'https://cdnjs.cloudflare.com', 'https://unpkg.com', 'https://cdn.jsdelivr.net'],
                     styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdnjs.cloudflare.com'],
                     fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
                     imgSrc: ["'self'", 'data:', 'https:', 'blob:'],

@@ -152,7 +152,11 @@
   "20": {
    "title": "Login history dashboard",
    "tests": [
-    "accounts.sessions.loginHistory flags new devices, new networks and logins after failures and alerts the user"
+    "accounts.sessions.loginHistory flags new devices, new networks and logins after failures and alerts the user",
+    "win.account.loginHistory",
+    "core.account.sessionsHistory",
+    "core.account.describeDevice",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ]
   },
   "21": {
@@ -179,13 +183,19 @@
   "26": {
    "title": "User profile photos",
    "tests": [
-    "accounts.users.profile photo size limit, time zone, language and localisation"
+    "accounts.users.profile photo size limit, time zone, language and localisation",
+    "win.account.profile",
+    "core.account.profile",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ]
   },
   "27": {
    "title": "User timezone preferences",
    "tests": [
-    "accounts.users.profile photo size limit, time zone, language and localisation"
+    "accounts.users.profile photo size limit, time zone, language and localisation",
+    "win.account.profile",
+    "core.account.profile",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ]
   },
   "29": {
@@ -916,7 +926,8 @@
   "313": {
    "title": "Scanned PDF OCR",
    "tests": [
-    "documents.ocr.scanned"
+    "documents.ocr.scanned",
+    "documents.ocr.realTesseract a scanned note is read by the installed tesseract, and a language without data falls back to English and says so"
    ]
   },
   "314": {
@@ -946,7 +957,8 @@
   "318": {
    "title": "OCR language selection",
    "tests": [
-    "documents.ocr.language"
+    "documents.ocr.language",
+    "documents.ocr.realTesseract a scanned note is read by the installed tesseract, and a language without data falls back to English and says so"
    ]
   },
   "319": {
@@ -2366,7 +2378,10 @@
   "857": {
    "title": "Security event dashboards",
    "tests": [
-    "governance.audit.dashboard summarises the window with failed logins and suspicious ips"
+    "governance.audit.dashboard summarises the window with failed logins and suspicious ips",
+    "win.account.security",
+    "core.account.adminViews",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ]
   },
   "858": {
@@ -2803,7 +2818,10 @@
    "title": "Service-level objective dashboards",
    "tests": [
     "reliability.slo.dashboardAndBudget: SLIs, error budgets and burn rates per objective, with status transitions",
-    "objectives follow observed requests and resources report alerts"
+    "objectives follow observed requests and resources report alerts",
+    "win.account.security",
+    "core.account.adminViews",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ]
   },
   "926": {
@@ -2956,18 +2974,6 @@
    "reason": "Connected and tested against a local stand-in identity provider only; it has not been run against a real one because none is configured."
   },
   {
-   "n": 20,
-   "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
-   "n": 26,
-   "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
-   "n": 27,
-   "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
    "n": 301,
    "reason": "The server accepts a batch of files in one upload; the realm has no drag-and-drop screen for it yet."
   },
@@ -2976,16 +2982,8 @@
    "reason": "Known-bad patterns are refused; every other file is held as \"unscanned\" until a virus scanner is installed on the server."
   },
   {
-   "n": 313,
-   "reason": "Needs the tesseract program installed on the server; without it the server says so plainly instead of guessing."
-  },
-  {
    "n": 314,
    "reason": "Needs a handwriting model plugged in; none is installed, and the server says so plainly."
-  },
-  {
-   "n": 318,
-   "reason": "Needs the tesseract program installed on the server; without it the server says so plainly instead of guessing."
   },
   {
    "n": 751,
@@ -3020,16 +3018,12 @@
    "reason": "The connector is tested against a local stand-in server only; it has not been run against the real service because no credentials are stored."
   },
   {
-   "n": 857,
-   "reason": "Served by the server API; the realm has no screen for it yet."
-  },
-  {
    "n": 865,
-   "reason": "Built and tested, but deliberately not offered over the network yet: changing personal records needs a person to approve it first."
+   "reason": "Built and tested, but deliberately not offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 866,
-   "reason": "Built and tested, but deliberately not offered over the network yet: deleting personal records needs a person to approve it first."
+   "reason": "Built and tested, but deliberately not offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 890,
@@ -3041,11 +3035,11 @@
   },
   {
    "n": 897,
-   "reason": "Built and tested, but deliberately not offered over the network: only the dry run is, so nothing is deleted without a person deciding."
+   "reason": "Built and tested, but only the dry run is offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 898,
-   "reason": "Built and tested, but deliberately not offered over the network yet: deleting personal records needs a person to approve it first."
+   "reason": "Built and tested, but deliberately not offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 905,
@@ -3074,10 +3068,6 @@
   {
    "n": 912,
    "reason": "Built and tested, but it needs the PostgreSQL database, which is switched off in this deployment."
-  },
-  {
-   "n": 925,
-   "reason": "Served by the server API; the realm has no screen for it yet."
   },
   {
    "n": 934,

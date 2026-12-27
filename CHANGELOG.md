@@ -2,6 +2,67 @@
 
 All notable changes to SolarFlow Minion World Loader.
 
+## [2.14.0] - 2026-12-27
+
+### Connected: accounts, mail, security and governance over HTTP, and an Account window in the realm
+
+- **Account window in the realm** (`windows/account.js`, `core/account.js`, in the menu next to Settings):
+  register, sign in (with an authenticator code when the server asks), forgotten-password and
+  email-confirmation codes, profile with name, time zone and photo, where you are signed in with a way to
+  sign a device out, the sign-in history with its figures, and – for administrators and auditors – the
+  security events and service objectives. The session token stays in the browser tab and is never written
+  to the saved realm or the cloud save. Without a server the window says so and simulates nothing.
+  Checked three ways: self-tests against a stand-in, `tests/realm-account-client.test.mjs` against the real
+  server, and `tests/browser/realm-account-live.js` in a real browser against the real server.
+- **The server can now serve its own realm.** Its content policy was blocking the 3D world's model decoders
+  (WebAssembly) and the models' embedded textures, so the realm opened from `npm start` stopped at the
+  welcome dialog. Both are allowed now (`'wasm-unsafe-eval'`, and `blob:`/`data:` reads of things the page
+  already holds); `eval` stays off. A test guards the policy.
+- **Accounts** (`/api/v1/accounts`): passkeys, SAML and OpenID Connect sign-in, SCIM provisioning, API
+  tokens, trusted devices, temporary and delegated access, verified domains, organisation switching and
+  ownership transfer, access reviews, consents, break-glass access, account deletion with a cooling-off
+  period, profile photo and time zone, and a password re-check (`POST /reauth`) that unlocks sensitive
+  actions for five minutes.
+- **Mail** (`src/mail`): a real SMTP sender with templates. With `SMTP_*` set, verification, reset,
+  invitation and warning messages are sent; without it they are queued and the status says mail is off.
+- **Governance and security** (`/api/v1/governance`): two-person approvals with a password re-check,
+  audit retention and forwarding, an outbound destination allow-list, encryption keys with rotation and
+  re-encryption, encrypted breach evidence, custom authorisation rules, tenant isolation checks, data
+  residency and transfers, processing records, subprocessors, impact assessments, consents and
+  suppressions, security advisories, a licence policy, access certifications, cookie sessions with CSRF
+  protection, and an HTML report with a strict content policy.
+- **Release signing** (`npm run release:keygen | release:sign | release:verify`): the private key is only
+  ever written outside the repository; `GET /api/v1/governance/release` reports whether this copy is signed.
+- **Reliability**: duplicate-request protection, graceful shutdown, liveness and readiness probes, request
+  tracing and a backup timer are part of the running server.
+- **Scanned documents are read for real.** Where the `tesseract` program is installed the server reads
+  scanned pages and photos (tested here against tesseract 5.3 with a sample scan); the Docker image now
+  installs it. Asking for a language whose data is not installed falls back to English and says so, and a
+  scan that cannot be read is reported as unread instead of as an empty page.
+- **Sign-ins are named by device**, for example "Chrome on Windows", instead of by an internal code.
+- **Fixed** a realm self-test (`offline.vaultRevoke`) that failed by chance about once in seventy runs.
+- **Fixed** an intermittent failure of the whole `tests/vps-server.test.js` file (about one full run in
+  eight): Node's test runner can misread a printed line that begins with an emoji as one of its own
+  messages; the old server's greeting now goes to stderr during that test. Also fixed a timing-dependent
+  assertion in the governance tests, and an accessibility self-test that asked the browser for two
+  pictures that do not exist, which made the browser self-test run exit with an error although every test
+  passed.
+- **Programme record**: **678 live, 27 built, 160 registers, 58 policies, 77 specified** (was 609 / 96).
+
+### Known limits
+
+- SAML and OpenID Connect have only been run against a local stand-in identity provider.
+- This copy is unsigned until the owner makes a signing key and signs a release.
+- The PostgreSQL database is off, so the seven database items and point-in-time restore of it stay built.
+- Connectors to outside services have only been run against local stand-ins; no credentials are stored.
+- Personal-data correction, deletion, deletion proof and retention enforcement are tested but not offered
+  over the network: they work on one stored record per person, while accounts are stored as whole lists,
+  so they stay off until made list-aware. The retention dry run is offered.
+- Uploaded files are checked against known-bad patterns only; there is no virus scanner on the server.
+- Handwriting needs a model that is not installed. The realm has no drag-and-drop screen for document
+  batches. The realm cannot be installed as an app from inside the Claude artifact page.
+- The Docker image was changed (tesseract added) but not built in this workspace.
+
 ## [2.13.0] - 2026-12-14
 
 ### The programme branches, merged and connected

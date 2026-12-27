@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-27T20:47:38.268Z",
+ "generatedAt": "2026-12-27T21:51:44.170Z",
  "total": 1000,
  "counts": {
-  "live": 671,
-  "built": 34,
+  "live": 678,
+  "built": 27,
   "spec": 77,
   "policy": 58,
   "register": 160
@@ -449,15 +449,19 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.sessions.loginHistory flags new devices, new networks and logins after failures and alerts the user"
+    "accounts.sessions.loginHistory flags new devices, new networks and logins after failures and alerts the user",
+    "win.account.loginHistory",
+    "core.account.sessionsHistory",
+    "core.account.describeDevice",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ],
    "registers": [
     "security_events"
    ],
    "policies": [],
-   "limit": "Served by the server API; the realm has no screen for it yet."
+   "limit": null
   },
   {
    "n": 21,
@@ -545,13 +549,16 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.profile photo size limit, time zone, language and localisation"
+    "accounts.users.profile photo size limit, time zone, language and localisation",
+    "win.account.profile",
+    "core.account.profile",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Served by the server API; the realm has no screen for it yet."
+   "limit": null
   },
   {
    "n": 27,
@@ -559,15 +566,18 @@
    "domain": "accounts",
    "domainTitle": "ACCOUNTS AND ORGANIZATIONS",
    "team": "review",
-   "status": "built",
+   "status": "live",
    "features": [
-    "accounts.users.profile photo size limit, time zone, language and localisation"
+    "accounts.users.profile photo size limit, time zone, language and localisation",
+    "win.account.profile",
+    "core.account.profile",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ],
    "registers": [],
    "policies": [
     "profile.timezone"
    ],
-   "limit": "Served by the server API; the realm has no screen for it yet."
+   "limit": null
   },
   {
    "n": 28,
@@ -4794,13 +4804,14 @@
    "domain": "documents",
    "domainTitle": "DOCUMENTS AND EVIDENCE",
    "team": "documents",
-   "status": "built",
+   "status": "live",
    "features": [
-    "documents.ocr.scanned"
+    "documents.ocr.scanned",
+    "documents.ocr.realTesseract a scanned note is read by the installed tesseract, and a language without data falls back to English and says so"
    ],
    "registers": [],
    "policies": [],
-   "limit": "Needs the tesseract program installed on the server; without it the server says so plainly instead of guessing."
+   "limit": null
   },
   {
    "n": 314,
@@ -4864,15 +4875,16 @@
    "domain": "documents",
    "domainTitle": "DOCUMENTS AND EVIDENCE",
    "team": "documents",
-   "status": "built",
+   "status": "live",
    "features": [
-    "documents.ocr.language"
+    "documents.ocr.language",
+    "documents.ocr.realTesseract a scanned note is read by the installed tesseract, and a language without data falls back to English and says so"
    ],
    "registers": [],
    "policies": [
     "documents.ocrLanguage"
    ],
-   "limit": "Needs the tesseract program installed on the server; without it the server says so plainly instead of guessing."
+   "limit": null
   },
   {
    "n": 319,
@@ -12812,15 +12824,18 @@
    "domain": "security",
    "domainTitle": "SECURITY, PRIVACY, AND GOVERNANCE",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
-    "governance.audit.dashboard summarises the window with failed logins and suspicious ips"
+    "governance.audit.dashboard summarises the window with failed logins and suspicious ips",
+    "win.account.security",
+    "core.account.adminViews",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ],
    "registers": [
     "security_events"
    ],
    "policies": [],
-   "limit": "Served by the server API; the realm has no screen for it yet."
+   "limit": null
   },
   {
    "n": 858,
@@ -12952,7 +12967,7 @@
     "data_requests"
    ],
    "policies": [],
-   "limit": "Built and tested, but deliberately not offered over the network yet: changing personal records needs a person to approve it first."
+   "limit": "Built and tested, but deliberately not offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 866,
@@ -12968,7 +12983,7 @@
     "data_requests"
    ],
    "policies": [],
-   "limit": "Built and tested, but deliberately not offered over the network yet: deleting personal records needs a person to approve it first."
+   "limit": "Built and tested, but deliberately not offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 867,
@@ -13490,7 +13505,7 @@
    "policies": [
     "security.retentionEnforced"
    ],
-   "limit": "Built and tested, but deliberately not offered over the network: only the dry run is, so nothing is deleted without a person deciding."
+   "limit": "Built and tested, but only the dry run is offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 898,
@@ -13506,7 +13521,7 @@
    "policies": [
     "security.retentionEnforced"
    ],
-   "limit": "Built and tested, but deliberately not offered over the network yet: deleting personal records needs a person to approve it first."
+   "limit": "Built and tested, but deliberately not offered over the network. It works on one stored record per person, but accounts are stored as whole lists (every user in one record), so run as it is it could alter other people's rows. It stays off until it is made list-aware and put behind the two-person approval queue."
   },
   {
    "n": 899,
@@ -13917,16 +13932,19 @@
    "domain": "reliability",
    "domainTitle": "RELIABILITY AND DATA INTEGRITY",
    "team": "audit",
-   "status": "built",
+   "status": "live",
    "features": [
     "reliability.slo.dashboardAndBudget: SLIs, error budgets and burn rates per objective, with status transitions",
-    "objectives follow observed requests and resources report alerts"
+    "objectives follow observed requests and resources report alerts",
+    "win.account.security",
+    "core.account.adminViews",
+    "realm.account the Account window\\'s client registers, signs in, edits the profile and reads sessions and history on the real server"
    ],
    "registers": [
     "slos"
    ],
    "policies": [],
-   "limit": "Served by the server API; the realm has no screen for it yet."
+   "limit": null
   },
   {
    "n": 926,

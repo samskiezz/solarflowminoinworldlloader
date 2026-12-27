@@ -5,21 +5,21 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 
 | Metric | Value |
 |---|---|
-| Registered features | **1203** |
-| Verified in Node (this run) | 783 passed, 0 failed |
-| Browser-verified (DOM) features | 420 |
-| Modules | 170 |
-| Generated | 2026-12-14T13:26:23.557Z |
+| Registered features | **1218** |
+| Verified in Node (this run) | 792 passed, 0 failed |
+| Browser-verified (DOM) features | 426 |
+| Modules | 172 |
+| Generated | 2026-12-27T21:41:13.857Z |
 
 ## By area
 
 | Area | Features |
 |---|---|
-| Core shell | 195 |
+| Core shell | 204 |
 | Solar engineering domain | 388 |
 | Crew simulation | 125 |
 | Shell | 86 |
-| Windows (game UI) | 300 |
+| Windows (game UI) | 306 |
 | 3D game world | 109 |
 
 ## business/bank (3)
@@ -191,6 +191,20 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 2 | `a11yAudit.thresholds` | Large or bold text needs 3:1, normal text 4.5:1; AAA is reported too | node + browser |
 | 3 | `a11yAudit.dom` | The DOM audit finds unlabelled inputs, nameless buttons, missing alt, unreachable controls, duplicate ids, bad contrast and reports a score | browser |
 | 4 | `a11yAudit.realmWindow` | A real window (Registers) audits with no serious label, name or focus issues | browser |
+
+## core/account (9)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `core.account.unconfigured` | Without a server address the account client is inert and says why | node + browser |
+| 2 | `core.account.registerSignIn` | Register, sign out and sign in again; a wrong password is refused with the server's reason | node + browser |
+| 3 | `core.account.secondFactor` | When the server asks for a second factor the sign-in pauses for the code instead of failing | node + browser |
+| 4 | `core.account.tokenStaysOffTheSave` | The session token lives in the tab's session storage only: never in the realm save, an export or a cloud push | node + browser |
+| 5 | `core.account.profile` | Time zone and photo are saved through the server; an oversized or non-image photo is refused before it is sent | node + browser |
+| 6 | `core.account.describeDevice` | A session is named by browser and system (Chrome on Windows), not by a code | node + browser |
+| 7 | `core.account.sessionsHistory` | Sessions are listed and revoked, and the login history comes with its dashboard figures | node + browser |
+| 8 | `core.account.sessionEnded` | When the server says the session is over the client forgets the token instead of resending it | node + browser |
+| 9 | `core.account.adminViews` | Security events and service objectives load for an administrator, carry the password proof when one is held, and are refused for others | node + browser |
 
 ## core/audio (4)
 
@@ -1499,6 +1513,17 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 12 | `world.arrangeMatch` | The player can arrange a match between two adults for credits; family and the already-partnered are refused | node + browser |
 | 13 | `world.epoch` | The world reports its company epoch from installed work, crew and resolved findings | node + browser |
 | 14 | `world.inferTag` | Task title → skill tag inference | node + browser |
+
+## windows/account (6)
+
+| # | Feature | What it verifies | Runs in |
+|---|---|---|---|
+| 1 | `win.account.noServer` | Without a server the window says accounts are unavailable and takes a server address; nothing is simulated | browser |
+| 2 | `win.account.signIn` | Register from the window, sign out, be refused with a wrong password, and sign in again | browser |
+| 3 | `win.account.secondFactor` | The code field appears only when the server asks for a second factor, and the code completes the sign-in | browser |
+| 4 | `win.account.profile` | Name, time zone and photo are saved to the server and shown back; the photo can be removed | browser |
+| 5 | `win.account.loginHistory` | The sign-ins tab shows each device with a way to sign it out, and the login history with its figures | browser |
+| 6 | `win.account.security` | Administrators see security events and service objectives; an ordinary account is told the views are not for it | browser |
 
 ## windows/achievements (3)
 

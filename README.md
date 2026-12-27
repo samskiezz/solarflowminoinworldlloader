@@ -165,9 +165,32 @@ library and write a specification record for whoever builds it.
   `docs/data/manifests/built-2.13.json` and `tests/programme-backing.test.js` fails if a cited test
   disappears or a limited item is called live.
 
-What is still not there, plainly: no mail, SMS or push provider is connected (messages queue to a local
-outbox); SAML, OpenID Connect, SCIM, passkeys and API-token management are tested libraries without
-routes; the PostgreSQL database is off; the realm has no sign-in screens for the accounts API.
+### Connected (2.14.0)
+
+2.14.0 connects what 2.13.0 left as tested libraries, and gives the realm a way in:
+
+- **Account window** – in the realm's menu next to Settings: register, sign in, profile (name, time zone,
+  photo), the devices you are signed in on, your sign-in history, and for administrators the security
+  events and service objectives. It talks to the server; with no server it says so.
+- **Run it yourself** – `npm start`, then open `http://localhost:3000/realm/`. The realm finds the server
+  it was served from, so the Account window and cloud save work without typing an address.
+- **On the server** – passkeys, SAML, OpenID Connect, SCIM, API tokens and the rest of the accounts area
+  are served; mail goes out over SMTP when `SMTP_*` is set; the governance area has two-person approvals,
+  key rotation, encrypted evidence, residency, consents and release signing; scanned documents are read
+  when `tesseract` is installed (the Docker image installs it).
+- **The record** – **678 live, 27 built, 160 registers, 58 policies, 77 specified**.
+
+To turn the optional parts on, set these in `.env` (see `.env.example`): `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` for mail; `DATA_ENCRYPTION_KEY` for encrypted evidence and key
+rotation; `AUDIT_FORWARD_TOKEN` and an approved forwarding address for audit forwarding. To sign a
+release: `npm run release:keygen -- --out <a file outside this folder>`, then
+`npm run release:sign -- --key <that file>`.
+
+What is still not there, plainly: SAML and OpenID Connect have only met a local stand-in identity
+provider; this copy is unsigned until you make a key; the PostgreSQL database is off; connectors to
+outside services have only met local stand-ins; personal-data correction, deletion and retention
+enforcement are tested but kept off the network until they are made safe for list-shaped storage; there
+is no virus scanner or handwriting model on the server.
 
 ## What the data is (and is not)
 

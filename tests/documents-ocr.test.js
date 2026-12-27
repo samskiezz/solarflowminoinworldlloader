@@ -48,6 +48,30 @@ test('documents.ocr.pdftext', async () => {
     assert.equal((await svc.extract(Buffer.from('x'), { mime: 'application/zip' })).status, 'unsupported');
 });
 
+// The real program, where it is installed (the Docker image installs it): a scan with invented text is read, as an image and inside a PDF.
+const realTesseract = (process.env.PATH || '').split(path.delimiter).map((d) => path.join(d, 'tesseract')).find((f) => { try { fs.accessSync(f, fs.constants.X_OK); return true; } catch { return false; } });
+test('documents.ocr.realTesseract a scanned note is read by the installed tesseract, and a language without data falls back to English and says so', { skip: realTesseract ? false : 'tesseract is not installed on this machine' }, async () => {
+    const jpeg = fs.readFileSync(path.join(__dirname, 'fixtures', 'scan-commissioning-note.jpg'));
+    const svc = new ocr.OcrService();
+    assert.ok(svc.engines.includes('tesseract')); assert.ok((await svc.installedLanguages()).includes('eng'));
+    const img = await svc.extract(jpeg, { mime: 'image/jpeg', language: 'en' });
+    assert.equal(img.status, 'ok'); assert.equal(img.engine, 'tesseract'); assert.equal(img.languageNote, null);
+    for (const phrase of ['COMMISSIONING NOTE', 'SN-48213', '412 V', 'Earth continuity checked and passed']) assert.ok(img.text.includes(phrase), `${phrase} in: ${img.text}`);
+    assert.ok(img.confidence > 0.8, `confidence ${img.confidence}`); assert.equal(svc.needsReview(img), false); assert.ok(img.pages[0].words.length >= 20);
+    const scan = buildPdf({ pages: [{ width: 595, height: 842, image: { jpeg, width: 1240, height: 620, w: 595, h: 842 }, lines: [] }] });
+    const pdf = await svc.extract(scan, { mime: 'application/pdf' });
+    assert.equal(pdf.status, 'ok'); assert.equal(pdf.engine, 'tesseract'); assert.equal(pdf.pages[0].engine, 'tesseract'); assert.match(pdf.text, /Inverter serial SN-48213/);
+    // A language the policy knows but this machine has no data for: read in English, with the reason given.
+    const missing = ['vi', 'ko', 'ar', 'ja'].find((code) => !svc.installed.includes(svc.resolveLanguage(code).tesseract));
+    if (missing) { const other = await svc.extract(jpeg, { mime: 'image/jpeg', language: missing }); assert.equal(other.status, 'ok'); assert.equal(other.language, 'en'); assert.match(other.languageNote, /not installed on this server; used en/); assert.match(other.text, /SN-48213/); }
+    // Not an image at all: tesseract's own complaint is reported, and a broken scan inside a PDF is named as unread, not shown as an empty page.
+    const broken = await svc.extract(Buffer.from('this is not a picture'), { mime: 'image/jpeg' });
+    assert.equal(broken.status, 'error'); assert.ok(broken.error.length > 3);
+    const badScan = buildPdf({ pages: [{ width: 595, height: 842, image: { jpeg: Buffer.from('not a jpeg, but long enough to be embedded as one'), width: 1240, height: 620, w: 595, h: 842 }, lines: [] }] });
+    const unread = await svc.extract(badScan, { mime: 'application/pdf' });
+    assert.equal(unread.status, 'no-text'); assert.match(unread.pages[0].engine, /tesseract failed/);
+});
+
 test('documents.ocr.scanned', async () => {
     // A scanned page is an image-only PDF: without tesseract the boundary is reported honestly, with a (fake) tesseract on PATH the TSV output is used.
     const jpeg = makeTestJpeg({ width: 1200, height: 800 });

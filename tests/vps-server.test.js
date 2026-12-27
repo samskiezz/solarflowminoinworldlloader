@@ -6,6 +6,12 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const OpenClawVPSServer = require('../server/vps-server');
 
+// The server greets on stdout with lines that begin with an emoji. Node's test runner (seen on 22.x) can
+// misread a printed line that starts with a multi-byte character as one of its own messages and fail the
+// whole file with "Unable to deserialize cloned data", which happened about one full run in eight.
+// stderr is not parsed by the runner, so the server's lines go there for the length of this file.
+console.log = (...args) => console.error(...args);
+
 async function start(options) {
     const server = new OpenClawVPSServer({ dataPath: tempDir('vps-'), ...options });
     await server.start(0, '127.0.0.1');

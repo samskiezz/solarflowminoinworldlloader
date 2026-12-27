@@ -238,10 +238,13 @@ test('governance.routes.approvals a privileged change needs a second administrat
             timed.area.audit.retentionDays = 30;
             await timed.api('POST', '/breaches', { body: { title: 'x', severity: 'low' } });
             timed.area.audit.state.entries.forEach((e) => { e.at = old; });
-            await new Promise((resolve) => setTimeout(resolve, 200));
+            // The timer prunes and then writes its own audit entry; wait for that entry rather than for a fixed time,
+            // because on a busy machine the write can land after any fixed pause.
+            let applied = []; const deadline = Date.now() + 8000;
+            while (!applied.length && Date.now() < deadline) { await new Promise((resolve) => setTimeout(resolve, 40)); applied = (await timed.api('GET', '/audit?type=audit.retention.applied')).json.entries; }
             const state = (await timed.api('GET', '/audit/retention')).json;
             assert.equal(state.automatic, true); assert.ok(state.lastRun, 'the timer ran by itself');
-            assert.ok((await timed.api('GET', '/audit?type=audit.retention.applied')).json.entries.length >= 1);
+            assert.ok(applied.length >= 1, 'the automatic run recorded what it removed');
         } finally { await timed.close(); }
     } finally { await site.close(); }
 });

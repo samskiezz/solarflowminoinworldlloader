@@ -10,7 +10,7 @@
 /* global self, caches, fetch, Response */
 (function swMain(scope) {
     'use strict';
-    var VERSION = 'realm-sw-2.13.0';
+    var VERSION = 'realm-sw-2.14.0';
     var PRECACHE = VERSION + ':shell'; var DATA = VERSION + ':data'; var MODELS = VERSION + ':models';
     var SHELL = ['./', './index.html', './selftest.html', './css/realm.css', './manifest.webmanifest', './js/app.js', './js/shell.js', './js/modules.js', './js/core/context.js', './js/core/ui.js', './js/core/offline.js', '../favicon.svg', '../solarflow-config.js'];
     var OFFLINE_HTML = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SolarFlow Realm – offline</title><body style="background:#0d1220;color:#e6ecff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px;text-align:center"><div role="main"><h1>You are offline</h1><p>The Realm shell was not cached yet, so it cannot start without a connection.</p><p>Open it once while online and it will work offline afterwards. Your queued changes are kept on this device and sync when you reconnect.</p><p><a href="./index.html" style="color:#8fd0ff">Try again</a></p></div></body></html>';

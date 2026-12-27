@@ -11,7 +11,9 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 FROM node:20-alpine AS runtime
-RUN apk add --no-cache dumb-init curl \
+# tesseract reads scanned documents and photos (OCR). English data is included; add other languages as
+# tesseract-ocr-data-<code> (for example tesseract-ocr-data-deu) and the server offers them by itself.
+RUN apk add --no-cache dumb-init curl tesseract-ocr tesseract-ocr-data-eng \
     && addgroup -g 1001 -S nodejs \
     && adduser -S solarflow -u 1001 -G nodejs
 WORKDIR /app

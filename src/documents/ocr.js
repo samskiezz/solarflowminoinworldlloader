@@ -74,6 +74,34 @@ class OcrService {
         this.tesseractPath = tesseractPath === undefined ? findOnPath('tesseract') : tesseractPath;
         this.handwriting = handwriting instanceof HandwritingEngine ? handwriting : new HandwritingEngine(handwriting || {});
         this.language = language; this.lowConfidence = lowConfidence;
+        this.installed = undefined;
+    }
+
+    /**
+     * The language data tesseract actually has on this machine (`tesseract --list-langs`), asked once.
+     * Null when there is no tesseract or its answer cannot be read, in which case nothing is assumed.
+     */
+    async installedLanguages() {
+        if (this.installed !== undefined) return this.installed;
+        this.installed = null;
+        if (this.tesseractPath) {
+            const r = await run(this.tesseractPath, ['--list-langs'], undefined, 15000);
+            const lines = `${r.out}\n${r.err}`.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            const head = lines.findIndex((l) => /^List of available languages/i.test(l));
+            if (r.code === 0 && head >= 0) this.installed = lines.slice(head + 1).filter((l) => /^[A-Za-z_]+$/.test(l));
+        }
+        return this.installed;
+    }
+
+    /** resolveLanguage, then checked against what is installed: asking for a language whose data is missing falls back to English and says so (318). */
+    async languageFor(code) {
+        const lang = this.resolveLanguage(code);
+        const have = await this.installedLanguages();
+        if (have && !have.includes(lang.tesseract)) {
+            if (!have.includes('eng')) return { ...lang, supported: false, note: `no language data for ${lang.code} (${lang.tesseract}) is installed for tesseract on this server` };
+            if (lang.tesseract !== 'eng') return { code: 'en', tesseract: 'eng', supported: false, note: `language data for ${lang.code} (${lang.tesseract}) is not installed on this server; used en` };
+        }
+        return lang;
     }
 
     get engines() { return [...(this.tesseractPath ? ['tesseract'] : []), 'pdftext', 'plaintext', this.handwriting.available ? `handwriting:${this.handwriting.name}` : 'handwriting:unavailable']; }
@@ -98,7 +126,7 @@ class OcrService {
 
     /** Main entry: returns a page-structured extraction with engine, language and confidence. */
     async extract(buffer, { mime = 'application/octet-stream', language, handwriting = false } = {}) {
-        const lang = this.resolveLanguage(language); const at = new Date().toISOString();
+        const lang = await this.languageFor(language); const at = new Date().toISOString();
         const base = { at, language: lang.code, languageNote: lang.note || null, engine: null, pages: [], confidence: 0, text: '', tables: [], regions: [], rotation: [] };
         if (handwriting) { const h = await this.handwriting.recognise(buffer, { language: lang.code }); return { ...base, engine: h.engine, status: h.status, limit: h.limit || null, text: h.text, confidence: h.confidence, pages: h.text ? [{ number: 1, text: h.text, confidence: h.confidence }] : [] }; }
         if (/^text\/|json$/.test(mime)) { const text = buffer.toString('utf8'); return { ...base, engine: 'plaintext', status: 'ok', text, confidence: 1, pages: [{ number: 1, text, confidence: 1, lines: text.split(/\r?\n/) }], tables: tablesFromText(text).map((t) => ({ page: 1, ...t })) }; }
@@ -122,6 +150,8 @@ class OcrService {
             if (scanImage && this.tesseractPath) {
                 const jpeg = doc.objects.get(scanImage.objectNumber).stream; const r = await this.tesseract(jpeg, lang.tesseract);
                 if (!r.error) { text = r.text; confidence = r.confidence; words = r.words; usedEngine = engine = 'tesseract'; }
+                // A scan that could not be read is said to be so; it is not passed off as an empty page.
+                else usedEngine = `none (scanned page; tesseract failed: ${String(r.error).slice(0, 160)})`;
             } else if (scanImage) usedEngine = 'none (scanned page; tesseract not installed)';
             const tables = page.items.length ? tablesFromItems(page.items) : tablesFromText(text);
             pages.push({ number: page.number, width: page.width, height: page.height, rotate: page.rotate, text, confidence, words, engine: usedEngine, lines: page.lines.map((l) => ({ y: l.y, x: l.x, text: l.text })), tables, regions: diagramRegions(page), rotation: detectRotation(page) });

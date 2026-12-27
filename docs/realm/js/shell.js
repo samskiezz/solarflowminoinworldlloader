@@ -10,7 +10,7 @@ import * as registry from './core/registry.js';
 import { COAST, TASMANIA, project, postcodePosition } from './windows/map.js';
 import { makeTestCtx } from './windows/_testing.js';
 
-export const MICRO_MENU = ['character', 'crew', 'quests', 'inventory', 'spellbook', 'wizard', 'map', 'journal', 'codex', 'achievements', 'market', 'settings', 'help'];
+export const MICRO_MENU = ['character', 'crew', 'quests', 'inventory', 'spellbook', 'wizard', 'map', 'journal', 'codex', 'achievements', 'market', 'account', 'settings', 'help'];
 export const TOAST_EVENTS = { achievement: 'gold', level_up: 'ok', event: 'warn', task_failed: 'warn', stage_advanced: 'ok', hired: 'ok' };
 
 /** Register every window module's definition with the window manager. */
