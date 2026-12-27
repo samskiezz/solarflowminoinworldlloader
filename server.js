@@ -86,6 +86,8 @@ class SolarFlowServer {
             res.on('finish', () => { const r = this.areas && this.areas.reliability; if (r && typeof r.observe === 'function') r.observe(req, res, Number(process.hrtime.bigint() - started) / 1e6); });
             next();
         });
+        // The reliability area sees every request first: it gives the request a trace and refuses new work while the server drains.
+        app.use((req, res, next) => { const r = this.areas && this.areas.reliability; return r && typeof r.middleware === 'function' ? r.middleware(req, res, next) : next(); });
 
         app.use(this.security.getSecurityHeaders());
         app.use(this.security.getCORSConfig());

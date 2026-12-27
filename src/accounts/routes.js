@@ -21,10 +21,15 @@
  * - Password hashes and authenticator secrets never leave the server (the
  *   authenticator secret is shown once, at enrolment, to its owner).
  *
- * Single sign-on (SAML, OpenID Connect), directory provisioning (SCIM),
- * passkeys and service-account tokens are implemented and tested as
- * libraries in this folder but are not mounted here: each needs an identity
- * provider or relying-party configuration that this deployment does not have.
+ * Passkeys, trusted devices, roles, temporary accounts, consents, identity
+ * records, domains, ownership transfer, access reviews, the emergency key,
+ * service-account tokens, directory provisioning (SCIM) and single sign-on
+ * (SAML, OpenID Connect) are mounted from routesMore.js. Single sign-on only
+ * answers once an identity provider is configured in the environment.
+ *
+ * Housekeeping (idle accounts, due deletions, expired invitations, expiry
+ * reminders) runs hourly in the running server and on request through
+ * POST /admin/maintenance.
  */
 'use strict';
 
@@ -37,16 +42,24 @@ const { OrgService } = require('./orgs');
 const { TokenService } = require('./tokens');
 const { SessionService } = require('./sessions');
 const { MfaService } = require('./mfa');
+const more = require('./routesMore');
 
 const BASE_PATH = '/api/v1/accounts';
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const str = (v, max = 200) => String(v ?? '').slice(0, max);
+/** What a read-only (auditor) account may still change: its own sign-in, sessions, factors and consents. */
+const READ_ONLY_MAY = /^\/(logout|session\/switch-org|sessions(\/|$)|me\/(password|consents|notifications)|mfa\/|passkeys\/|devices(\/|$))/;
 
 function mount(app, deps = {}, options = {}) {
     const { security, config = {}, logger = console } = deps;
-    const mailer = options.mailer || deps.mailer || null;
+    // The mail server comes from the environment (SMTP_HOST, MAIL_FROM, ...); see src/mail. Tests pass their own.
+    const mailer = options.mailer !== undefined ? options.mailer : (deps.mailer || require('../mail').fromEnv());
     // Links and codes go to the mail sender only. With none configured the message is dropped; only its kind is noted.
-    const sender = async (message) => { if (mailer) return mailer(message); if (logger.warn) logger.warn('accounts: no mail sender configured, message dropped', { template: message.template }); return { dropped: true }; };
+    // A mail server that is down never breaks the action that wanted to send: the failure is logged without the code.
+    const sender = async (message) => {
+        if (!mailer) { if (logger.warn) logger.warn('accounts: no mail sender configured, message dropped', { template: message.template }); return { dropped: true }; }
+        try { return await mailer(message); } catch (error) { if (logger.error) logger.error('accounts: mail could not be sent', { template: message.template, message: error.message }); return { failed: true }; }
+    };
 
     const store = new AccountsStore(deps.store || null, options.clock ? { clock: options.clock } : {});
     const policies = new PolicyService(store);
@@ -55,11 +68,14 @@ function mount(app, deps = {}, options = {}) {
     const tokens = new TokenService(store, { users, orgs, policies, sender, baseUrl: options.baseUrl || config.publicUrl || undefined });
     const sessions = new SessionService(store, { users, orgs, policies, config, sender });
     const mfa = new MfaService(store, users, { issuer: options.issuer || 'SolarFlow' });
+    const extra = more.create({ store, users, orgs, policies, sessions, sender, options, logger });
     const ready = store.init();
     const decoy = users.hashPassword('decoy-password-never-used');
 
     const { authenticate, requireRole } = security.middleware();
-    const admin = [authenticate, requireRole('admin')];
+    /** An administrator token that belongs to an accounts session stops working the moment that session is revoked. */
+    const sessionLive = wrap(async (req, res, next) => { if (req.user && req.user.sid) await sessions.validate(req.user); next(); });
+    const admin = [authenticate, requireRole('admin'), sessionLive];
     const json = express.json({ limit: '600kb' });
     const router = express.Router();
     router.use(wrap(async (req, res, next) => { await ready; next(); }));
@@ -71,6 +87,7 @@ function mount(app, deps = {}, options = {}) {
         if (!bearer) throw new HttpError(401, 'Sign in first');
         const claims = security.validateJWT(bearer);
         const { session, user } = await sessions.validate(claims);
+        if (user.readOnly && !['GET', 'HEAD'].includes(req.method) && !READ_ONLY_MAY.test(req.path)) throw new HttpError(403, 'This is a read-only account');
         req.account = user; req.session = session; req.user = claims;
         next();
     });
@@ -80,7 +97,7 @@ function mount(app, deps = {}, options = {}) {
     const member = (req) => { if (!orgs.membership(req.params.orgId, req.account.id)) throw new HttpError(404, 'Organisation not found'); };
 
     // ------------------------------------------------------------ registration and sign-in
-    router.get('/status', (req, res) => res.json({ ok: true, mailConfigured: Boolean(mailer), policies: { mfaRequired: policies.get('auth.mfaRequired'), passkeys: false, sso: false } }));
+    router.get('/status', (req, res) => res.json({ ok: true, mailConfigured: Boolean(mailer), policies: { mfaRequired: policies.get('auth.mfaRequired'), ...routes.status() } }));
 
     router.post('/register', json, wrap(async (req, res) => {
         const b = req.body || {};
@@ -104,7 +121,9 @@ function mount(app, deps = {}, options = {}) {
         const usable = users.usability(user);
         if (!usable.ok) await refuse(`account ${usable.reason}`, user.id);
         let usedMfa = false;
-        if (mfa.requiresSecondFactor(user, { mfaRequired: policies.get('auth.mfaRequired') })) {
+        // A device the person trusted earlier stands in for the second factor until that trust expires or is revoked.
+        const trusted = b.deviceToken ? await sessions.checkDevice(user.id, str(b.deviceToken, 200), meta(req).userAgent) : null;
+        if (!trusted && mfa.requiresSecondFactor(user, { mfaRequired: policies.get('auth.mfaRequired') })) {
             const status = mfa.status(user);
             if (!status.enrolled) throw new HttpError(403, 'This server requires an authenticator app. Ask an administrator to turn the requirement off long enough for you to enrol.');
             if (!b.code && !b.recoveryCode) return res.status(401).json({ error: 'A second factor is required', mfaRequired: true, methods: [status.totp ? 'totp' : null, status.recoveryCodesLeft ? 'recoveryCode' : null].filter(Boolean) });
@@ -113,8 +132,8 @@ function mount(app, deps = {}, options = {}) {
             usedMfa = true;
         }
         security.clearFailedAttempts(ip, email);
-        const { session, token } = await sessions.create(user, { ...meta(req), orgId: b.orgId || null, method: 'password', mfa: usedMfa });
-        const event = await sessions.recordLogin({ userId: user.id, email: user.email, ...meta(req), success: true, method: usedMfa ? 'password+mfa' : 'password' });
+        const { session, token } = await sessions.create(user, { ...meta(req), orgId: b.orgId || null, deviceId: trusted ? trusted.id : null, method: trusted ? 'password+device' : 'password', mfa: usedMfa });
+        const event = await sessions.recordLogin({ userId: user.id, email: user.email, ...meta(req), success: true, method: usedMfa ? 'password+mfa' : (trusted ? 'password+device' : 'password') });
         res.json({ user: view(user), token, session: { id: session.id, orgId: session.orgId, createdAt: session.createdAt }, flags: event.flags });
     }));
 
@@ -163,7 +182,7 @@ function mount(app, deps = {}, options = {}) {
 
     // ------------------------------------------------------------ organisations, members, invitations
     router.get('/orgs', signedIn, (req, res) => res.json({ organisations: orgs.orgsFor(req.account.id).map((o) => ({ id: o.id, name: o.name, slug: o.slug, role: (orgs.membership(o.id, req.account.id) || {}).role })) }));
-    router.post('/orgs', signedIn, json, wrap(async (req, res) => res.status(201).json({ organisation: await orgs.create({ name: str((req.body || {}).name, 120), ownerId: req.account.id, slug: (req.body || {}).slug ? str(req.body.slug, 60) : undefined }) })));
+    router.post('/orgs', signedIn, json, wrap(async (req, res) => { if (req.account.kind && req.account.kind !== 'standard') throw new HttpError(403, 'Temporary accounts cannot create organisations'); res.status(201).json({ organisation: await orgs.create({ name: str((req.body || {}).name, 120), ownerId: req.account.id, slug: (req.body || {}).slug ? str(req.body.slug, 60) : undefined }) }); }));
     router.get('/orgs/:orgId/members', signedIn, (req, res) => { member(req); res.json({ members: orgs.directory(req.params.orgId, { q: str(req.query.q, 80), role: req.query.role ? str(req.query.role, 60) : null }), roles: orgs.listRoles(req.params.orgId) }); });
     router.put('/orgs/:orgId/members/:userId/role', signedIn, json, wrap(async (req, res) => { member(req); orgAdmin(req); res.json({ membership: await orgs.setRole(req.params.orgId, req.params.userId, str((req.body || {}).role, 60), req.account.id) }); }));
     router.delete('/orgs/:orgId/members/:userId', signedIn, wrap(async (req, res) => { member(req); if (req.params.userId !== req.account.id) orgAdmin(req); await orgs.removeMember(req.params.orgId, req.params.userId, req.account.id); res.json({ ok: true }); }));
@@ -192,18 +211,38 @@ function mount(app, deps = {}, options = {}) {
     router.post('/admin/users/:id/mfa/reset', ...admin, wrap(async (req, res) => { users.require(req.params.id); await mfa.reset(req.params.id); await sessions.revokeAll(req.params.id, { reason: 'second factor reset', actorId: String(req.user.userId) }); res.json({ ok: true }); }));
     router.get('/admin/policies', ...admin, (req, res) => res.json({ policies: policies.all(), definitions: DEFINITIONS }));
     router.put('/admin/policies/:key', ...admin, json, wrap(async (req, res) => { await policies.set(req.params.key, (req.body || {}).value); res.json({ key: req.params.key, value: policies.get(req.params.key) }); }));
-    router.post('/admin/maintenance', ...admin, wrap(async (req, res) => {
+    const routes = more.attach(router, extra, { store, policies, users, orgs, tokens, sessions, security, sender, mailer, signedIn, admin, json, wrap, str, meta, view, orgAdmin, member, options });
+
+    const count = (value) => (Array.isArray(value) ? value.length : Number(value) || 0);
+    /** Housekeeping: idle accounts, stale sessions, expired invitations, due deletions, expiry reminders. */
+    const runMaintenance = async () => {
+        await ready;
         const suspended = await users.suspendInactive({ days: policies.get('auth.inactiveSuspendDays') });
         const pruned = await sessions.pruneSessions({});
         const invitations = await tokens.expireInvitations();
-        res.json({ suspendedInactive: Array.isArray(suspended) ? suspended.length : Number(suspended) || 0, sessionsPruned: Array.isArray(pruned) ? pruned.length : Number(pruned) || 0, invitationsExpired: Array.isArray(invitations) ? invitations.length : Number(invitations) || 0 });
+        return { suspendedInactive: count(suspended), sessionsPruned: count(pruned), invitationsExpired: count(invitations), ...(await routes.maintenance()), ranAt: store.iso() };
+    };
+    router.get('/admin/mail', ...admin, (req, res) => res.json({ configured: Boolean(mailer), server: mailer && mailer.describe ? mailer.describe() : null, sent: mailer && typeof mailer.sent === 'number' ? mailer.sent : null }));
+    router.post('/admin/mail/test', ...admin, json, wrap(async (req, res) => {
+        if (!mailer) throw new HttpError(409, 'No mail server is configured (SMTP_HOST and MAIL_FROM)');
+        try { res.json({ ok: true, ...(await mailer({ to: str((req.body || {}).to, 254), template: 'test', subject: 'SolarFlow test message' })) }); } catch (error) { res.status(502).json({ ok: false, error: str(error.message, 300), stage: error.stage || null }); }
     }));
+    let lastMaintenance = null;
+    router.post('/admin/maintenance', ...admin, wrap(async (req, res) => { lastMaintenance = await runMaintenance(); res.json(lastMaintenance); }));
+    router.get('/admin/maintenance', ...admin, (req, res) => res.json({ everyMinutes: every ? Math.round(every / 60000) : null, last: lastMaintenance }));
+    // In the running server the housekeeping repeats by itself; the timer never keeps the process alive.
+    const every = options.maintenanceEveryMs !== undefined ? Number(options.maintenanceEveryMs) || 0 : (deps.server ? 3600000 : 0);
+    let timer = null;
+    if (every > 0) {
+        timer = setInterval(() => { runMaintenance().then((out) => { lastMaintenance = out; }).catch((error) => { if (logger.error) logger.error('accounts maintenance failed', { message: error.message }); }); }, every);
+        if (timer.unref) timer.unref();
+    }
 
     // eslint-disable-next-line no-unused-vars
     router.use((error, req, res, next) => { const status = error.status && error.status >= 400 && error.status < 600 ? error.status : (error.type === 'entity.parse.failed' ? 400 : 500); if (status >= 500 && logger.error) logger.error('accounts route failed', { message: error.message }); res.status(status).json({ error: status >= 500 ? 'internal error' : error.message, details: error.errors }); });
     app.use(BASE_PATH, router);
 
-    return { store, policies, users, orgs, tokens, sessions, mfa, ready };
+    return { store, policies, users, orgs, tokens, sessions, mfa, ready, ...extra, service: routes.service, runMaintenance, stop: () => { if (timer) clearInterval(timer); timer = null; } };
 }
 
 module.exports = { mount, BASE_PATH };
