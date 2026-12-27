@@ -5,11 +5,11 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 
 | Metric | Value |
 |---|---|
-| Registered features | **1218** |
+| Registered features | **1219** |
 | Verified in Node (this run) | 792 passed, 0 failed |
-| Browser-verified (DOM) features | 426 |
+| Browser-verified (DOM) features | 427 |
 | Modules | 172 |
-| Generated | 2026-12-27T21:41:13.857Z |
+| Generated | 2026-12-27T21:59:45.195Z |
 
 ## By area
 
@@ -19,7 +19,7 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | Solar engineering domain | 388 |
 | Crew simulation | 125 |
 | Shell | 86 |
-| Windows (game UI) | 306 |
+| Windows (game UI) | 307 |
 | 3D game world | 109 |
 
 ## business/bank (3)
@@ -1514,16 +1514,17 @@ verified in Node for the pure features and in Chromium (`npm run smoke:realm`, o
 | 13 | `world.epoch` | The world reports its company epoch from installed work, crew and resolved findings | node + browser |
 | 14 | `world.inferTag` | Task title → skill tag inference | node + browser |
 
-## windows/account (6)
+## windows/account (7)
 
 | # | Feature | What it verifies | Runs in |
 |---|---|---|---|
 | 1 | `win.account.noServer` | Without a server the window says accounts are unavailable and takes a server address; nothing is simulated | browser |
-| 2 | `win.account.signIn` | Register from the window, sign out, be refused with a wrong password, and sign in again | browser |
-| 3 | `win.account.secondFactor` | The code field appears only when the server asks for a second factor, and the code completes the sign-in | browser |
-| 4 | `win.account.profile` | Name, time zone and photo are saved to the server and shown back; the photo can be removed | browser |
-| 5 | `win.account.loginHistory` | The sign-ins tab shows each device with a way to sign it out, and the login history with its figures | browser |
-| 6 | `win.account.security` | Administrators see security events and service objectives; an ordinary account is told the views are not for it | browser |
+| 2 | `win.account.noAnswer` | When a server address is set but nothing answers there, the window says so and offers no sign-in form; Try again finds a server that has come up | browser |
+| 3 | `win.account.signIn` | Register from the window, sign out, be refused with a wrong password, and sign in again | browser |
+| 4 | `win.account.secondFactor` | The code field appears only when the server asks for a second factor, and the code completes the sign-in | browser |
+| 5 | `win.account.profile` | Name, time zone and photo are saved to the server and shown back; the photo can be removed | browser |
+| 6 | `win.account.loginHistory` | The sign-ins tab shows each device with a way to sign it out, and the login history with its figures | browser |
+| 7 | `win.account.security` | Administrators see security events and service objectives; an ordinary account is told the views are not for it | browser |
 
 ## windows/achievements (3)
 

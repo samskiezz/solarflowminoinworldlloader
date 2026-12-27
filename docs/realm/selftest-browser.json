@@ -1,7 +1,7 @@
 {
- "at": "2026-12-27T21:51:13.845Z",
- "total": 1218,
- "passed": 1218,
+ "at": "2026-12-27T22:00:24.266Z",
+ "total": 1219,
+ "passed": 1219,
  "failed": 0,
  "results": [
   {
@@ -6488,6 +6488,12 @@
    "id": "win.account.noServer",
    "module": "windows/account",
    "title": "Without a server the window says accounts are unavailable and takes a server address; nothing is simulated",
+   "status": "passed"
+  },
+  {
+   "id": "win.account.noAnswer",
+   "module": "windows/account",
+   "title": "When a server address is set but nothing answers there, the window says so and offers no sign-in form; Try again finds a server that has come up",
    "status": "passed"
   },
   {
